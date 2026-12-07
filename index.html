@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
 <title>Sujet blanc de comptabilité</title>
 <meta name="description" content="Comptabilité générale L2 : cours court, aide aux numéros de compte et deux sujets blancs à remplir, avec vérification ligne par ligne et corrigés.">
 <meta name="robots" content="noindex">
@@ -14,7 +15,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* layout : une colonne de lecture de 52rem, barre d'outils collante en haut, plan des comptes en tiroir à droite.
+  /* layout : quatre onglets (cours, numéros, sujet 1, sujet 2), un seul affiché à la fois dans une colonne de lecture de 52rem.
+     Barre d'outils collante en haut (onglets fixés en bas sur téléphone), plan des comptes en tiroir à droite.
      Papier d'écolier : lignes bleu pâle, marge rouge, encre bleue pour ce que l'élève écrit, stylo vert pour la correction. */
   --paper:#f3f5fb; --sheet:#ffffff; --ink:#1a2238; --ink-soft:#56617d; --rule:#cdd6ee; --margin:#d94a62;
   --pen:#1d3fbf; --pen-soft:#e9eefc; --on-pen:#ffffff;
@@ -42,7 +44,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.62 var(--body)}
 h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
 h1{font-size:clamp(2rem,5.2vw,3rem);font-weight:700;letter-spacing:-.01em}
@@ -59,10 +61,11 @@ a{color:var(--pen);text-underline-offset:3px}
 /* barre d'outils */
 .bar{position:sticky;top:0;z-index:20;background:var(--sheet);border-bottom:1px solid var(--rule)}
 .bar-in{max-width:68rem;margin:0 auto;padding:.5rem 1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.3rem}
-.brand{font:700 1.08rem var(--display);color:var(--ink);text-decoration:none}
-.nav{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem}
-.nav a{color:var(--ink-soft);text-decoration:none;font-weight:500;font-size:.95rem;padding:.15rem 0;border-bottom:2px solid transparent}
-.nav a:hover{color:var(--ink);border-bottom-color:var(--margin)}
+.brand{font:700 1.08rem var(--display);letter-spacing:0;color:var(--ink)}
+.nav{display:flex;flex-wrap:wrap;gap:.1rem 1.25rem}
+.nav a{color:var(--ink-soft);text-decoration:none;font-weight:500;font-size:.95rem;padding:.3rem 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current]{color:var(--ink);border-bottom-color:var(--margin)}
 .tools{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .9rem}
 .timer{display:flex;align-items:center;gap:.5rem}
 #t-out{font:500 1rem var(--mono);font-variant-numeric:tabular-nums}
@@ -77,23 +80,27 @@ a{color:var(--pen);text-underline-offset:3px}
 .btn-s{padding:.24rem .6rem;font-size:.85rem}
 .lnk{font:400 .88rem var(--body);color:var(--ink-soft);background:none;border:0;padding:.2rem 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .lnk:hover{color:var(--ink)}
+.retour{flex:none}
+.retour[hidden]{display:none}
+/* ordinateur : pendant un détour par le cours, le bouton de retour remplace le titre dans la barre */
+@media not all and (max-width:40rem){body.a-retour .brand{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 
 main{max-width:52rem;margin:0 auto;padding:0 1rem 5rem}
-main>section{padding-top:3.2rem}
+main>section{padding-top:2rem}
+/* onglets : les parties cachées restent dans la page, rien ne se recharge ni ne s'efface */
+.js main>section{display:none}
+.js main>section.on{display:block}
 .prose p,.prose li,.lesson>p,.lesson>ul,.lesson>ol{max-width:42rem}
 ul,ol{padding-left:1.2rem;margin:.6rem 0}
 li{margin:.25rem 0}
 
-/* ouverture */
-.hero{padding-top:2.6rem}
-.eyebrow{font:500 .78rem var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--margin);margin:0 0 .6rem}
 .lead{font-size:1.12rem;max-width:40rem;color:var(--ink-soft)}
-.steps{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;counter-reset:s}
-.steps li{counter-increment:s;margin:0;border-top:2px solid var(--ink);padding-top:.6rem}
-.steps li::before{content:counter(s);display:block;font:500 .8rem var(--mono);color:var(--margin)}
-.steps a{font-weight:600;color:var(--ink)}
-.steps span{display:block;font-size:.92rem;color:var(--ink-soft);margin-top:.2rem}
-@media (max-width:40rem){.steps{grid-template-columns:1fr}}
+.som-t{font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:1rem 0 .35rem}
+.som ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem .5rem;margin:0;padding:0}
+.som li{margin:0}
+.som a{display:block;font-size:.92rem;color:var(--ink);text-decoration:none;background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:.2rem .6rem}
+.som a:hover{border-color:var(--pen)}
+.som .num{margin-right:.45rem}
 
 /* cours */
 .lesson{margin-top:2.4rem;padding-top:1.3rem;border-top:1px solid var(--rule)}
@@ -154,7 +161,13 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .pli summary::before{content:"";flex:none;width:.45rem;height:.45rem;margin-top:-.2rem;border-right:2px solid var(--pen);border-bottom:2px solid var(--pen);transform:rotate(45deg);transition:transform .15s}
 .pli[open] summary::before{transform:rotate(225deg);margin-top:.2rem}
 .pli summary:hover{color:var(--pen)}
-.pli-n{margin-left:auto;font:400 .8rem var(--mono);color:var(--ink-soft)}
+.pli-n{margin-left:auto;font:400 .8rem var(--mono);color:var(--ink-soft);white-space:nowrap}
+.pli-b{padding:0 .95rem .9rem}
+.pli-b>:first-child{margin-top:.15rem}
+.pli-b>:last-child{margin-bottom:0}
+.pli-b .ex{border-left:0;padding-left:0}
+.lesson>.pli{margin-top:.9rem}
+.lesson>.pli+.pli{margin-top:.5rem}
 .pli .accts{margin:0;padding:.15rem .85rem .75rem}
 
 .pli>ul:not(.accts){margin:0;padding:.1rem 1rem .8rem 2.1rem;font-size:.95rem}
@@ -274,17 +287,25 @@ td.s-bad .in{border-bottom-color:var(--bad)}
   body.plan-open main{margin-right:26rem}
   body.plan-open .bar-in{margin-right:25rem}
 }
-/* téléphone : la barre défile avec la page, le plan des comptes reste accessible en bas à droite */
+/* téléphone : la barre du haut défile avec la page ; en bas, une barre fixe avec les quatre onglets et le plan des comptes */
 @media (max-width:40rem){
   .bar{position:static}
-  #plan-btn{position:fixed;right:1rem;bottom:1rem;z-index:25;box-shadow:var(--shadow)}
+  .nav{position:fixed;left:0;right:20%;bottom:0;z-index:25;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--sheet);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .nav a{display:flex;align-items:center;justify-content:center;min-height:3.2rem;padding:0 .15rem;font-size:.86rem;border-bottom:0;border-top:3px solid transparent}
+  .nav a[aria-current]{border-top-color:var(--margin)}
+  .nav-x{display:none}
+  #plan-btn{position:fixed;right:0;bottom:0;z-index:25;width:20%;height:calc(3.2rem + 1px + env(safe-area-inset-bottom,0px));padding:0 .2rem env(safe-area-inset-bottom,0px);border-radius:0;font-size:.78rem;line-height:1.2}
+  .retour{position:fixed;left:1rem;bottom:calc(4rem + env(safe-area-inset-bottom,0px));z-index:25;font-size:.93rem;padding:.42rem .85rem;box-shadow:var(--shadow)}
   [id]{scroll-margin-top:1rem}
-  main{padding-bottom:6rem}
+  main{padding-bottom:8rem}
+  .som a{padding:.4rem .7rem}
 }
 /* téléphone : les journaux, les calculs et les tableaux tiennent dans la largeur */
 @media (max-width:30rem){
   .calc{font-size:.72rem;padding:.55rem .65rem;white-space:pre-wrap}
   .ex{padding-left:.6rem}
+  .pli summary{padding:.6rem .65rem;gap:.55rem}
+  .pli-b{padding:0 .6rem .75rem}
   .jbox{padding:.1rem .45rem .45rem}
   .journal{min-width:0;font-size:.8rem}
   .journal th,.journal td{padding-left:.2rem;padding-right:.2rem}
@@ -295,19 +316,20 @@ td.s-bad .in{border-bottom-color:var(--bad)}
   .tbl th,.tbl td{padding:.4rem .35rem;font-size:.84rem}
   .tbl th{font-size:.72rem}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <header class="bar">
   <div class="bar-in">
-    <a class="brand" href="#haut">Sujet blanc</a>
+    <h1 class="brand">Sujet blanc<span class="sr"> de comptabilité</span></h1>
+    <button type="button" class="btn btn-p btn-s retour" id="retour" hidden title="Retour à l'exercice" aria-label="Retour à l'exercice">← Retour</button>
     <nav class="nav" aria-label="Parties de la page">
       <a href="#cours">Cours</a>
-      <a href="#comptes">Numéros de compte</a>
-      <a href="#sujet">Sujet 1</a>
-      <a href="#sujet2">Sujet 2</a>
+      <a href="#comptes">Numéros<span class="nav-x"> de compte</span></a>
+      <a href="#sujet">Sujet&nbsp;1</a>
+      <a href="#sujet2">Sujet&nbsp;2</a>
     </nav>
     <div class="tools">
       <div class="timer" role="group" aria-label="Chronomètre de deux heures">
@@ -323,21 +345,33 @@ td.s-bad .in{border-bottom-color:var(--bad)}
 
 <main>
 
-<section class="hero" id="haut">
-  <p class="eyebrow">Comptabilité générale · L2</p>
-  <h1>Sujet blanc de comptabilité</h1>
-  <p class="lead">Même format que l'examen de décembre 2025 : 4 dossiers, 2 heures, 21 points. L'entreprise et les chiffres sont nouveaux.</p>
-  <ol class="steps">
-    <li><a href="#cours">Lis le cours</a><span>Chaque type d'écriture, avec les chiffres des trois annales.</span></li>
-    <li><a href="#comptes">Apprends à trouver un numéro</a><span>La logique des numéros de compte, puis le plan des comptes à portée de clic.</span></li>
-    <li><a href="#sujet">Fais les deux sujets</a><span>Le premier suit l'annale de décembre 2025. Le second reprend les écritures des deux autres annales.</span></li>
-  </ol>
-</section>
-
 <!-- ===================================================== COURS -->
 <section id="cours">
-  <h2>Tout comprendre avant de commencer</h2>
-  <p class="lead">Chaque partie tient en une règle, puis des exemples tirés des trois annales. Sans date, l'exemple vient de décembre 2025 (société Arthur).</p>
+  <h2>Le cours</h2>
+  <p class="lead">Une règle, puis un exemple tiré des annales. Sans date, l'exemple vient de décembre 2025 (société Arthur). Les blocs repliés sont des cas en plus : ouvre ceux que tu ne sais pas faire.</p>
+  <nav class="som" aria-label="Parties du cours">
+    <p class="som-t">La mécanique</p>
+    <ul>
+      <li><a href="#c-bases"><span class="num">1</span>Les bases</a></li>
+      <li><a href="#c-reglages"><span class="num">2</span>Les réglages du sujet</a></li>
+      <li><a href="#c-facture"><span class="num">3</span>La facture</a></li>
+    </ul>
+    <p class="som-t">Une chose en plus à chaque partie</p>
+    <ul>
+      <li><a href="#c-escompte"><span class="num">4</span>L'escompte</a></li>
+      <li><a href="#c-avances"><span class="num">5</span>Les avances</a></li>
+      <li><a href="#c-immo"><span class="num">6</span>Les immobilisations</a></li>
+      <li><a href="#c-emprunt"><span class="num">7</span>L'emprunt</a></li>
+      <li><a href="#c-charges"><span class="num">8</span>Les charges courantes</a></li>
+      <li><a href="#c-tva"><span class="num">9</span>La TVA de fin de mois</a></li>
+    </ul>
+    <p class="som-t">Les dossiers à part, près de la moitié des points</p>
+    <ul>
+      <li><a href="#c-rappro"><span class="num">10</span>Le rapprochement bancaire</a></li>
+      <li><a href="#c-stocks"><span class="num">11</span>Les stocks</a></li>
+      <li><a href="#c-amort"><span class="num">12</span>Amortissements et cession</a></li>
+    </ul>
+  </nav>
 
   <article class="lesson" id="c-bases">
     <h3><span class="num">1</span>Les bases : débit, crédit, TVA</h3>
@@ -400,14 +434,6 @@ TVA             13 440,86 × 20 % =  2 688,17
 TTC                              = 16 129,03</pre>
       <div data-j="achat25"></div>
     </div>
-    <div class="ex" id="c-negoce"><span class="tag">Exemple d'achat, société qui achète et revend (décembre 2024)</span>
-      <p>45 000 agglos à 0,55 €, remise 20 %, transport 361,29 €.</p>
-<pre class="calc">Net       45 000 × 0,55 × 0,80 = 19 800,00
-Total HT  19 800 + 361,29      = 20 161,29
-TVA       20 161,29 × 20 %     =  4 032,26
-TTC                            = 24 193,55</pre>
-      <div data-j="negoce24"></div>
-    </div>
     <div class="ex"><span class="tag">Exemple de vente</span>
       <p>Prix brut 2 500 €, remise 7 %, transport 200,25 €.</p>
 <pre class="calc">Net commercial  2 500 × 0,93     = 2 325,00
@@ -417,13 +443,28 @@ TTC                              = 3 030,30</pre>
       <div data-j="vente25"></div>
     </div>
     <div class="note"><span class="tag">Piège</span><p>L'escompte annoncé sur la facture ne s'écrit pas ce jour-là. Il s'écrit au paiement.</p></div>
-    <h4 id="c-avoir">L'avoir d'un fournisseur</h4>
+    <details class="pli" id="c-negoce"><summary>Le même achat, dans une société qui achète et revend<span class="pli-n">décembre 2024</span></summary>
+    <div class="pli-b">
+    <div class="ex">
+      <p>45 000 agglos à 0,55 €, remise 20 %, transport 361,29 €.</p>
+<pre class="calc">Net       45 000 × 0,55 × 0,80 = 19 800,00
+Total HT  19 800 + 361,29      = 20 161,29
+TVA       20 161,29 × 20 %     =  4 032,26
+TTC                            = 24 193,55</pre>
+      <div data-j="negoce24"></div>
+    </div>
+    </div>
+    </details>
+    <details class="pli" id="c-avoir"><summary>L'avoir d'un fournisseur<span class="pli-n">juin 2026</span></summary>
+    <div class="pli-b">
     <p class="regle">La facture à l'envers : 401 au débit. Le retour annule l'achat (607), le rabais va en 609.</p>
-    <div class="ex"><span class="tag">Exemple, juin 2026</span>
+    <div class="ex"><span class="tag">Exemple</span>
       <p>Retour de 500 € HT de gouttières, plus 50 € HT de geste commercial.</p>
       <div data-j="avoir26"></div>
     </div>
     <p>Jamais tombé, mais possible : l'avoir que tu envoies à un client. C'est la vente à l'envers, avec le rabais en 709.</p>
+    </div>
+    </details>
   </article>
 
   <article class="lesson" id="c-escompte">
@@ -450,15 +491,18 @@ Payé      16 129,03 − 107,53 − 21,50
       <p>765 est l'escompte que tu obtiens. Le 4456 passe au crédit : tu récupères moins de TVA. Le calcul donne 21,51 : la correction retient 21,50 pour tomber sur 16 000,00.</p>
     </div>
     <div class="note ok"><span class="tag">Vérification</span><p>Le montant en banque doit se retrouver dans le relevé du dossier 2 (ici 3 000,00 et 16 000,00).</p></div>
-    <h4 id="c-escrap">L'escompte caché dans le rapprochement</h4>
+    <details class="pli" id="c-escrap"><summary>L'escompte caché dans le rapprochement<span class="pli-n">décembre 2024</span></summary>
+    <div class="pli-b">
     <p class="regle">Un virement plus petit que le TTC de la facture : l'escompte a été pris. Tu passes le règlement avec escompte.</p>
-    <div class="ex"><span class="tag">Exemple, décembre 2024</span>
+    <div class="ex"><span class="tag">Exemple</span>
       <p>Facture au client Alban : 1 388,89 HT, 1 666,67 TTC, escompte 1 %. Le rapprochement montre un virement reçu de 1 650,00.</p>
 <pre class="calc">Escompte  1 388,89 × 1 %          =    13,89
 TVA       13,89 × 20 %            =     2,78
 Reçu      1 666,67 − 13,89 − 2,78 = 1 650,00</pre>
       <div data-j="escrap24"></div>
     </div>
+    </div>
+    </details>
   </article>
 
   <article class="lesson" id="c-avances">
@@ -478,12 +522,16 @@ TTC                           = 8 340,00
 Reste dû   8 340 − 2 000      = 6 340,00</pre>
       <div data-j="avance25"></div>
     </div>
-    <div class="ex" id="c-avclient"><span class="tag">Exemple : tu reçois une avance (juin 2026)</span>
+    <div class="note"><span class="tag">Piège</span><p>La TVA se calcule sur toute la facture, pas sur le reste à payer.</p></div>
+    <details class="pli" id="c-avclient"><summary>Tu reçois une avance d'un client<span class="pli-n">juin 2026</span></summary>
+    <div class="pli-b">
+    <div class="ex">
       <p>Avance de 200 €, puis facture : 480 € HT, livraison 20 € HT.</p>
       <div data-j="avclient26"></div>
       <p>L'avance (4191) repasse au débit : le client doit le reste, 400.</p>
     </div>
-    <div class="note"><span class="tag">Piège</span><p>La TVA se calcule sur toute la facture, pas sur le reste à payer.</p></div>
+    </div>
+    </details>
   </article>
 
   <article class="lesson" id="c-immo">
@@ -495,11 +543,15 @@ Reste dû   8 340 − 2 000      = 6 340,00</pre>
       <div data-j="immo24"></div>
       <p>La carte grise est une taxe : 635, hors TVA. TVA = 40 400 × 20 %.</p>
     </div>
-    <div class="ex"><span class="tag">Exemple, juin 2026</span>
+    <details class="pli" id="c-immo2"><summary>Deuxième exemple : un ordinateur et des logiciels<span class="pli-n">juin 2026</span></summary>
+    <div class="pli-b">
+    <div class="ex">
       <p>Avance de 800 €, puis facture : ordinateur 1 100 € HT, livraison et installation 100 € HT, deux logiciels à 600 et 1 200 € HT.</p>
       <div data-j="immo26"></div>
       <p>L'ordinateur va en 2183, les logiciels en 205.</p>
     </div>
+    </div>
+    </details>
     <h4 id="c-prodimmo">Fabriquer pour soi : la production immobilisée</h4>
     <p class="regle">L'entreprise fabrique un bien pour elle-même : classe 2 au débit, 722 au crédit, pour le coût de production. La correction ajoute la TVA des deux côtés.</p>
     <div class="ex"><span class="tag">Exemple</span>
@@ -522,8 +574,10 @@ Capital   6 160,63 − 595,00     = 5 565,63</pre>
       <div data-j="emp25"></div>
     </div>
     <div class="note"><span class="tag">Piège</span><p>Le taux est annuel : × 3/12 pour un trimestre, × 6/12 pour un semestre, × 1/12 pour un mois.</p></div>
-    <p class="regle" id="c-2ech">Deux échéances : les intérêts de la deuxième se calculent sur le capital qui reste après la première.</p>
-    <div class="ex"><span class="tag">Exemple, juin 2026</span>
+    <details class="pli" id="c-2ech"><summary>Deux échéances à la suite<span class="pli-n">juin 2026</span></summary>
+    <div class="pli-b">
+    <p class="regle">Les intérêts de la deuxième échéance se calculent sur le capital qui reste après la première.</p>
+    <div class="ex"><span class="tag">Exemple</span>
       <p>12 000 € à 4,25 % par an, échéances mensuelles de 355,62 €.</p>
 <pre class="calc">Intérêts 1  12 000 × 4,25 % ÷ 12    =  42,50
 Capital 1   355,62 − 42,50          = 313,12
@@ -531,6 +585,8 @@ Intérêts 2  11 686,88 × 4,25 % ÷ 12 =  41,39
 Capital 2   355,62 − 41,39          = 314,23</pre>
       <div data-j="ech26"></div>
     </div>
+    </div>
+    </details>
   </article>
 
   <article class="lesson" id="c-charges">
@@ -540,6 +596,8 @@ Capital 2   355,62 − 41,39          = 314,23</pre>
       <p>Expert-comptable 2 000 € HT, puis fournitures non stockées 1 700 € HT.</p>
       <div data-j="charge25"></div>
     </div>
+    <details class="pli" id="c-quelcompte"><summary>Quel compte pour quelle facture<span class="pli-n">12 comptes</span></summary>
+    <div class="pli-b">
     <div class="scroll"><table class="tbl">
       <thead><tr><th>Ce que dit la facture</th><th>Compte</th></tr></thead>
       <tbody>
@@ -558,16 +616,21 @@ Capital 2   355,62 − 41,39          = 314,23</pre>
       </tbody>
     </table></div>
     <p>601, 606, 607, 622, 624, 625 et 627 figurent dans les corrections des annales. Vérifie les autres dans ton plan des comptes.</p>
-    <h4 id="c-divers">Trois écritures courtes</h4>
+    </div>
+    </details>
+    <details class="pli" id="c-divers"><summary>Transporteur payé comptant, découvert, TVA non déductible<span class="pli-n">juin 2026</span></summary>
+    <div class="pli-b">
     <ul>
       <li>Transporteur payé pour livrer tes clients : 624. Payé comptant, donc 512 sans passer par le 401.</li>
       <li>Intérêts du découvert : 661, sans TVA.</li>
       <li>TVA non déductible : la charge s'écrit TTC, sans ligne de TVA.</li>
     </ul>
-    <div class="ex"><span class="tag">Exemple, juin 2026</span>
+    <div class="ex"><span class="tag">Exemple</span>
       <p>Transporteur 2 300 € HT payé par virement, intérêts du découvert 145,23 €, cocktail de fin d'année 74,25 € TTC payé par chèque.</p>
       <div data-j="divers26"></div>
     </div>
+    </div>
+    </details>
   </article>
 
   <article class="lesson" id="c-tva">
@@ -577,14 +640,18 @@ Capital 2   355,62 − 41,39          = 314,23</pre>
     <div class="ex"><span class="tag">Exemple</span>
       <div data-j="tvapay25"></div>
     </div>
-    <p class="regle" id="c-tvanov">Si le 4455 de la balance est à zéro, tu déclares toi-même novembre avec les chiffres du sujet, puis tu paies.</p>
-    <div class="ex"><span class="tag">Exemple, décembre 2024</span>
+    <details class="pli" id="c-tvanov"><summary>Le 4455 de la balance est à zéro<span class="pli-n">décembre 2024</span></summary>
+    <div class="pli-b">
+    <p class="regle">Tu déclares toi-même novembre avec les chiffres du sujet, puis tu paies.</p>
+    <div class="ex"><span class="tag">Exemple</span>
       <p>Ventes de novembre : 288 745 € HT. TVA déductible de novembre : 35 527 €.</p>
 <pre class="calc">TVA collectée  288 745 × 20 %  = 57 749,00
 TVA à payer    57 749 − 35 527 = 22 222,00</pre>
       <div data-j="tvanov24"></div>
       <p>Ces lignes entrent dans tes comptes en T de décembre : 57 749 au débit du 4457, 35 527 au crédit du 4456.</p>
     </div>
+    </div>
+    </details>
     <h4 id="c-tvadec">Déclarer la TVA du mois</h4>
     <p class="regle">Tu calcules les soldes de 4456 et de 4457, puis tu les vides dans 4455.</p>
     <ol>
@@ -599,7 +666,11 @@ TVA à payer    57 749 − 35 527 = 22 222,00</pre>
       <div data-j="tvadec25"></div>
     </div>
     <div class="note"><span class="tag">Coquille de la correction 2025</span><p>Elle affiche 50 000,00 parce qu'elle a écrit 21,05 au lieu de 21,50. Le calcul exact donne 50 000,45.</p></div>
-    <p>Jamais tombé, mais possible : la TVA déductible dépasse la collectée. Le crédit de TVA (44567) passe au débit, sans 4455.</p>
+    <details class="pli" id="c-credit"><summary>La TVA déductible dépasse la collectée<span class="pli-n">jamais tombé</span></summary>
+    <div class="pli-b">
+      <p>Le crédit de TVA (44567) passe au débit, sans 4455.</p>
+    </div>
+    </details>
   </article>
 
   <article class="lesson" id="c-rappro">
@@ -632,12 +703,16 @@ TVA à payer    57 749 − 35 527 = 22 222,00</pre>
       <p>Stock initial 42 000, stock final 36 331,23, ancienne dépréciation 1 500, acier en bon état.</p>
       <div data-j="stock25"></div>
     </div>
-    <p class="regle" id="c-stock37">Société qui achète et revend : le stock passe en 37, sa variation en 6037, sa dépréciation en 397. Dépréciation = coût d'achat − prix de vente estimé.</p>
-    <div class="ex"><span class="tag">Exemple, juin 2026</span>
+    <details class="pli" id="c-stock37"><summary>Le stock d'une société qui achète et revend<span class="pli-n">juin 2026</span></summary>
+    <div class="pli-b">
+    <p class="regle">Le stock passe en 37, sa variation en 6037, sa dépréciation en 397. Dépréciation = coût d'achat − prix de vente estimé.</p>
+    <div class="ex"><span class="tag">Exemple</span>
       <p>Stock initial 25 200, stock final 22 350. Un lot acheté 5 000 € ne se vendra que 4 000 €.</p>
       <div data-j="stock26"></div>
     </div>
     <p>Si la balance du sujet donne ses propres numéros (371 200, 397 120), recopie-les.</p>
+    </div>
+    </details>
     <h4>Valoriser le stock final</h4>
     <p class="regle">PEPS : il reste les derniers lots achetés. Tu remontes le tableau depuis le bas.</p>
     <div class="ex"><span class="tag">Exemple</span>
@@ -703,9 +778,10 @@ Valeur nette   48 000 − 40 683,02 =  7 316,98</pre>
       <p>Résultat de la cession : 7 000 − 7 316,98 = −316,98.</p>
     </div>
     <div class="note"><span class="tag">Numéros récents</span><p>657 et 757 remplacent 675 et 775 depuis 2025.</p></div>
-    <h4 id="c-lin">Compter les jours en linéaire</h4>
+    <details class="pli" id="c-lin"><summary>Compter les jours en linéaire<span class="pli-n">décembre 2024</span></summary>
+    <div class="pli-b">
     <p class="regle">Mise en service le 15 : 30 − 15 = 15 jours ce mois-là (le 1er : le mois entier). Vente le 20 décembre : 11 × 30 + 20 = 350 jours dans l'année.</p>
-    <div class="ex"><span class="tag">Exemple, décembre 2024</span>
+    <div class="ex"><span class="tag">Exemple</span>
       <p>Camion neuf de 40 400 € sur 7 ans, mis en service le 15 décembre. Ancien camion de 48 000 € sur 7 ans, mis en service le 15 avril 2018, vendu le 20 décembre 2024.</p>
 <pre class="calc">Neuf    40 400 ÷ 7 × 15 ÷ 360    =    240,48
 Ancien  48 000 ÷ 7 × 350 ÷ 360   =  6 666,67
@@ -715,15 +791,20 @@ Reste   48 000 − 45 809,52       =  2 190,48</pre>
       <p>Jours amortis de l'ancien camion : 255 en 2018, cinq années pleines, 350 en 2024. Le reste est sa valeur nette.</p>
       <div data-j="lin24"></div>
     </div>
-    <h4 id="c-faux">Le comptable a mal écrit la vente</h4>
+    </div>
+    </details>
+    <details class="pli" id="c-faux"><summary>Le comptable a mal écrit la vente<span class="pli-n">juin 2026</span></summary>
+    <div class="pli-b">
     <p class="regle">S'il a crédité le compte du bien avec le prix de vente, tu remets ce montant au débit et tu écris 757 et 4457.</p>
-    <div class="ex"><span class="tag">Exemple, juin 2026</span>
+    <div class="ex"><span class="tag">Exemple</span>
       <p>Machine vendue 1 200 € HT. Il a écrit 512 au débit et 2154 au crédit pour 1 440,00.</p>
       <div data-j="faux26"></div>
     </div>
+    </div>
+    </details>
   </article>
 
-  <details class="pli fin-cours"><summary>Coquilles repérées dans les corrections de 2024 et de juin 2026</summary>
+  <details class="pli fin-cours" id="c-coquilles"><summary>Coquilles repérées dans les corrections de 2024 et de juin 2026</summary>
     <ul>
       <li>Décembre 2024, règlement de Malla : la TVA sur l'escompte est créditée en 445 500. Le bon compte est le 445 600.</li>
       <li>Décembre 2024, stock : la reprise débite 399 120. Le sujet donne 397 120.</li>
@@ -800,21 +881,22 @@ Reste   48 000 − 45 809,52       =  2 190,48</pre>
     <h4>Aussi tombés aux trois examens</h4>
     <ul class="accts" data-accts="164000,661000,409100,708000,665000,765000,681100,657000,757000"></ul>
     <h4>Les autres, à chercher dans ton plan</h4>
-    <details class="pli"><summary>Achats, ventes et frais<span class="pli-n">9 comptes</span></summary>
+    <details class="pli" id="n-achats"><summary>Achats, ventes et frais<span class="pli-n">9 comptes</span></summary>
       <ul class="accts" data-accts="624000,608124,609700,606000,622000,625000,627000,635000,419100"></ul></details>
-    <details class="pli"><summary>Stocks<span class="pli-n">8 comptes</span></summary>
+    <details class="pli" id="n-stocks"><summary>Stocks<span class="pli-n">8 comptes</span></summary>
       <ul class="accts" data-accts="311000,603110,391100,370000,603700,397000,681700,781700"></ul></details>
-    <details class="pli"><summary>Immobilisations<span class="pli-n">8 comptes</span></summary>
+    <details class="pli" id="n-immo"><summary>Immobilisations<span class="pli-n">8 comptes</span></summary>
       <ul class="accts" data-accts="215400,218200,218300,218400,205000,404000,238000,722000"></ul></details>
-    <details class="pli"><summary>Amortissements<span class="pli-n">5 comptes</span></summary>
+    <details class="pli" id="n-amort"><summary>Amortissements<span class="pli-n">5 comptes</span></summary>
       <ul class="accts" data-accts="281540,281820,281830,281840,280500"></ul></details>
-    <p>Le bouton « Plan des comptes », en haut, ouvre la liste complète avec une recherche.</p>
+    <p>Le bouton « Plan des comptes » ouvre la liste complète avec une recherche.</p>
   </article>
 </section>
 
 <!-- ===================================================== SUJET -->
 <section id="sujet">
   <h2>Sujet blanc n° 1</h2>
+  <p class="lead">Même format que l'examen de décembre 2025 : 4 dossiers, 2 heures, 21 points. L'entreprise et les chiffres sont nouveaux.</p>
   <div class="mode prose">
     <ul>
       <li>Remplis le journal sous chaque opération. Dans la case du numéro, tape des chiffres ou un mot (« transport »).</li>
@@ -1633,11 +1715,13 @@ const IDS = Object.keys(SOL).concat(Object.keys(WSOL));
 
 /* ---------- mémoire du navigateur ---------- */
 const KEY = 'compta-sujet-blanc-v1';
-let store = {rows: {}, keep: {}, etat: {}, t: 7200};
+let store = {rows: {}, keep: {}, etat: {}, t: 7200, onglet: '', pos: {}, plis: {}};
 try {
   const s = JSON.parse(localStorage.getItem(KEY) || 'null');
   if (s && typeof s === 'object') store = Object.assign(store, s);
 } catch (e) {}
+if (!store.pos || typeof store.pos !== 'object') store.pos = {};
+if (!store.plis || typeof store.plis !== 'object') store.plis = {};
 let saveT = 0;
 function saveSoon(){
   clearTimeout(saveT);
@@ -1939,7 +2023,7 @@ $('#plan-x').addEventListener('click', () => { closePlan(); planBtn.focus(); });
 planList.addEventListener('click', e => {
   const b = e.target.closest('.pl');
   if (!b) return;
-  if (lastAcct && document.contains(lastAcct)){
+  if (lastAcct && document.contains(lastAcct) && lastAcct.offsetParent){
     lastAcct.value = b.dataset.n;
     onAcct(lastAcct);
     planSt.textContent = fmtN(b.dataset.n) + ' écrit dans la case.';
@@ -2050,6 +2134,87 @@ raz.addEventListener('click', () => {
   saveSoon();
 });
 
+/* ---------- onglets : une partie affichée à la fois, chacune garde sa position ---------- */
+const TABS = ['cours', 'comptes', 'sujet', 'sujet2'];
+const secs = {};
+TABS.forEach(k => { secs[k] = document.getElementById(k); });
+const tabLinks = $$('.nav a'), retourBtn = $('#retour');
+let cur = '', retour = null;
+function tabOf(el){
+  const s = el.closest('main > section');
+  return s && secs[s.id] ? s.id : '';
+}
+function go(tab, y){
+  if (!secs[tab]) return;
+  const change = tab !== cur;
+  if (change){
+    if (cur) store.pos[cur] = Math.round(window.scrollY);
+    sugHide();
+    cur = store.onglet = tab;
+    TABS.forEach(k => secs[k].classList.toggle('on', k === tab));
+    tabLinks.forEach(a => {
+      if (a.getAttribute('href') === '#' + tab) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    if (retour && retour.tab === tab) retour = null;
+    retourBtn.hidden = !retour;
+    document.body.classList.toggle('a-retour', !!retour);
+  }
+  if (typeof y === 'number') window.scrollTo(0, y);
+  else if (change) window.scrollTo(0, store.pos[tab] || 0);
+  saveSoon();
+}
+/* va à un élément de la page : change d'onglet et déplie le bloc qui le contient */
+function voir(id){
+  if (secs[id]){ go(id); return true; }
+  const el = id ? document.getElementById(id) : null, tab = el ? tabOf(el) : '';
+  if (!tab) return false;
+  for (let d = el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+  go(tab);
+  el.scrollIntoView();
+  return true;
+}
+document.addEventListener('click', e => {
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  let id = a.getAttribute('href').slice(1);
+  try { id = decodeURIComponent(id); } catch (err) {}
+  if (secs[id]){
+    e.preventDefault();
+    go(id, id === cur ? 0 : undefined);
+    return;
+  }
+  const el = id ? document.getElementById(id) : null, tab = el ? tabOf(el) : '';
+  if (!tab) return;
+  e.preventDefault();
+  if (tab !== cur && a.closest('.exo')) retour = {tab: cur, y: Math.round(window.scrollY), el: a};
+  voir(id);
+});
+retourBtn.addEventListener('click', () => {
+  const r = retour;
+  if (!r) return;
+  go(r.tab, r.y);
+  if (r.el && document.contains(r.el)) r.el.focus({preventScroll: true});
+});
+document.addEventListener('toggle', e => {
+  const d = e.target;
+  if (!d.id || !d.classList || !d.classList.contains('pli')) return;
+  if (d.open) store.plis[d.id] = 1; else delete store.plis[d.id];
+  saveSoon();
+}, true);
+let posT = 0;
+window.addEventListener('scroll', () => {
+  clearTimeout(posT);
+  posT = setTimeout(() => { if (cur){ store.pos[cur] = Math.round(window.scrollY); saveSoon(); } }, 250);
+}, {passive: true});
+function flush(){
+  if (cur) store.pos[cur] = Math.round(window.scrollY);
+  try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
+}
+window.addEventListener('pagehide', flush);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
+
 /* ---------- mise en place ---------- */
 function init(again){
   $$('.exo[data-exo]').forEach(card => {
@@ -2082,7 +2247,12 @@ function init(again){
   }
 }
 init(false);
-window.__blanc = {SOL, NUMS, AMORT, COCHES};
+$$('details.pli[id]').forEach(d => { if (store.plis[d.id]) d.open = true; });
+try { history.scrollRestoration = 'manual'; } catch (e) {}
+let h0 = '';
+try { h0 = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+if (!voir(h0)) go(secs[store.onglet] ? store.onglet : 'cours');
+window.__blanc = {SOL, NUMS, AMORT, COCHES, go, voir};
 })();
 </script>
 </body>
