@@ -128,6 +128,11 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .tbl .nw{white-space:nowrap}
 .tbl .m{font-family:var(--mono);white-space:nowrap}
 .tbl tfoot td{font-weight:600;border-bottom:0;border-top:1.5px solid var(--ink-soft)}
+.tbl tr.pris td{background:var(--pen-soft)}
+.tbl.lire td:first-child{width:52%}
+.pas{padding-left:1.2rem;margin:.5rem 0;max-width:41rem}
+.pas li{margin:.55rem 0}
+.ici{display:block;font:400 .86rem/1.6 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink-soft);margin-top:.1rem}
 
 .jbox{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;overflow-x:auto;margin:.8rem 0;padding:.15rem .8rem .6rem}
 .journal{min-width:29rem;font-size:.92rem}
@@ -139,7 +144,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .journal .cr{padding-left:2.2rem}
 .journal .jd td{padding:.5rem 0 .1rem}
 .journal .jd span{display:flex;align-items:center;justify-content:center;gap:.6rem;font:400 .8rem var(--mono);color:var(--ink-soft)}
-.journal .jd span::before,.journal .jd span::after{content:"";height:1px;background:var(--rule);flex:0 1 5rem}
+.journal .jd span::before,.journal .jd span::after{content:"";height:1px;background:var(--rule);flex:1 1 0;max-width:5rem}
 
 .taccs{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:.8rem 0}
 .tacc{margin:0;background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:.5rem .8rem .6rem}
@@ -692,17 +697,88 @@ TVA à payer    57 749 − 35 527 = 22 222,00</pre>
 
   <article class="lesson" id="c-stocks">
     <h3><span class="num">11</span>Les stocks</h3>
-    <p class="regle">À l'inventaire, tu remplaces le stock de début d'année par celui de fin d'année.</p>
+    <p class="regle">Le stock final, c'est ce qui reste dans l'entrepôt le 31 décembre. Le dossier te demande sa valeur en euros, puis les écritures.</p>
+    <h4>Ce que le sujet te donne</h4>
+    <div class="scroll"><table class="tbl lire">
+      <thead><tr><th>Dans le sujet</th><th>Tu t'en sers pour</th></tr></thead>
+      <tbody>
+        <tr><td>« détient en stock 32,75 tonnes d'acier »</td><td>la quantité du stock final</td></tr>
+        <tr><td>« utilise la méthode du premier entré premier sorti »</td><td>la méthode : PEPS</td></tr>
+        <tr><td>Le tableau des achats</td><td>la valeur du stock final (étape 1)</td></tr>
+        <tr><td>La balance de l'an dernier : comptes 311 et 3911</td><td>le stock initial et l'ancienne dépréciation (étape 2)</td></tr>
+        <tr><td>« aucune dépréciation du stock n'est nécessaire »</td><td>la nouvelle dépréciation : ici aucune (étape 2)</td></tr>
+        <tr><td>« quelle aurait été la valorisation » en coût moyen pondéré</td><td>un deuxième chiffre à donner, sans écriture</td></tr>
+      </tbody>
+    </table></div>
+    <h4 id="c-stock-val">Étape 1 : la valeur du stock final</h4>
+    <p class="regle">PEPS (premier entré, premier sorti) : ce qui a été acheté en premier est parti en premier. Il reste donc les derniers achats.</p>
+    <div class="ex"><span class="tag">Exemple simple</span>
+      <p>Tu achètes 10 pièces à 5 €, puis 10 pièces à 6 €. Il en reste 12.</p>
+<pre class="calc">Les 10 dernières  10 × 6 = 60
+Il en manque 2     2 × 5 = 10
+Stock final PEPS         = 70</pre>
+    </div>
+    <div class="ex"><span class="tag">Décembre 2025</span>
+      <p>Il reste 32,75 tonnes d'acier. Tu pars de la dernière ligne du tableau des achats et tu remontes jusqu'à avoir 32,75. Les lignes surlignées sont celles que tu prends.</p>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>Date</th><th class="r">PU (€)</th><th class="r">Quantité (t)</th><th class="r">Montant</th></tr></thead>
+        <tbody>
+          <tr><td class="m">05/11</td><td class="r m">1 215,24</td><td class="r m">24,25</td><td class="r m">29 469,57</td></tr>
+          <tr><td class="m">17/11</td><td class="r m">1 425,32</td><td class="r m">17,45</td><td class="r m">24 871,83</td></tr>
+          <tr class="pris"><td class="m">24/11</td><td class="r m">1 045,27</td><td class="r m">32,00</td><td class="r m">33 448,64</td></tr>
+          <tr class="pris"><td class="m">04/12</td><td class="r m">1 120,07</td><td class="r m">12,00</td><td class="r m">13 440,86</td></tr>
+          <tr class="pris"><td class="m">15/12</td><td class="r m">1 263,64</td><td class="r m">5,50</td><td class="r m">6 950,00</td></tr>
+        </tbody>
+        <tfoot><tr><td>Totaux</td><td></td><td class="r m">91,20</td><td class="r m">108 180,90</td></tr></tfoot>
+      </table></div>
+<pre class="calc">15/12   5,50 t en entier   =  6 950,00
+04/12  12,00 t en entier   = 13 440,86
+Déjà 17,50 t : il en manque 15,25
+24/11  15,25 t × 1 045,27  = 15 940,37
+Stock final PEPS           = 36 331,23</pre>
+    </div>
+    <p class="regle">CMP (coût moyen pondéré) : un seul prix moyen pour tout le tableau. Total des montants ÷ total des quantités, puis × la quantité en stock.</p>
+    <div class="ex"><span class="tag">Exemple simple</span>
+      <p>Les mêmes 20 pièces, 12 en stock.</p>
+<pre class="calc">Prix moyen   (50 + 60) ÷ 20 = 5,50
+Stock final  12 × 5,50      = 66</pre>
+    </div>
+    <div class="ex"><span class="tag">Décembre 2025</span>
+      <p>« La période de référence étant le bimestre » : ce sont les deux mois du tableau. Tu prends ses deux totaux, sur la dernière ligne, et tu arrondis seulement à la fin.</p>
+<pre class="calc">108 180,90 ÷ 91,20 × 32,75 = 38 847,86</pre>
+    </div>
+    <div class="note"><span class="tag">Quelle valeur écrire</span><p>Celle de la méthode que le comptable utilise : PEPS dans les deux annales de décembre. Pour l'autre méthode, tu donnes le chiffre et c'est tout.</p></div>
+    <h4 id="c-stock-ecr">Étape 2 : les écritures</h4>
+    <p class="regle">Le compte 311 affiche encore le stock de l'an dernier, le stock initial. Tu l'annules, puis tu entres le stock final.</p>
     <ol>
-      <li>Annuler le stock initial (balance de l'an dernier) : 6031 au débit, 311 au crédit.</li>
+      <li>Annuler le stock initial : 6031 au débit, 311 au crédit.</li>
       <li>Entrer le stock final : 311 au débit, 6031 au crédit.</li>
-      <li>Annuler l'ancienne dépréciation : 3911 au débit, 7817 au crédit.</li>
-      <li>Stock final abîmé : nouvelle dépréciation, 6817 au débit, 3911 au crédit.</li>
     </ol>
-    <div class="ex"><span class="tag">Exemple</span>
-      <p>Stock initial 42 000, stock final 36 331,23, ancienne dépréciation 1 500, acier en bon état.</p>
+    <p class="regle">Même geste pour la dépréciation, qui note un stock abîmé : tu annules l'ancienne, tu entres la nouvelle.</p>
+    <ol start="3">
+      <li>Annuler l'ancienne dépréciation : 3911 au débit, 7817 au crédit.</li>
+      <li>Entrer la nouvelle, s'il y en a une : 6817 au débit, 3911 au crédit.</li>
+    </ol>
+    <div class="ex"><span class="tag">Exemple simple</span>
+      <p>L'an dernier : stock de 100, dépréciation de 10. Cette année : stock final de 80, dépréciation de 15.</p>
+      <div data-j="stockmini"></div>
+    </div>
+    <div class="ex"><span class="tag">Décembre 2025</span>
+      <p>La balance de l'an dernier affiche 42 000 au 311 et 1 500 au 3911. Stock final en PEPS : 36 331,23. L'acier est en bon état : pas de quatrième écriture.</p>
       <div data-j="stock25"></div>
     </div>
+    <details class="pli" id="c-6031"><summary>À quoi sert le 6031<span class="pli-n">pour comprendre</span></summary>
+    <div class="pli-b">
+    <p class="regle">Tes achats de l'année sont en charge au 601. Le 6031 les corrige pour ne garder que ce que tu as vraiment consommé.</p>
+    <div class="ex"><span class="tag">Exemple simple</span>
+      <p>Stock initial 100, achats de l'année 500, stock final 80.</p>
+<pre class="calc">Consommé     100 + 500 − 80 = 520
+Compte 601   les achats     = 500
+Compte 6031  + 100 − 80     =  20
+Charge       500 + 20       = 520</pre>
+    </div>
+    </div>
+    </details>
     <details class="pli" id="c-stock37"><summary>Le stock d'une société qui achète et revend<span class="pli-n">juin 2026</span></summary>
     <div class="pli-b">
     <p class="regle">Le stock passe en 37, sa variation en 6037, sa dépréciation en 397. Dépréciation = coût d'achat − prix de vente estimé.</p>
@@ -713,41 +789,60 @@ TVA à payer    57 749 − 35 527 = 22 222,00</pre>
     <p>Si la balance du sujet donne ses propres numéros (371 200, 397 120), recopie-les.</p>
     </div>
     </details>
-    <h4>Valoriser le stock final</h4>
-    <p class="regle">PEPS : il reste les derniers lots achetés. Tu remontes le tableau depuis le bas.</p>
-    <div class="ex"><span class="tag">Exemple</span>
-<pre class="calc">Stock final : 32,75 tonnes
-Lot du 15/12   5,50 t             =  6 950,00
-Lot du 04/12  12,00 t             = 13 440,86
-Lot du 24/11  15,25 t × 1 045,27  = 15 940,37
-              (32,75 − 17,50 = 15,25 t)
-Stock final PEPS                  = 36 331,23</pre>
-    </div>
-    <p class="regle">CMP : un seul prix moyen, total des montants ÷ total des quantités. Arrondis seulement à la fin.</p>
-    <div class="ex"><span class="tag">Exemple</span>
-<pre class="calc">108 180,90 ÷ 91,20 × 32,75 = 38 847,86</pre>
-    </div>
     <div class="note ok"><span class="tag">Lien entre dossiers</span><p>Les montants du tableau des achats sont les totaux HT de tes factures du dossier 1, transport compris.</p></div>
   </article>
 
   <article class="lesson" id="c-amort">
     <h3><span class="num">12</span>Amortissements et cession</h3>
-    <h4>Le linéaire</h4>
-    <p class="regle">La même dotation chaque année, au prorata des jours la première année (année de 360 jours, mois de 30).</p>
-    <div class="ex"><span class="tag">Exemple</span>
-      <p>Mobilier de 4 500 € sur 10 ans, mis en service le 1er novembre.</p>
-<pre class="calc">4 500 ÷ 10 × 60 ÷ 360 = 75,00</pre>
+    <p class="regle">Une machine sert plusieurs années : chaque 31 décembre, tu passes une part de son prix en charge. Cette part s'appelle la dotation.</p>
+    <div class="ex"><span class="tag">Exemple simple</span>
+      <p>Machine de 10 000 € qui sert 5 ans : 10 000 ÷ 5 = 2 000 par an.</p>
+      <div data-j="amortmini"></div>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>Fin de l'année</th><th class="r">Dotation</th><th class="r">Cumul</th><th class="r">Valeur nette</th></tr></thead>
+        <tbody>
+          <tr><td class="m">1</td><td class="r m">2 000</td><td class="r m">2 000</td><td class="r m">8 000</td></tr>
+          <tr><td class="m">2</td><td class="r m">2 000</td><td class="r m">4 000</td><td class="r m">6 000</td></tr>
+          <tr><td class="m">3</td><td class="r m">2 000</td><td class="r m">6 000</td><td class="r m">4 000</td></tr>
+          <tr><td class="m">4</td><td class="r m">2 000</td><td class="r m">8 000</td><td class="r m">2 000</td></tr>
+          <tr><td class="m">5</td><td class="r m">2 000</td><td class="r m">10 000</td><td class="r m">0</td></tr>
+        </tbody>
+      </table></div>
+      <p>Cumul = total des dotations déjà passées, c'est le solde du compte 28154. Valeur nette = prix d'achat − cumul. Le « tableau d'amortissement » de l'examen, c'est ce tableau.</p>
+    </div>
+    <h4>Ce que le sujet te donne</h4>
+    <div class="scroll"><table class="tbl lire">
+      <thead><tr><th>Dans le sujet</th><th>Tu t'en sers pour</th></tr></thead>
+      <tbody>
+        <tr><td>Le mobilier « mis en service le 1er novembre 2025 », « en linéaire sur 10 ans »</td><td>la dotation du bien neuf. Son prix est dans ton dossier 1.</td></tr>
+        <tr><td>« Le 31 octobre 2025, l'entreprise a cédé une machine industrielle »</td><td>le jour où tu arrêtes d'amortir cette machine</td></tr>
+        <tr><td>L'écriture déjà passée par le comptable</td><td>rien à refaire : le prix de vente est écrit</td></tr>
+        <tr><td>« acquise et mise en service le 15 avril 2021 pour un prix de 48 000 € », « en dégressif sur 6 ans »</td><td>le tableau d'amortissement, puis la sortie de la machine</td></tr>
+      </tbody>
+    </table></div>
+    <p>Tu rends le tableau de la machine vendue, puis trois écritures : la dotation du bien neuf, la dotation de l'année de la machine vendue, sa sortie.</p>
+    <h4 id="c-lineaire">Le linéaire</h4>
+    <p class="regle">La même dotation chaque année : prix ÷ durée. La première année, tu ne comptes que les jours depuis la mise en service (mois de 30 jours, année de 360).</p>
+    <div class="ex"><span class="tag">Décembre 2025</span>
+      <p>Mobilier de 4 500 € sur 10 ans, mis en service le 1er novembre : il sert 2 mois en 2025.</p>
+<pre class="calc">Une année  4 500 ÷ 10      = 450,00
+Jours      2 mois × 30     =  60
+Dotation   450 × 60 ÷ 360  =  75,00</pre>
       <div data-j="amort25"></div>
     </div>
-    <h4>Le dégressif</h4>
-    <ol>
-      <li>Taux = (1 ÷ durée) × coefficient.</li>
-      <li>Première année : valeur d'origine × taux × mois ÷ 12, en comptant depuis le 1er du mois d'achat.</li>
-      <li>Ensuite : valeur nette × taux.</li>
-      <li>Dès que 1 ÷ exercices restants dépasse le taux dégressif : valeur nette ÷ exercices restants, jusqu'à la fin.</li>
-    </ol>
-    <div class="ex"><span class="tag">Exemple</span>
-      <p>Machine de 48 000 € achetée le 15 avril 2021, 6 ans, coefficient 1,75 : taux de 29,17 %.</p>
+    <h4 id="c-degressif">Le dégressif</h4>
+    <p class="regle">Tu amortis plus au début : chaque année, tu appliques un taux à ce qui reste (la valeur nette), pas au prix d'achat.</p>
+    <div class="ex"><span class="tag">Exemple simple</span>
+      <p>10 000 € à 35 % : 3 500 la première année. Il reste 6 500, donc 35 % de 6 500 = 2 275 la deuxième.</p>
+    </div>
+    <div class="ex"><span class="tag">Décembre 2025, pas à pas</span>
+      <p>Machine de 48 000 € achetée le 15 avril 2021, dégressif sur 6 ans, coefficient 1,75.</p>
+      <ol class="pas">
+        <li>Le taux : 1 ÷ durée × coefficient.<span class="ici">1 ÷ 6 × 1,75 = 29,17 %</span></li>
+        <li>La première année : prix × taux × mois ÷ 12. Le mois d'achat compte en entier.<span class="ici">Avril à décembre : 9 mois</span><span class="ici">48 000 × 29,17 % × 9/12 = 10 500,00</span><span class="ici">Il reste 48 000 − 10 500 = 37 500</span></li>
+        <li>Les années suivantes : ce qui reste × taux.<span class="ici">2022 : 37 500 × 29,17 % = 10 937,50</span><span class="ici">Il reste 26 562,50</span><span class="ici">2023 : 26 562,50 × 29,17 % = 7 747,40</span><span class="ici">Il reste 18 815,10</span></li>
+        <li>La fin : dès que 1 ÷ exercices restants dépasse le taux, tu passes en linéaire : ce qui reste, en parts égales.<span class="ici">2024 : il reste 3 exercices</span><span class="ici">1 ÷ 3 = 33,33 %, plus que 29,17 %</span><span class="ici">18 815,10 ÷ 3 = 6 271,70 par an</span></li>
+      </ol>
       <div class="scroll"><table class="tbl">
         <thead><tr><th>Exercice</th><th class="r">Dotation</th><th class="r">Valeur nette</th><th>Méthode</th></tr></thead>
         <tbody>
@@ -760,22 +855,26 @@ Stock final PEPS                  = 36 331,23</pre>
         </tbody>
       </table></div>
     </div>
-    <div class="note"><span class="tag">Piège</span><p>La première année, même incomplète, compte pour un exercice : le plan finit fin 2026, pas en 2027.</p></div>
-    <h4>La cession</h4>
-    <p class="regle">Trois écritures. Le sujet a déjà passé la troisième : il te reste les deux premières.</p>
-    <ol>
-      <li>La dotation de l'année, jusqu'au jour de la vente.</li>
-      <li>La sortie : amortissements cumulés au débit, valeur nette en 657 au débit, valeur d'origine au crédit.</li>
-      <li>Le prix de vente : 512 au débit, 757 et 4457 au crédit.</li>
-    </ol>
-    <div class="ex"><span class="tag">Exemple</span>
-      <p>La machine est vendue 7 000 € HT le 31 octobre 2025.</p>
-<pre class="calc">Dotation 2025  6 271,70 × 10/12   =  5 226,42
+    <div class="note"><span class="tag">Deux pièges</span><ul>
+      <li>La première année, même incomplète, compte pour un exercice : le plan finit fin 2026, pas en 2027.</li>
+      <li>Calcule avec 1,75 ÷ 6, pas avec 29,17 % arrondi : sinon tu trouves 10 501,20 au lieu de 10 500,00.</li>
+    </ul></div>
+    <h4 id="c-cession">La cession</h4>
+    <p class="regle">Tu vends la machine : elle sort des comptes. Tu vides son prix d'achat (2154) et son cumul (28154). La différence, sa valeur nette, part en charge au 657.</p>
+    <div class="ex"><span class="tag">Exemple simple</span>
+      <p>La machine de 10 000 € a 2 ans : cumul 4 000, valeur nette 6 000. Tu la vends 7 000 € HT.</p>
+      <div data-j="cessionmini"></div>
+      <p>Gain : 7 000 − 6 000 = 1 000.</p>
+    </div>
+    <p class="regle">À l'examen, le prix de vente est déjà écrit dans le sujet. Il te reste deux écritures : la dotation de l'année jusqu'au jour de la vente, puis la sortie.</p>
+    <div class="ex"><span class="tag">Décembre 2025</span>
+      <p>La machine de 48 000 € est vendue 7 000 € HT le 31 octobre 2025 : 10 mois d'amortissement cette année-là.</p>
+<pre class="calc">Dotation 2025  6 271,70 × 10 ÷ 12 =  5 226,42
 Cumul  10 500 + 10 937,50 + 7 747,40
        + 6 271,70 + 5 226,42      = 40 683,02
 Valeur nette   48 000 − 40 683,02 =  7 316,98</pre>
       <div data-j="cession25"></div>
-      <p>Résultat de la cession : 7 000 − 7 316,98 = −316,98.</p>
+      <p>Le cumul : les dotations de 2021 à 2024 du tableau, plus celle de 2025 que tu viens de calculer. Résultat : 7 000 − 7 316,98 = −316,98, une perte.</p>
     </div>
     <div class="note"><span class="tag">Numéros récents</span><p>657 et 757 remplacent 675 et 775 depuis 2025.</p></div>
     <details class="pli" id="c-lin"><summary>Compter les jours en linéaire<span class="pli-n">décembre 2024</span></summary>
@@ -1449,6 +1548,9 @@ const EX = {
   stock25: [[`31-déc-25`, [[`603110`, `D`, 42000], [`311000`, `C`, 42000]]], [`31-déc-25`, [[`311000`, `D`, 36331.23], [`603110`, `C`, 36331.23]]], [`31-déc-25`, [[`391100`, `D`, 1500], [`781700`, `C`, 1500]]]],
   amort25: [[`31-déc-25`, [[`681100`, `D`, 75], [`281840`, `C`, 75]]]],
   cession25: [[`31-déc-25`, [[`681100`, `D`, 5226.42], [`281540`, `C`, 5226.42]]], [`31-déc-25`, [[`281540`, `D`, 40683.02], [`657000`, `D`, 7316.98], [`215400`, `C`, 48000]]]],
+  stockmini: [[`1. Annuler le stock initial`, [[`603110`, `D`, 100], [`311000`, `C`, 100]]], [`2. Entrer le stock final`, [[`311000`, `D`, 80], [`603110`, `C`, 80]]], [`3. Annuler l'ancienne dépréciation`, [[`391100`, `D`, 10], [`781700`, `C`, 10]]], [`4. Entrer la nouvelle`, [[`681700`, `D`, 15], [`391100`, `C`, 15]]]],
+  amortmini: [[`Chaque 31 décembre`, [[`681100`, `D`, 2000], [`281540`, `C`, 2000]]]],
+  cessionmini: [[`La machine sort des comptes`, [[`281540`, `D`, 4000], [`657000`, `D`, 6000], [`215400`, `C`, 10000]]], [`Le prix de vente`, [[`512000`, `D`, 8400], [`757000`, `C`, 7000], [`445700`, `C`, 1400]]]],
   cessionEnonce: [[`31-août-26`, [[`512000`, `D`, 7200], [`757000`, `C`, 6000, `Produits des cessions`], [`445700`, `C`, 1200]]]]
 };
 const EXT = {
@@ -1578,7 +1680,7 @@ const SOL = {
     tol: 0.051,
     i: `Quatre écritures : annuler le stock initial, entrer le stock final, annuler l'ancienne dépréciation, créer la nouvelle.`,
     why: `Le stock initial vient de la balance 2025, pas du tableau. L'ancienne dépréciation se reprend en entier, la nouvelle se dote. Le 681 700 est celui de la correction de juin 2026.`,
-    cours: `c-stocks`
+    cours: `c-stock-ecr`
   },
   'd4': {
     c: [[`31-déc-26`, [[`681100`, `D`, 187.50], [`281840`, `C`, 187.50]]], [`31-déc-26`, [[`681100`, `D`, 9295], [`281540`, `C`, 9295]]], [`31-déc-26`, [[`281540`, `D`, 75352.50], [`657000`, `D`, 4647.50], [`215400`, `C`, 80000]]]],
@@ -1586,7 +1688,7 @@ const SOL = {
     i: `Trois écritures : la dotation des bureaux (3 mois), la dotation 2026 de la machine jusqu'à la vente, la sortie de la machine. Le prix de vente est déjà passé.`,
     calc: [`Bureaux        6 000 ÷ 8 × 90 ÷ 360                           =    187,50`, `Machine 2026   13 942,50 × 8/12                               =  9 295,00`, `Cumul          14 000 + 23 100 + 15 015 + 13 942,50 + 9 295   = 75 352,50`, `Valeur nette   80 000 − 75 352,50                             =  4 647,50`],
     why: `Le cumul contient la dotation 2026. Résultat de la cession : 6 000 − 4 647,50 = 1 352,50 de gain.`,
-    cours: `c-amort`
+    cours: `c-cession`
   },
   's2-01': {
     c: [[`30-nov-26`, [[`445700`, `D`, 30400], [`445600`, `C`, 18400], [`445500`, `C`, 12000]]], [`19-déc-26`, [[`445500`, `D`, 12000], [`512000`, `C`, 12000]]]],
@@ -1695,13 +1797,13 @@ const WSOL = {
     i: `PEPS : pars du 14 décembre et remonte jusqu'à 28,40 m³, le dernier lot est pris en partie. CMP : total des montants ÷ total des quantités.`,
     calc: [`Lot du 14/12    6,00 m³                              =  7 500,00`, `Lot du 05/12   12,00 m³                              = 10 152,28`, `Lot du 26/11   28,40 − 18,00 = 10,40 m³ × 880,40     =  9 156,16`, `Stock final PEPS                                     = 26 808,44`, ``, `CMP   67 960,78 ÷ 72,50 × 28,40                      = 26 621,88`],
     why: `Le lot du 26 novembre compte pour 10,40 m³ sur 22. En CMP, arrondir le prix moyen à 937,40 décale le résultat de 28 centimes.`,
-    cours: `c-stocks`
+    cours: `c-stock-val`
   },
   'd4-tab': {
     i: `Taux : 1/5 × 1,75. Première année : 6 mois. Chaque année, compare ce taux à 1 ÷ exercices restants (2022 compte pour un des 5). Dernière ligne : jusqu'au 31 août.`,
     calc: [`Taux dégressif  1/5 × 1,75 = 35 %`, ``, `2022  80 000 × 35 % × 6/12  = 14 000,00   reste 66 000,00`, `2023  66 000 × 35 %         = 23 100,00   reste 42 900,00   (linéaire sur 4 ans : 25 %)`, `2024  42 900 × 35 %         = 15 015,00   reste 27 885,00   (linéaire sur 3 ans : 33,33 %)`, `2025  27 885 ÷ 2            = 13 942,50   reste 13 942,50   (linéaire sur 2 ans : 50 %)`, `2026  13 942,50 × 8/12      =  9 295,00   reste  4 647,50   (janvier à août)`],
     why: `Bascule en 2025 : il reste 2 exercices et 50 % dépasse 35 %. En 2024, 33,33 % restait sous 35 %.`,
-    cours: `c-amort`
+    cours: `c-degressif`
   }
 };
 const ACC = {'608124': '608', '311000': '31', '391100': '391', '603110': '6031', '609700': '609'};
