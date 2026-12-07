@@ -157,6 +157,9 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .pli-n{margin-left:auto;font:400 .8rem var(--mono);color:var(--ink-soft)}
 .pli .accts{margin:0;padding:.15rem .85rem .75rem}
 
+.pli>ul:not(.accts){margin:0;padding:.1rem 1rem .8rem 2.1rem;font-size:.95rem}
+.fin-cours{margin-top:2.4rem}
+
 /* sujet */
 .mode{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:.8rem 1.1rem;margin:1.2rem 0}
 .mode ul{margin:.3rem 0}
@@ -288,6 +291,7 @@ td.s-bad .in{border-bottom-color:var(--bad)}
   .journal .n{width:3.9rem}
   .journal .r{width:4.9rem}
   .journal .cr{padding-left:.9rem}
+  .journal td:nth-child(2){overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
   .tbl th,.tbl td{padding:.4rem .35rem;font-size:.84rem}
   .tbl th{font-size:.72rem}
 }
@@ -333,7 +337,7 @@ td.s-bad .in{border-bottom-color:var(--bad)}
 <!-- ===================================================== COURS -->
 <section id="cours">
   <h2>Tout comprendre avant de commencer</h2>
-  <p class="lead">Chaque partie tient en une règle, puis un exemple tiré de l'annale de décembre 2025 (société Arthur). La partie 13 reprend ce que les annales de décembre 2024 et de juin 2026 ajoutent.</p>
+  <p class="lead">Chaque partie tient en une règle, puis des exemples tirés des trois annales. Sans date, l'exemple vient de décembre 2025 (société Arthur).</p>
 
   <article class="lesson" id="c-bases">
     <h3><span class="num">1</span>Les bases : débit, crédit, TVA</h3>
@@ -387,7 +391,7 @@ td.s-bad .in{border-bottom-color:var(--bad)}
       </tbody>
     </table></div>
     <p>La remise ne s'écrit nulle part : tu pars du net. Le choix entre 601 et 607, ou entre 608 et 624, vient de l'en-tête du sujet (partie 2).</p>
-    <div class="ex"><span class="tag">Exemple d'achat</span>
+    <div class="ex"><span class="tag">Exemple d'achat, société qui fabrique</span>
       <p>12 tonnes d'acier à 1 300 €, remise 20 %, transport 960,86 €.</p>
 <pre class="calc">Prix brut       1 300 × 12       = 15 600,00
 Net commercial  15 600 × 0,80    = 12 480,00
@@ -395,6 +399,14 @@ Total HT        12 480 + 960,86  = 13 440,86
 TVA             13 440,86 × 20 % =  2 688,17
 TTC                              = 16 129,03</pre>
       <div data-j="achat25"></div>
+    </div>
+    <div class="ex" id="c-negoce"><span class="tag">Exemple d'achat, société qui achète et revend (décembre 2024)</span>
+      <p>45 000 agglos à 0,55 €, remise 20 %, transport 361,29 €.</p>
+<pre class="calc">Net       45 000 × 0,55 × 0,80 = 19 800,00
+Total HT  19 800 + 361,29      = 20 161,29
+TVA       20 161,29 × 20 %     =  4 032,26
+TTC                            = 24 193,55</pre>
+      <div data-j="negoce24"></div>
     </div>
     <div class="ex"><span class="tag">Exemple de vente</span>
       <p>Prix brut 2 500 €, remise 7 %, transport 200,25 €.</p>
@@ -405,6 +417,13 @@ TTC                              = 3 030,30</pre>
       <div data-j="vente25"></div>
     </div>
     <div class="note"><span class="tag">Piège</span><p>L'escompte annoncé sur la facture ne s'écrit pas ce jour-là. Il s'écrit au paiement.</p></div>
+    <h4 id="c-avoir">L'avoir d'un fournisseur</h4>
+    <p class="regle">La facture à l'envers : 401 au débit. Le retour annule l'achat (607), le rabais va en 609.</p>
+    <div class="ex"><span class="tag">Exemple, juin 2026</span>
+      <p>Retour de 500 € HT de gouttières, plus 50 € HT de geste commercial.</p>
+      <div data-j="avoir26"></div>
+    </div>
+    <p>Jamais tombé, mais possible : l'avoir que tu envoies à un client. C'est la vente à l'envers, avec le rabais en 709.</p>
   </article>
 
   <article class="lesson" id="c-escompte">
@@ -431,6 +450,15 @@ Payé      16 129,03 − 107,53 − 21,50
       <p>765 est l'escompte que tu obtiens. Le 4456 passe au crédit : tu récupères moins de TVA. Le calcul donne 21,51 : la correction retient 21,50 pour tomber sur 16 000,00.</p>
     </div>
     <div class="note ok"><span class="tag">Vérification</span><p>Le montant en banque doit se retrouver dans le relevé du dossier 2 (ici 3 000,00 et 16 000,00).</p></div>
+    <h4 id="c-escrap">L'escompte caché dans le rapprochement</h4>
+    <p class="regle">Un virement plus petit que le TTC de la facture : l'escompte a été pris. Tu passes le règlement avec escompte.</p>
+    <div class="ex"><span class="tag">Exemple, décembre 2024</span>
+      <p>Facture au client Alban : 1 388,89 HT, 1 666,67 TTC, escompte 1 %. Le rapprochement montre un virement reçu de 1 650,00.</p>
+<pre class="calc">Escompte  1 388,89 × 1 %          =    13,89
+TVA       13,89 × 20 %            =     2,78
+Reçu      1 666,67 − 13,89 − 2,78 = 1 650,00</pre>
+      <div data-j="escrap24"></div>
+    </div>
   </article>
 
   <article class="lesson" id="c-avances">
@@ -440,8 +468,9 @@ Payé      16 129,03 − 107,53 − 21,50
       <li>Tu verses une avance : 4091 au débit, 512 au crédit.</li>
       <li>Tu reçois une avance : 512 au débit, 4191 au crédit.</li>
       <li>La facture arrive : tu l'écris en entier, et l'avance repasse de l'autre côté.</li>
+      <li>Avance pour acheter une immobilisation : 238 à la place du 4091 (partie 6).</li>
     </ul>
-    <div class="ex"><span class="tag">Exemple</span>
+    <div class="ex"><span class="tag">Exemple : tu verses une avance</span>
       <p>Avance de 2 000 € à Sympa, puis facture : 7 500 € brut, remise 10 %, transport 200 €.</p>
 <pre class="calc">Total HT   7 500 × 0,90 + 200 = 6 950,00
 TVA        6 950 × 20 %       = 1 390,00
@@ -449,11 +478,29 @@ TTC                           = 8 340,00
 Reste dû   8 340 − 2 000      = 6 340,00</pre>
       <div data-j="avance25"></div>
     </div>
+    <div class="ex" id="c-avclient"><span class="tag">Exemple : tu reçois une avance (juin 2026)</span>
+      <p>Avance de 200 €, puis facture : 480 € HT, livraison 20 € HT.</p>
+      <div data-j="avclient26"></div>
+      <p>L'avance (4191) repasse au débit : le client doit le reste, 400.</p>
+    </div>
     <div class="note"><span class="tag">Piège</span><p>La TVA se calcule sur toute la facture, pas sur le reste à payer.</p></div>
   </article>
 
-  <article class="lesson" id="c-prodimmo">
-    <h3><span class="num">6</span>La production immobilisée</h3>
+  <article class="lesson" id="c-immo">
+    <h3><span class="num">6</span>Les immobilisations : acheter ou fabriquer</h3>
+    <h4>Acheter</h4>
+    <p class="regle">L'avance va en 238, la dette en 404. Les frais de livraison, d'installation ou de mise en service s'ajoutent au prix du bien.</p>
+    <div class="ex"><span class="tag">Exemple, décembre 2024</span>
+      <p>Avance de 5 000 €, puis facture : camion 40 000 € HT, mise en service 400 € HT, carte grise 810 € sans TVA.</p>
+      <div data-j="immo24"></div>
+      <p>La carte grise est une taxe : 635, hors TVA. TVA = 40 400 × 20 %.</p>
+    </div>
+    <div class="ex"><span class="tag">Exemple, juin 2026</span>
+      <p>Avance de 800 €, puis facture : ordinateur 1 100 € HT, livraison et installation 100 € HT, deux logiciels à 600 et 1 200 € HT.</p>
+      <div data-j="immo26"></div>
+      <p>L'ordinateur va en 2183, les logiciels en 205.</p>
+    </div>
+    <h4 id="c-prodimmo">Fabriquer pour soi : la production immobilisée</h4>
     <p class="regle">L'entreprise fabrique un bien pour elle-même : classe 2 au débit, 722 au crédit, pour le coût de production. La correction ajoute la TVA des deux côtés.</p>
     <div class="ex"><span class="tag">Exemple</span>
       <p>Mobilier fabriqué pour 4 500 € HT.</p>
@@ -475,6 +522,15 @@ Capital   6 160,63 − 595,00     = 5 565,63</pre>
       <div data-j="emp25"></div>
     </div>
     <div class="note"><span class="tag">Piège</span><p>Le taux est annuel : × 3/12 pour un trimestre, × 6/12 pour un semestre, × 1/12 pour un mois.</p></div>
+    <p class="regle" id="c-2ech">Deux échéances : les intérêts de la deuxième se calculent sur le capital qui reste après la première.</p>
+    <div class="ex"><span class="tag">Exemple, juin 2026</span>
+      <p>12 000 € à 4,25 % par an, échéances mensuelles de 355,62 €.</p>
+<pre class="calc">Intérêts 1  12 000 × 4,25 % ÷ 12    =  42,50
+Capital 1   355,62 − 42,50          = 313,12
+Intérêts 2  11 686,88 × 4,25 % ÷ 12 =  41,39
+Capital 2   355,62 − 41,39          = 314,23</pre>
+      <div data-j="ech26"></div>
+    </div>
   </article>
 
   <article class="lesson" id="c-charges">
@@ -501,7 +557,17 @@ Capital   6 160,63 − 595,00     = 5 565,63</pre>
         <tr><td>Frais de banque</td><td class="m">627</td></tr>
       </tbody>
     </table></div>
-    <p>601, 606, 607, 622, 624, 625 et 627 figurent dans les corrections des annales. Vérifie les autres dans le plan de l'examen.</p>
+    <p>601, 606, 607, 622, 624, 625 et 627 figurent dans les corrections des annales. Vérifie les autres dans ton plan des comptes.</p>
+    <h4 id="c-divers">Trois écritures courtes</h4>
+    <ul>
+      <li>Transporteur payé pour livrer tes clients : 624. Payé comptant, donc 512 sans passer par le 401.</li>
+      <li>Intérêts du découvert : 661, sans TVA.</li>
+      <li>TVA non déductible : la charge s'écrit TTC, sans ligne de TVA.</li>
+    </ul>
+    <div class="ex"><span class="tag">Exemple, juin 2026</span>
+      <p>Transporteur 2 300 € HT payé par virement, intérêts du découvert 145,23 €, cocktail de fin d'année 74,25 € TTC payé par chèque.</p>
+      <div data-j="divers26"></div>
+    </div>
   </article>
 
   <article class="lesson" id="c-tva">
@@ -511,7 +577,15 @@ Capital   6 160,63 − 595,00     = 5 565,63</pre>
     <div class="ex"><span class="tag">Exemple</span>
       <div data-j="tvapay25"></div>
     </div>
-    <h4>Déclarer la TVA du mois</h4>
+    <p class="regle" id="c-tvanov">Si le 4455 de la balance est à zéro, tu déclares toi-même novembre avec les chiffres du sujet, puis tu paies.</p>
+    <div class="ex"><span class="tag">Exemple, décembre 2024</span>
+      <p>Ventes de novembre : 288 745 € HT. TVA déductible de novembre : 35 527 €.</p>
+<pre class="calc">TVA collectée  288 745 × 20 %  = 57 749,00
+TVA à payer    57 749 − 35 527 = 22 222,00</pre>
+      <div data-j="tvanov24"></div>
+      <p>Ces lignes entrent dans tes comptes en T de décembre : 57 749 au débit du 4457, 35 527 au crédit du 4456.</p>
+    </div>
+    <h4 id="c-tvadec">Déclarer la TVA du mois</h4>
     <p class="regle">Tu calcules les soldes de 4456 et de 4457, puis tu les vides dans 4455.</p>
     <ol>
       <li>Un compte en T pour 4456, un pour 4457.</li>
@@ -519,25 +593,34 @@ Capital   6 160,63 − 595,00     = 5 565,63</pre>
       <li>Chaque TVA écrite au dossier 1, du côté où tu l'as écrite.</li>
       <li>L'écriture : 4457 au débit, 4456 au crédit, la différence en 4455.</li>
     </ol>
+    <p class="regle">Quand la déclaration de décembre arrive à la fin du sujet, elle reprend la TVA de tous les dossiers.</p>
     <div class="ex"><span class="tag">Exemple</span>
       <div class="taccs" data-t="tva25"></div>
       <div data-j="tvadec25"></div>
     </div>
     <div class="note"><span class="tag">Coquille de la correction 2025</span><p>Elle affiche 50 000,00 parce qu'elle a écrit 21,05 au lieu de 21,50. Le calcul exact donne 50 000,45.</p></div>
+    <p>Jamais tombé, mais possible : la TVA déductible dépasse la collectée. Le crédit de TVA (44567) passe au débit, sans 4455.</p>
   </article>
 
   <article class="lesson" id="c-rappro">
-    <h3><span class="num">10</span>Dossier 2 : le rapprochement bancaire</h3>
+    <h3><span class="num">10</span>Le rapprochement bancaire</h3>
     <p class="regle">Colonne de gauche : ce que la banque a passé et que tu n'as pas encore écrit. Tu passes ces lignes, sauf celles déjà faites au dossier 1. Colonne de droite : rien à écrire.</p>
     <div class="ex"><span class="tag">Exemple</span>
       <p>Dans l'annale, il restait trois paiements à des fournisseurs et les frais de tenue de compte.</p>
       <div data-j="rap25"></div>
     </div>
-    <p>Un virement reçu d'un client : 512 au débit, 411 au crédit.</p>
+    <p>Autres lignes vues dans les rapprochements :</p>
+    <ul>
+      <li>virement reçu d'un client : 512 au débit, 411 au crédit ;</li>
+      <li>virement plus petit que la facture : l'escompte a été pris (partie 4) ;</li>
+      <li>paiement d'un fournisseur d'immobilisations : 404 au débit ;</li>
+      <li>prélèvement EDF : 401 au débit, tu écris seulement le règlement ;</li>
+      <li>TVA de novembre : 4455 au débit.</li>
+    </ul>
   </article>
 
   <article class="lesson" id="c-stocks">
-    <h3><span class="num">11</span>Dossier 3 : les stocks</h3>
+    <h3><span class="num">11</span>Les stocks</h3>
     <p class="regle">À l'inventaire, tu remplaces le stock de début d'année par celui de fin d'année.</p>
     <ol>
       <li>Annuler le stock initial (balance de l'an dernier) : 6031 au débit, 311 au crédit.</li>
@@ -549,6 +632,12 @@ Capital   6 160,63 − 595,00     = 5 565,63</pre>
       <p>Stock initial 42 000, stock final 36 331,23, ancienne dépréciation 1 500, acier en bon état.</p>
       <div data-j="stock25"></div>
     </div>
+    <p class="regle" id="c-stock37">Société qui achète et revend : le stock passe en 37, sa variation en 6037, sa dépréciation en 397. Dépréciation = coût d'achat − prix de vente estimé.</p>
+    <div class="ex"><span class="tag">Exemple, juin 2026</span>
+      <p>Stock initial 25 200, stock final 22 350. Un lot acheté 5 000 € ne se vendra que 4 000 €.</p>
+      <div data-j="stock26"></div>
+    </div>
+    <p>Si la balance du sujet donne ses propres numéros (371 200, 397 120), recopie-les.</p>
     <h4>Valoriser le stock final</h4>
     <p class="regle">PEPS : il reste les derniers lots achetés. Tu remontes le tableau depuis le bas.</p>
     <div class="ex"><span class="tag">Exemple</span>
@@ -567,7 +656,7 @@ Stock final PEPS                  = 36 331,23</pre>
   </article>
 
   <article class="lesson" id="c-amort">
-    <h3><span class="num">12</span>Dossier 4 : amortissements et cession</h3>
+    <h3><span class="num">12</span>Amortissements et cession</h3>
     <h4>Le linéaire</h4>
     <p class="regle">La même dotation chaque année, au prorata des jours la première année (année de 360 jours, mois de 30).</p>
     <div class="ex"><span class="tag">Exemple</span>
@@ -614,101 +703,7 @@ Valeur nette   48 000 − 40 683,02 =  7 316,98</pre>
       <p>Résultat de la cession : 7 000 − 7 316,98 = −316,98.</p>
     </div>
     <div class="note"><span class="tag">Numéros récents</span><p>657 et 757 remplacent 675 et 775 depuis 2025.</p></div>
-  </article>
-
-  <article class="lesson" id="c-variantes">
-    <h3><span class="num">13</span>Ce que les deux autres annales ajoutent</h3>
-    <p class="regle">Décembre 2024 (société Zébulon) et juin 2026 (société Gouzinc) : deux sociétés qui achètent et revendent, avec des écritures absentes de l'annale 2025.</p>
-
-    <h4 id="c-negoce">La société achète et revend</h4>
-    <p class="regle">607 à l'achat, 707 à la vente. Sans les subdivisions du 608, le transport sur achat va en 624 000 (6241 admis).</p>
-    <div class="ex"><span class="tag">Exemple, décembre 2024</span>
-      <p>45 000 agglos à 0,55 €, remise 20 %, transport 361,29 €.</p>
-<pre class="calc">Net       45 000 × 0,55 × 0,80 = 19 800,00
-Total HT  19 800 + 361,29      = 20 161,29
-TVA       20 161,29 × 20 %     =  4 032,26
-TTC                            = 24 193,55</pre>
-      <div data-j="negoce24"></div>
-    </div>
-    <p class="regle">Le stock passe en 37, sa variation en 6037, sa dépréciation en 397. Dépréciation = coût d'achat − prix de vente estimé.</p>
-    <div class="ex"><span class="tag">Exemple, juin 2026</span>
-      <p>Stock initial 25 200, stock final 22 350. Un lot acheté 5 000 € ne se vendra que 4 000 €.</p>
-      <div data-j="stock26"></div>
-    </div>
-    <p>Si la balance du sujet donne ses propres numéros (371 200, 397 120), recopie-les.</p>
-
-    <h4 id="c-immo">Acheter une immobilisation</h4>
-    <p class="regle">L'avance va en 238, la dette en 404. Les frais de livraison, d'installation ou de mise en service s'ajoutent au prix du bien.</p>
-    <div class="ex"><span class="tag">Exemple, décembre 2024</span>
-      <p>Avance de 5 000 €, puis facture : camion 40 000 € HT, mise en service 400 € HT, carte grise 810 € sans TVA.</p>
-      <div data-j="immo24"></div>
-      <p>La carte grise est une taxe : 635, hors TVA. TVA = 40 400 × 20 %.</p>
-    </div>
-    <div class="ex"><span class="tag">Exemple, juin 2026</span>
-      <p>Avance de 800 €, puis facture : ordinateur 1 100 € HT, livraison et installation 100 € HT, deux logiciels à 600 et 1 200 € HT.</p>
-      <div data-j="immo26"></div>
-      <p>L'ordinateur va en 2183, les logiciels en 205.</p>
-    </div>
-
-    <h4 id="c-avoir">L'avoir d'un fournisseur</h4>
-    <p class="regle">La facture à l'envers : 401 au débit. Le retour annule l'achat (607), le rabais va en 609.</p>
-    <div class="ex"><span class="tag">Exemple, juin 2026</span>
-      <p>Retour de 500 € HT de gouttières, plus 50 € HT de geste commercial.</p>
-      <div data-j="avoir26"></div>
-    </div>
-
-    <h4 id="c-avclient">La vente avec une avance du client</h4>
-    <p class="regle">Tu écris toute la vente, l'avance (4191) repasse au débit et le client doit le reste.</p>
-    <div class="ex"><span class="tag">Exemple, juin 2026</span>
-      <p>Avance de 200 €, puis facture : 480 € HT, livraison 20 € HT.</p>
-      <div data-j="avclient26"></div>
-    </div>
-
-    <h4 id="c-divers">Trois écritures courtes</h4>
-    <ul>
-      <li>Transporteur payé pour livrer tes clients : 624. Payé comptant, donc 512 sans passer par le 401.</li>
-      <li>Intérêts du découvert : 661, sans TVA.</li>
-      <li>TVA non déductible : la charge s'écrit TTC, sans ligne de TVA.</li>
-    </ul>
-    <div class="ex"><span class="tag">Exemple, juin 2026</span>
-      <p>Transporteur 2 300 € HT payé par virement, intérêts du découvert 145,23 €, cocktail de fin d'année 74,25 € TTC payé par chèque.</p>
-      <div data-j="divers26"></div>
-    </div>
-
-    <h4 id="c-tvanov">La TVA de novembre à calculer</h4>
-    <p class="regle">Si le 4455 de la balance est à zéro, tu déclares toi-même novembre avec les chiffres du sujet, puis tu paies.</p>
-    <div class="ex"><span class="tag">Exemple, décembre 2024</span>
-      <p>Ventes de novembre : 288 745 € HT. TVA déductible de novembre : 35 527 €.</p>
-<pre class="calc">TVA collectée  288 745 × 20 %  = 57 749,00
-TVA à payer    57 749 − 35 527 = 22 222,00</pre>
-      <div data-j="tvanov24"></div>
-      <p>Ces lignes entrent dans tes comptes en T de décembre : 57 749 au débit du 4457, 35 527 au crédit du 4456.</p>
-    </div>
-    <p class="regle">Quand la déclaration de décembre arrive à la fin du sujet, elle reprend la TVA de tous les dossiers.</p>
-
-    <h4 id="c-escrap">L'escompte caché dans le rapprochement</h4>
-    <p class="regle">Un virement plus petit que le TTC de la facture : l'escompte a été pris. Tu passes le règlement avec escompte.</p>
-    <div class="ex"><span class="tag">Exemple, décembre 2024</span>
-      <p>Facture au client Alban : 1 388,89 HT, 1 666,67 TTC, escompte 1 %. Le rapprochement montre un virement reçu de 1 650,00.</p>
-<pre class="calc">Escompte  1 388,89 × 1 %          =    13,89
-TVA       13,89 × 20 %            =     2,78
-Reçu      1 666,67 − 13,89 − 2,78 = 1 650,00</pre>
-      <div data-j="escrap24"></div>
-    </div>
-    <p>Autres lignes vues dans les rapprochements : paiement d'un fournisseur d'immobilisations (404 au débit), prélèvement EDF (401 au débit, tu écris seulement le règlement), TVA de novembre (4455 au débit).</p>
-
-    <h4 id="c-2ech">Deux échéances d'emprunt</h4>
-    <p class="regle">Les intérêts de la deuxième échéance se calculent sur le capital qui reste après la première.</p>
-    <div class="ex"><span class="tag">Exemple, juin 2026</span>
-      <p>12 000 € à 4,25 % par an, échéances mensuelles de 355,62 €.</p>
-<pre class="calc">Intérêts 1  12 000 × 4,25 % ÷ 12    =  42,50
-Capital 1   355,62 − 42,50          = 313,12
-Intérêts 2  11 686,88 × 4,25 % ÷ 12 =  41,39
-Capital 2   355,62 − 41,39          = 314,23</pre>
-      <div data-j="ech26"></div>
-    </div>
-
-    <h4 id="c-lin">Le linéaire en cours de mois</h4>
+    <h4 id="c-lin">Compter les jours en linéaire</h4>
     <p class="regle">Mise en service le 15 : 30 − 15 = 15 jours ce mois-là (le 1er : le mois entier). Vente le 20 décembre : 11 × 30 + 20 = 350 jours dans l'année.</p>
     <div class="ex"><span class="tag">Exemple, décembre 2024</span>
       <p>Camion neuf de 40 400 € sur 7 ans, mis en service le 15 décembre. Ancien camion de 48 000 € sur 7 ans, mis en service le 15 avril 2018, vendu le 20 décembre 2024.</p>
@@ -720,31 +715,24 @@ Reste   48 000 − 45 809,52       =  2 190,48</pre>
       <p>Jours amortis de l'ancien camion : 255 en 2018, cinq années pleines, 350 en 2024. Le reste est sa valeur nette.</p>
       <div data-j="lin24"></div>
     </div>
-
     <h4 id="c-faux">Le comptable a mal écrit la vente</h4>
     <p class="regle">S'il a crédité le compte du bien avec le prix de vente, tu remets ce montant au débit et tu écris 757 et 4457.</p>
     <div class="ex"><span class="tag">Exemple, juin 2026</span>
       <p>Machine vendue 1 200 € HT. Il a écrit 512 au débit et 2154 au crédit pour 1 440,00.</p>
       <div data-j="faux26"></div>
     </div>
-
-    <h4>Jamais tombé, mais possible</h4>
-    <ul>
-      <li>TVA déductible plus grande que la collectée : crédit de TVA (44567) au débit, pas de 4455.</li>
-      <li>Avoir que tu envoies à un client : la vente à l'envers, rabais en 709.</li>
-    </ul>
-
-    <div class="note"><span class="tag">Coquilles de ces deux corrections</span>
-      <ul>
-        <li>Décembre 2024, règlement de Malla : la TVA sur l'escompte est créditée en 445 500. Le bon compte est le 445 600.</li>
-        <li>Décembre 2024, stock : la reprise débite 399 120. Le sujet donne 397 120.</li>
-        <li>Décembre 2024, déclaration : elle est dans le dossier 1 et ne compte pas les deux TVA sur escompte du dossier 2.</li>
-        <li>Juin 2026, emprunt : le 164 est crédité de 25 000 au lieu de 12 000.</li>
-        <li>Juin 2026, machine vendue : la correction amortit jusqu'en juin 2026 (358,01). Avec les dates du sujet, la dotation 2025 est de 884,49 × 6/12 = 442,25, le cumul de 1 909,70 et la valeur nette de 2 590,30.</li>
-        <li>Juin 2026, déclaration : la TVA collectée de 720 sur le mobilier fabriqué manque dans le compte en T. Avec elle, la TVA à payer est de 10 720,00.</li>
-      </ul>
-    </div>
   </article>
+
+  <details class="pli fin-cours"><summary>Coquilles repérées dans les corrections de 2024 et de juin 2026</summary>
+    <ul>
+      <li>Décembre 2024, règlement de Malla : la TVA sur l'escompte est créditée en 445 500. Le bon compte est le 445 600.</li>
+      <li>Décembre 2024, stock : la reprise débite 399 120. Le sujet donne 397 120.</li>
+      <li>Décembre 2024, déclaration : elle est dans le dossier 1 et ne compte pas les deux TVA sur escompte du dossier 2.</li>
+      <li>Juin 2026, emprunt : le 164 est crédité de 25 000 au lieu de 12 000.</li>
+      <li>Juin 2026, machine vendue : la correction amortit jusqu'en juin 2026 (358,01). Avec les dates du sujet, la dotation 2025 est de 884,49 × 6/12 = 442,25, le cumul de 1 909,70 et la valeur nette de 2 590,30.</li>
+      <li>Juin 2026, déclaration : la TVA collectée de 720 sur le mobilier fabriqué manque dans le compte en T. Avec elle, la TVA à payer est de 10 720,00.</li>
+    </ul>
+  </details>
 </section>
 
 <!-- ===================================================== NUMÉROS -->
@@ -1591,7 +1579,7 @@ const SOL = {
     i: `Trois écritures avec les comptes d'une société qui achète et revend : 37, 6037, 397. Dépréciation = coût d'achat − prix de vente estimé.`,
     calc: [`Dépréciation  6 000 − 4 500 = 1 500,00`],
     why: `Aucune ancienne dépréciation, donc pas de reprise. La nouvelle se dote en 681 700.`,
-    cours: `c-negoce`
+    cours: `c-stock37`
   },
   's2-12': {
     c: [[`31-déc-26`, [[`681100`, `D`, 254.17], [`281820`, `C`, 254.17]]], [`31-déc-26`, [[`681100`, `D`, 4266.67], [`281820`, `C`, 4266.67]]], [`31-déc-26`, [[`281820`, `D`, 22466.67], [`657000`, `D`, 1533.33], [`218200`, `C`, 24000]]], [`31-déc-26`, [[`218200`, `D`, 3600], [`757000`, `C`, 3000], [`445700`, `C`, 600]]]],
@@ -1612,7 +1600,7 @@ const SOL = {
     ],
     calc: [`TVA à payer  31 375,40 − 23 375,40 = 8 000,00`],
     why: `La déclaration de novembre a déjà vidé une partie des deux comptes. Le repas TTC et la carte grise n'apportent aucune TVA.`,
-    cours: `c-tvanov`
+    cours: `c-tvadec`
   }
 };
 const WSOL = {
