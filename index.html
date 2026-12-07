@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sujet blanc de comptabilité</title>
+<meta name="description" content="Comptabilité générale L2 : cours court, aide aux numéros de compte et deux sujets blancs à remplir, avec vérification ligne par ligne et corrigés.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sujet blanc de comptabilité">
+<meta property="og:description" content="Comptabilité générale L2 : cours court, aide aux numéros de compte et deux sujets blancs à remplir, avec vérification ligne par ligne et corrigés.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout : une colonne de lecture de 52rem, barre d'outils collante en haut, plan des comptes en tiroir à droite.
+     Papier d'écolier : lignes bleu pâle, marge rouge, encre bleue pour ce que l'élève écrit, stylo vert pour la correction. */
+  --paper:#f3f5fb; --sheet:#ffffff; --ink:#1a2238; --ink-soft:#56617d; --rule:#cdd6ee; --margin:#d94a62;
+  --pen:#1d3fbf; --pen-soft:#e9eefc; --on-pen:#ffffff;
+  --good:#1b7a4b; --good-soft:#e3f3ea; --warn:#955600; --warn-soft:#fcefd8; --bad:#bd2941; --bad-soft:#fbe6ea;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,"Courier New",monospace;
+  --shadow:0 1px 2px rgba(26,34,56,.06),0 8px 24px rgba(26,34,56,.07);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1420; --sheet:#171e2e; --ink:#e7ebf6; --ink-soft:#9aa6c2; --rule:#2c3756; --margin:#f0788a;
+    --pen:#9db0ff; --pen-soft:#1f2a4a; --on-pen:#0f1420;
+    --good:#66d39a; --good-soft:#14301f; --warn:#f0b65e; --warn-soft:#33270f; --bad:#ff8696; --bad-soft:#3a1820;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.28);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1420; --sheet:#171e2e; --ink:#e7ebf6; --ink-soft:#9aa6c2; --rule:#2c3756; --margin:#f0788a;
+  --pen:#9db0ff; --pen-soft:#1f2a4a; --on-pen:#0f1420;
+  --good:#66d39a; --good-soft:#14301f; --warn:#f0b65e; --warn-soft:#33270f; --bad:#ff8696; --bad-soft:#3a1820;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.28);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.62 var(--body)}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5.2vw,3rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,3.8vw,2.15rem);font-weight:700}
+h3{font-size:1.3rem;font-weight:700}
+h4{font:600 1.02rem/1.3 var(--body);margin:1.4rem 0 0}
+h5{margin:0 0 .35rem;font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
+p{margin:.7rem 0}
+a{color:var(--pen);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--pen);outline-offset:2px;border-radius:3px}
+[id]{scroll-margin-top:5.5rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* barre d'outils */
+.bar{position:sticky;top:0;z-index:20;background:var(--sheet);border-bottom:1px solid var(--rule)}
+.bar-in{max-width:68rem;margin:0 auto;padding:.5rem 1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.3rem}
+.brand{font:700 1.08rem var(--display);color:var(--ink);text-decoration:none}
+.nav{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem}
+.nav a{color:var(--ink-soft);text-decoration:none;font-weight:500;font-size:.95rem;padding:.15rem 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--ink);border-bottom-color:var(--margin)}
+.tools{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .9rem}
+.timer{display:flex;align-items:center;gap:.5rem}
+#t-out{font:500 1rem var(--mono);font-variant-numeric:tabular-nums}
+#t-out.end{color:var(--bad)}
+.score{font:500 .85rem var(--mono);color:var(--good);background:var(--good-soft);padding:.22rem .55rem;border-radius:4px;white-space:nowrap}
+
+.btn{font:500 .93rem var(--body);color:var(--ink);background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:.42rem .85rem;cursor:pointer}
+.btn:hover{border-color:var(--pen)}
+.btn-p{background:var(--pen);border-color:var(--pen);color:var(--on-pen)}
+.btn-p:hover{filter:brightness(1.1)}
+.btn-g{color:var(--good);border-color:var(--good)}
+.btn-s{padding:.24rem .6rem;font-size:.85rem}
+.lnk{font:400 .88rem var(--body);color:var(--ink-soft);background:none;border:0;padding:.2rem 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lnk:hover{color:var(--ink)}
+
+main{max-width:52rem;margin:0 auto;padding:0 1rem 5rem}
+main>section{padding-top:3.2rem}
+.prose p,.prose li,.lesson>p,.lesson>ul,.lesson>ol{max-width:42rem}
+ul,ol{padding-left:1.2rem;margin:.6rem 0}
+li{margin:.25rem 0}
+
+/* ouverture */
+.hero{padding-top:2.6rem}
+.eyebrow{font:500 .78rem var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--margin);margin:0 0 .6rem}
+.lead{font-size:1.12rem;max-width:40rem;color:var(--ink-soft)}
+.steps{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;counter-reset:s}
+.steps li{counter-increment:s;margin:0;border-top:2px solid var(--ink);padding-top:.6rem}
+.steps li::before{content:counter(s);display:block;font:500 .8rem var(--mono);color:var(--margin)}
+.steps a{font-weight:600;color:var(--ink)}
+.steps span{display:block;font-size:.92rem;color:var(--ink-soft);margin-top:.2rem}
+@media (max-width:40rem){.steps{grid-template-columns:1fr}}
+
+/* cours */
+.lesson{margin-top:2.4rem;padding-top:1.3rem;border-top:1px solid var(--rule)}
+.lesson h3{display:flex;gap:.7rem;align-items:baseline}
+.num{font:500 .85rem var(--mono);color:var(--margin);flex:none}
+.calc{font:400 .9rem/1.7 var(--mono);background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:.7rem 1rem;overflow-x:auto;margin:.8rem 0;font-variant-numeric:tabular-nums;white-space:pre}
+.note{border-left:3px solid var(--margin);background:var(--sheet);padding:.55rem .95rem;margin:.95rem 0;border-radius:0 6px 6px 0;max-width:42rem}
+.note p{margin:.2rem 0}
+.note .tag{display:block;font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--margin)}
+.note.ok{border-left-color:var(--good)}
+.note.ok .tag{color:var(--good)}
+.note ul{margin:.2rem 0;padding-left:1.1rem}
+.note li{margin:.15rem 0}
+.regle{font-weight:500;font-size:1.05rem}
+.ex{border-left:3px solid var(--pen);padding:.05rem 0 .05rem .95rem;margin:1rem 0}
+.ex>.tag{display:block;font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--pen)}
+.ex>p{margin:.3rem 0;max-width:41rem}
+.ex .jbox,.ex .calc,.ex .scroll,.ex .taccs{margin:.5rem 0}
+
+.scroll{overflow-x:auto;margin:.8rem 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{text-align:left;padding:.45rem .7rem;border-bottom:1px solid var(--rule);vertical-align:top;font-size:.95rem}
+.tbl th{font-weight:600;font-size:.82rem;color:var(--ink-soft);border-bottom:1.5px solid var(--ink-soft)}
+.tbl .r{text-align:right}
+.tbl .nw{white-space:nowrap}
+.tbl .m{font-family:var(--mono);white-space:nowrap}
+.tbl tfoot td{font-weight:600;border-bottom:0;border-top:1.5px solid var(--ink-soft)}
+
+.jbox{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;overflow-x:auto;margin:.8rem 0;padding:.15rem .8rem .6rem}
+.journal{min-width:29rem;font-size:.92rem}
+.journal th{font:600 .75rem var(--body);color:var(--ink-soft);text-align:left;padding:.45rem .4rem .1rem}
+.journal th.r{text-align:right}
+.journal td{padding:.14rem .4rem;vertical-align:baseline}
+.journal .n{font-family:var(--mono);white-space:nowrap;width:5.4rem}
+.journal .r{text-align:right;font-family:var(--mono);white-space:nowrap;width:7.2rem}
+.journal .cr{padding-left:2.2rem}
+.journal .jd td{padding:.5rem 0 .1rem}
+.journal .jd span{display:flex;align-items:center;justify-content:center;gap:.6rem;font:400 .8rem var(--mono);color:var(--ink-soft)}
+.journal .jd span::before,.journal .jd span::after{content:"";height:1px;background:var(--rule);flex:0 1 5rem}
+
+.taccs{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:.8rem 0}
+.tacc{margin:0;background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:.5rem .8rem .6rem}
+.tacc figcaption{font-weight:600;font-size:.9rem;text-align:center;padding-bottom:.3rem}
+.tacc-b{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+.tacc-b ul{list-style:none;margin:0;padding:.3rem .5rem;font:400 .84rem/1.5 var(--mono)}
+.tacc-b li{display:flex;justify-content:space-between;gap:.5rem;margin:0}
+.tacc-b li span{color:var(--ink-soft)}
+.tacc-b ul:first-child{border-right:2px solid var(--ink)}
+.tacc-s{margin:.35rem 0 0;font-size:.88rem;font-weight:600;text-align:center}
+
+.accts{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.35rem .5rem;max-width:none}
+.accts li{margin:0;font-size:.88rem;background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:.12rem .5rem}
+.accts .n{font-family:var(--mono);color:var(--pen);margin-right:.45rem}
+
+.pli{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;margin:.5rem 0;max-width:42rem}
+.pli summary{display:flex;align-items:center;gap:.7rem;padding:.55rem .85rem;cursor:pointer;font-weight:500;list-style:none}
+.pli summary::-webkit-details-marker{display:none}
+.pli summary::before{content:"";flex:none;width:.45rem;height:.45rem;margin-top:-.2rem;border-right:2px solid var(--pen);border-bottom:2px solid var(--pen);transform:rotate(45deg);transition:transform .15s}
+.pli[open] summary::before{transform:rotate(225deg);margin-top:.2rem}
+.pli summary:hover{color:var(--pen)}
+.pli-n{margin-left:auto;font:400 .8rem var(--mono);color:var(--ink-soft)}
+.pli .accts{margin:0;padding:.15rem .85rem .75rem}
+
+/* sujet */
+.mode{background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:.8rem 1.1rem;margin:1.2rem 0}
+.mode ul{margin:.3rem 0}
+.mode-f{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;margin-top:.5rem;font-size:.92rem;color:var(--ink-soft)}
+.enonce{border-top:2px solid var(--ink);margin-top:1.6rem;padding-top:.6rem}
+.dossier{margin-top:2.8rem;padding-top:1rem;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1rem}
+.pts{font:500 .8rem var(--mono);color:var(--ink-soft)}
+.exo{background:var(--sheet);border:1px solid var(--rule);border-left:3px solid var(--margin);border-radius:0 8px 8px 0;padding:.9rem 1.1rem 1.1rem;margin:1.1rem 0;box-shadow:var(--shadow)}
+.exo.is-ok{border-left-color:var(--good)}
+.exo-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .8rem}
+.exo-d{font:500 .86rem var(--mono);color:var(--margin);text-decoration:underline;text-underline-offset:3px}
+.chip{display:none;font:500 .75rem var(--mono);color:var(--good);background:var(--good-soft);padding:.1rem .45rem;border-radius:4px}
+.is-ok .chip{display:inline-block}
+.exo>p{margin:.35rem 0}
+.exo>ul{margin:.2rem 0}
+.work{margin-top:.9rem}
+.grid{border-top:1px dashed var(--rule);padding-top:.6rem}
+.gh,.jr,.gf{display:grid;grid-template-columns:minmax(0,1fr) 7.4rem 7.4rem;gap:.2rem .7rem}
+.gh{font:600 .75rem var(--body);color:var(--ink-soft)}
+.gh .r{text-align:right}
+.jr{align-items:start;padding:.1rem 0}
+.jr-a{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .7rem;min-width:0}
+.in{font:500 1rem var(--mono);color:var(--pen);background:transparent;border:0;border-bottom:1.5px solid var(--rule);border-radius:0;padding:.32rem .25rem;width:100%;min-width:0;font-variant-numeric:tabular-nums}
+.in::placeholder{color:var(--ink-soft);opacity:.6;font-weight:400}
+.in:focus-visible{outline:none;border-bottom-color:var(--pen);background:var(--pen-soft)}
+.in-a{flex:0 0 6.6rem;width:6.6rem}
+.in-m{text-align:right}
+.jr-l{flex:1 1 9rem;min-width:0;font-size:.86rem;color:var(--ink-soft);line-height:1.3}
+.jr-msg{grid-column:1/-1;margin:0 0 .3rem;font-size:.84rem}
+.jr.s-ok .jr-l::before{content:"✓ ";color:var(--good);font-weight:600}
+.s-ok .in{border-bottom-color:var(--good)}
+.s-warn .in{border-bottom-color:var(--warn)}
+.s-bad .in{border-bottom-color:var(--bad)}
+.s-ok .jr-msg,.s-ok .num-fb{color:var(--good)}
+.s-warn .jr-msg,.s-warn .num-fb{color:var(--warn)}
+.s-bad .jr-msg,.s-bad .num-fb{color:var(--bad)}
+.gf{align-items:center;margin-top:.35rem;padding-top:.35rem;border-top:1.5px solid var(--ink-soft)}
+.gf output{font:500 .95rem var(--mono);text-align:right;padding-right:.25rem}
+.bal{margin:.2rem 0 0;font-size:.84rem;text-align:right;min-height:1.3em}
+.bal.ok{color:var(--good)}
+.bal.ko{color:var(--warn)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .7rem;margin-top:.8rem}
+.fb{margin:.6rem 0 0;font-weight:500}
+.fb:empty{display:none}
+.fb.ok{color:var(--good)}
+.fb.ko{color:var(--warn)}
+.hint,.sol{margin-top:.8rem;padding:.7rem .9rem;border-radius:6px}
+.hint{background:var(--pen-soft)}
+.hint h5{color:var(--pen)}
+.hint p{margin:.2rem 0}
+.sol{background:var(--good-soft)}
+.sol h5{color:var(--good)}
+.sol .journal .n,.sol .journal .r{color:var(--good)}
+.sol p{margin:.5rem 0 0}
+@media (max-width:30rem){
+  .gh,.jr,.gf{grid-template-columns:minmax(0,1fr) 6rem 6rem;gap:.2rem .4rem}
+  .in{padding-left:.1rem;padding-right:.1rem}
+  .in-a{flex-basis:5.6rem;width:5.6rem}
+  .exo{padding:.8rem .8rem 1rem}
+}
+
+.rap{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:.8rem 0;align-items:start}
+@media (max-width:46rem){.rap{grid-template-columns:1fr}}
+.rap-c{border:1px solid var(--rule);border-radius:6px;padding:.5rem .7rem;font-size:.9rem}
+.rap-t,.rl,.rap-s{display:grid;grid-template-columns:1.2rem minmax(0,1fr) auto;gap:0 .5rem;align-items:baseline;padding:.12rem 0}
+.rap-t,.rap-s{font-weight:600}
+.rap-s{border-top:1.5px solid var(--ink-soft);margin-top:.3rem;padding-top:.3rem}
+.rap-k{grid-column:1/-1;font-style:italic;color:var(--ink-soft);font-size:.84rem;margin:.2rem 0 0}
+.rl{cursor:pointer;border-radius:3px}
+.rap .m{font-family:var(--mono);white-space:nowrap;text-align:right}
+.rl input{margin:0;accent-color:var(--pen);width:1rem;height:1rem;align-self:center}
+.rl.s-ok{background:var(--good-soft);color:var(--good)}
+.rl.s-bad{background:var(--bad-soft);color:var(--bad)}
+.nocheck .rl{grid-template-columns:minmax(0,1fr) auto;cursor:default}
+.nocheck .rap-t,.nocheck .rap-s{grid-template-columns:minmax(0,1fr) auto}
+
+.numf{display:grid;grid-template-columns:minmax(0,1fr) 8.5rem;gap:.1rem .8rem;align-items:baseline;padding:.25rem 0;max-width:34rem}
+.numf label{font-size:.95rem}
+.num-fb{grid-column:1/-1;font-size:.84rem;min-height:0}
+.num-fb:empty{display:none}
+.amt td{vertical-align:baseline}
+.amt .in{max-width:9rem;margin-left:auto;display:block}
+td.s-ok .in{border-bottom-color:var(--good);color:var(--good)}
+td.s-bad .in{border-bottom-color:var(--bad)}
+
+/* tiroir du plan des comptes */
+.plan{position:fixed;top:0;right:0;bottom:0;width:min(25rem,100%);z-index:30;background:var(--sheet);border-left:1px solid var(--rule);box-shadow:-12px 0 32px rgba(10,16,32,.2);display:flex;flex-direction:column;padding:.9rem 1rem 0;animation:slide .18s ease-out}
+.plan[hidden]{display:none}
+@keyframes slide{from{transform:translateX(24px);opacity:.4}to{transform:none;opacity:1}}
+.plan-h{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.plan-h h2{font-size:1.25rem}
+.plan-q{font:400 1rem var(--body);width:100%;margin-top:.6rem;padding:.5rem .7rem;border:1.5px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink)}
+.plan-n{font-size:.82rem;line-height:1.45;color:var(--ink-soft);margin:.5rem 0}
+.plan-st{font-size:.85rem;font-weight:500;color:var(--good);margin:0 0 .3rem;min-height:1.3em}
+.plan-list{overflow-y:auto;flex:1;margin:0 -1rem;padding:0 1rem 1.5rem}
+.plan-list h3{font:600 .74rem var(--body);color:var(--margin);text-transform:uppercase;letter-spacing:.06em;margin:.8rem 0 0;position:sticky;top:0;background:var(--sheet);padding:.3rem 0}
+.pl{display:grid;grid-template-columns:4.7rem minmax(0,1fr);gap:0 .6rem;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:.4rem .2rem;font:inherit;color:inherit;cursor:pointer}
+.pl:hover{background:var(--pen-soft)}
+.pl .n{font:500 .92rem var(--mono);color:var(--pen)}
+.pl .l{font-size:.92rem;line-height:1.3}
+.pl .w{grid-column:2;font-size:.8rem;color:var(--ink-soft);line-height:1.3}
+.pl .g{font:500 .68rem var(--mono);color:var(--warn);background:var(--warn-soft);padding:0 .3rem;border-radius:3px;margin-left:.4rem;white-space:nowrap}
+
+.sug{position:absolute;z-index:40;width:21rem;max-width:calc(100vw - 1rem);background:var(--sheet);border:1px solid var(--pen);border-radius:6px;box-shadow:var(--shadow);padding:.2rem}
+.sug[hidden]{display:none}
+.sug button{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:.5rem;width:100%;text-align:left;background:none;border:0;border-radius:4px;padding:.35rem .45rem;font:400 .88rem/1.3 var(--body);color:var(--ink);cursor:pointer}
+.sug button:hover,.sug button.on{background:var(--pen-soft)}
+.sug .n{font:500 .88rem var(--mono);color:var(--pen)}
+
+/* tiroir ouvert sur grand écran : la page se pousse au lieu d'être recouverte */
+@media (min-width:64rem){
+  body.plan-open main{margin-right:26rem}
+  body.plan-open .bar-in{margin-right:25rem}
+}
+/* téléphone : la barre défile avec la page, le plan des comptes reste accessible en bas à droite */
+@media (max-width:40rem){
+  .bar{position:static}
+  #plan-btn{position:fixed;right:1rem;bottom:1rem;z-index:25;box-shadow:var(--shadow)}
+  [id]{scroll-margin-top:1rem}
+  main{padding-bottom:6rem}
+}
+/* téléphone : les journaux, les calculs et les tableaux tiennent dans la largeur */
+@media (max-width:30rem){
+  .calc{font-size:.72rem;padding:.55rem .65rem;white-space:pre-wrap}
+  .ex{padding-left:.6rem}
+  .jbox{padding:.1rem .45rem .45rem}
+  .journal{min-width:0;font-size:.8rem}
+  .journal th,.journal td{padding-left:.2rem;padding-right:.2rem}
+  .journal .n{width:3.9rem}
+  .journal .r{width:4.9rem}
+  .journal .cr{padding-left:.9rem}
+  .tbl th,.tbl td{padding:.4rem .35rem;font-size:.84rem}
+  .tbl th{font-size:.72rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#haut">Sujet blanc</a>
+    <nav class="nav" aria-label="Parties de la page">
+      <a href="#cours">Cours</a>
+      <a href="#comptes">Numéros de compte</a>
+      <a href="#sujet">Sujet 1</a>
+      <a href="#sujet2">Sujet 2</a>
+    </nav>
+    <div class="tools">
+      <div class="timer" role="group" aria-label="Chronomètre de deux heures">
+        <output id="t-out">2:00:00</output>
+        <button type="button" class="btn btn-s" id="t-go">Démarrer</button>
+        <button type="button" class="lnk" id="t-reset">Remettre à 2 h</button>
+      </div>
+      <span class="score" id="score">0 / 21 justes</span>
+      <button type="button" class="btn btn-p" id="plan-btn" aria-expanded="false" aria-controls="plan">Plan des comptes</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="haut">
+  <p class="eyebrow">Comptabilité générale · L2</p>
+  <h1>Sujet blanc de comptabilité</h1>
+  <p class="lead">Même format que l'examen de décembre 2025 : 4 dossiers, 2 heures, 21 points. L'entreprise et les chiffres sont nouveaux.</p>
+  <ol class="steps">
+    <li><a href="#cours">Lis le cours</a><span>Chaque type d'écriture, avec les chiffres des trois annales.</span></li>
+    <li><a href="#comptes">Apprends à trouver un numéro</a><span>La logique des numéros de compte, puis le plan des comptes à portée de clic.</span></li>
+    <li><a href="#sujet">Fais les deux sujets</a><span>Le premier suit l'annale de décembre 2025. Le second reprend les écritures des deux autres annales.</span></li>
+  </ol>
+</section>
+
+<!-- ===================================================== COURS -->
+<section id="cours">
+  <h2>Tout comprendre avant de commencer</h2>
+  <p class="lead">Chaque partie tient en une règle, puis un exemple tiré de l'annale de décembre 2025 (société Arthur). La partie 13 reprend ce que les annales de décembre 2024 et de juin 2026 ajoutent.</p>
+
+  <article class="lesson" id="c-bases">
+    <h3><span class="num">1</span>Les bases : débit, crédit, TVA</h3>
+    <p class="regle">Une écriture a un débit à gauche et un crédit à droite, toujours de même total.</p>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>Famille</th><th>Exemples</th><th class="nw">Augmente au</th></tr></thead>
+      <tbody>
+        <tr><td>Ce que l'entreprise possède, ou qu'on lui doit</td><td>banque 512, stock 31, client 411, TVA déductible 4456</td><td>débit</td></tr>
+        <tr><td>Ce que l'entreprise doit</td><td>emprunt 164, fournisseur 401, TVA collectée 4457</td><td>crédit</td></tr>
+        <tr><td>Charges (classe 6)</td><td>achats, honoraires, intérêts</td><td>débit</td></tr>
+        <tr><td>Produits (classe 7)</td><td>ventes, escomptes obtenus</td><td>crédit</td></tr>
+      </tbody>
+    </table></div>
+    <p class="regle">Pour faire diminuer un compte, tu écris de l'autre côté.</p>
+    <div class="ex"><span class="tag">Exemple</span>
+      <p>Tu achètes 1 000 € HT de bois à crédit, tu vends 2 000 € HT de meubles à crédit, puis tu paies ton fournisseur.</p>
+      <div data-j="bases"></div>
+      <p>La TVA facturée au client (4457) est due à l'État. Celle payée au fournisseur (4456) est récupérée. La différence, 400 − 200 = 200, est la TVA à payer (4455).</p>
+    </div>
+  </article>
+
+  <article class="lesson" id="c-reglages">
+    <h3><span class="num">2</span>Les réglages du sujet</h3>
+    <p class="regle">L'introduction du sujet décide de tes numéros de compte. Lis-la en premier.</p>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>Ce que dit le sujet</th><th>Ce que tu fais</th></tr></thead>
+      <tbody>
+        <tr><td>« fabrique et vend »</td><td>601, 701, stock en 31</td></tr>
+        <tr><td>« achète et revend »</td><td>607, 707, stock en 37</td></tr>
+        <tr><td>« utilise les subdivisions du compte 608 »</td><td>transport sur achat en 608 124</td></tr>
+        <tr><td>« n'utilise pas les subdivisions du compte 608 »</td><td>transport sur achat en 624 000 (6241 admis)</td></tr>
+        <tr><td>rien de précisé sur le paiement</td><td>facture en 401 ou 411, jamais en 512</td></tr>
+        <tr><td>un règlement</td><td>512</td></tr>
+        <tr><td>« non soumis à TVA »</td><td>pas de ligne de TVA (sinon 20 % partout)</td></tr>
+        <tr><td>« numéros et libellés »</td><td>chaque ligne porte les deux</td></tr>
+      </tbody>
+    </table></div>
+  </article>
+
+  <article class="lesson" id="c-facture">
+    <h3><span class="num">3</span>La facture d'achat ou de vente</h3>
+    <p class="regle">Toujours le même ordre : brut, remise, transport, TVA, TTC.</p>
+<div class="scroll"><table class="tbl">
+      <thead><tr><th></th><th>À l'achat</th><th>À la vente</th></tr></thead>
+      <tbody>
+        <tr><td>Prix brut − remise = net commercial</td><td class="m">601 ou 607</td><td class="m">701 ou 707</td></tr>
+        <tr><td>+ Transport</td><td class="m">608 ou 624</td><td class="m">708</td></tr>
+        <tr><td>= Total HT</td><td></td><td></td></tr>
+        <tr><td>+ TVA à 20 %</td><td class="m">4456</td><td class="m">4457</td></tr>
+        <tr><td>= TTC</td><td class="m">401</td><td class="m">411</td></tr>
+      </tbody>
+    </table></div>
+    <p>La remise ne s'écrit nulle part : tu pars du net. Le choix entre 601 et 607, ou entre 608 et 624, vient de l'en-tête du sujet (partie 2).</p>
+    <div class="ex"><span class="tag">Exemple d'achat</span>
+      <p>12 tonnes d'acier à 1 300 €, remise 20 %, transport 960,86 €.</p>
+<pre class="calc">Prix brut       1 300 × 12       = 15 600,00
+Net commercial  15 600 × 0,80    = 12 480,00
+Total HT        12 480 + 960,86  = 13 440,86
+TVA             13 440,86 × 20 % =  2 688,17
+TTC                              = 16 129,03</pre>
+      <div data-j="achat25"></div>
+    </div>
+    <div class="ex"><span class="tag">Exemple de vente</span>
+      <p>Prix brut 2 500 €, remise 7 %, transport 200,25 €.</p>
+<pre class="calc">Net commercial  2 500 × 0,93     = 2 325,00
+Total HT        2 325 + 200,25   = 2 525,25
+TVA             2 525,25 × 20 %  =   505,05
+TTC                              = 3 030,30</pre>
+      <div data-j="vente25"></div>
+    </div>
+    <div class="note"><span class="tag">Piège</span><p>L'escompte annoncé sur la facture ne s'écrit pas ce jour-là. Il s'écrit au paiement.</p></div>
+  </article>
+
+  <article class="lesson" id="c-escompte">
+    <h3><span class="num">4</span>Le règlement avec escompte</h3>
+    <p class="regle">L'escompte se calcule sur le total HT, transport compris, et la TVA baisse avec lui.</p>
+<pre class="calc">Escompte HT = total HT × taux d'escompte
+TVA         = escompte HT × 20 %
+Banque      = TTC − escompte HT − TVA</pre>
+    <div class="ex"><span class="tag">Exemple : ton client paie</span>
+      <p>Titouan règle 3 030,30 € avec 1 % d'escompte.</p>
+<pre class="calc">Escompte  2 525,25 × 1 %          =    25,25
+TVA       25,25 × 20 %            =     5,05
+Reçu      3 030,30 − 25,25 − 5,05 = 3 000,00</pre>
+      <div data-j="escv25"></div>
+      <p>665 est l'escompte que tu accordes. Le 4457 passe au débit : tu rends de la TVA.</p>
+    </div>
+    <div class="ex"><span class="tag">Exemple : tu paies ton fournisseur</span>
+      <p>Arthur règle 16 129,03 € à Solution avec 0,8 % d'escompte.</p>
+<pre class="calc">Escompte  13 440,86 × 0,8 %  =    107,53
+TVA       107,53 × 20 %      =     21,50
+Payé      16 129,03 − 107,53 − 21,50
+                             = 16 000,00</pre>
+      <div data-j="esca25"></div>
+      <p>765 est l'escompte que tu obtiens. Le 4456 passe au crédit : tu récupères moins de TVA. Le calcul donne 21,51 : la correction retient 21,50 pour tomber sur 16 000,00.</p>
+    </div>
+    <div class="note ok"><span class="tag">Vérification</span><p>Le montant en banque doit se retrouver dans le relevé du dossier 2 (ici 3 000,00 et 16 000,00).</p></div>
+  </article>
+
+  <article class="lesson" id="c-avances">
+    <h3><span class="num">5</span>Les avances</h3>
+    <p class="regle">Une avance déplace seulement de l'argent : pas de charge, pas de vente.</p>
+    <ul>
+      <li>Tu verses une avance : 4091 au débit, 512 au crédit.</li>
+      <li>Tu reçois une avance : 512 au débit, 4191 au crédit.</li>
+      <li>La facture arrive : tu l'écris en entier, et l'avance repasse de l'autre côté.</li>
+    </ul>
+    <div class="ex"><span class="tag">Exemple</span>
+      <p>Avance de 2 000 € à Sympa, puis facture : 7 500 € brut, remise 10 %, transport 200 €.</p>
+<pre class="calc">Total HT   7 500 × 0,90 + 200 = 6 950,00
+TVA        6 950 × 20 %       = 1 390,00
+TTC                           = 8 340,00
+Reste dû   8 340 − 2 000      = 6 340,00</pre>
+      <div data-j="avance25"></div>
+    </div>
+    <div class="note"><span class="tag">Piège</span><p>La TVA se calcule sur toute la facture, pas sur le reste à payer.</p></div>
+  </article>
+
+  <article class="lesson" id="c-prodimmo">
+    <h3><span class="num">6</span>La production immobilisée</h3>
+    <p class="regle">L'entreprise fabrique un bien pour elle-même : classe 2 au débit, 722 au crédit, pour le coût de production. La correction ajoute la TVA des deux côtés.</p>
+    <div class="ex"><span class="tag">Exemple</span>
+      <p>Mobilier fabriqué pour 4 500 € HT.</p>
+      <div data-j="prod25"></div>
+    </div>
+    <p>2184 pour du mobilier, 2154 pour une machine. Les deux lignes de TVA comptent dans la déclaration de fin de mois.</p>
+  </article>
+
+  <article class="lesson" id="c-emprunt">
+    <h3><span class="num">7</span>L'emprunt</h3>
+    <p class="regle">Trois écritures : le prêt arrive, les frais de dossier partent, puis chaque échéance paie des intérêts et rembourse du capital.</p>
+<pre class="calc">Intérêts = capital restant dû × taux annuel
+           × nombre de mois ÷ 12
+Capital remboursé = échéance − intérêts</pre>
+    <div class="ex"><span class="tag">Exemple</span>
+      <p>70 000 € à 3,4 % par an, frais de dossier 150 €, échéances trimestrielles de 6 160,63 €.</p>
+<pre class="calc">Intérêts  70 000 × 3,4 % × 3/12 =   595,00
+Capital   6 160,63 − 595,00     = 5 565,63</pre>
+      <div data-j="emp25"></div>
+    </div>
+    <div class="note"><span class="tag">Piège</span><p>Le taux est annuel : × 3/12 pour un trimestre, × 6/12 pour un semestre, × 1/12 pour un mois.</p></div>
+  </article>
+
+  <article class="lesson" id="c-charges">
+    <h3><span class="num">8</span>Les factures de charges courantes</h3>
+    <p class="regle">Charge HT et TVA au débit, fournisseur au crédit. Seul le compte de charge change.</p>
+    <div class="ex"><span class="tag">Exemple</span>
+      <p>Expert-comptable 2 000 € HT, puis fournitures non stockées 1 700 € HT.</p>
+      <div data-j="charge25"></div>
+    </div>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>Ce que dit la facture</th><th>Compte</th></tr></thead>
+      <tbody>
+        <tr><td>Matière qui devient le produit vendu (acier, bois)</td><td class="m">601</td></tr>
+        <tr><td>Produits revendus tels quels</td><td class="m">607</td></tr>
+        <tr><td>Fournitures « sans compte de stock », électricité, eau</td><td class="m">606</td></tr>
+        <tr><td>Expert-comptable, avocat, honoraires</td><td class="m">622</td></tr>
+        <tr><td>Publicité</td><td class="m">623</td></tr>
+        <tr><td>Loyer, location</td><td class="m">613</td></tr>
+        <tr><td>Entretien, réparation</td><td class="m">615</td></tr>
+        <tr><td>Assurance (souvent sans TVA)</td><td class="m">616</td></tr>
+        <tr><td>Transporteur payé pour livrer un client</td><td class="m">624</td></tr>
+        <tr><td>Repas, réception, déplacement</td><td class="m">625</td></tr>
+        <tr><td>Téléphone, internet, timbres</td><td class="m">626</td></tr>
+        <tr><td>Frais de banque</td><td class="m">627</td></tr>
+      </tbody>
+    </table></div>
+    <p>601, 606, 607, 622, 624, 625 et 627 figurent dans les corrections des annales. Vérifie les autres dans le plan de l'examen.</p>
+  </article>
+
+  <article class="lesson" id="c-tva">
+    <h3><span class="num">9</span>La TVA de fin de mois</h3>
+    <h4>Payer la TVA du mois précédent</h4>
+    <p class="regle">Le montant est le solde du 4455 dans la balance du sujet.</p>
+    <div class="ex"><span class="tag">Exemple</span>
+      <div data-j="tvapay25"></div>
+    </div>
+    <h4>Déclarer la TVA du mois</h4>
+    <p class="regle">Tu calcules les soldes de 4456 et de 4457, puis tu les vides dans 4455.</p>
+    <ol>
+      <li>Un compte en T pour 4456, un pour 4457.</li>
+      <li>Le solde de la balance : 4456 à gauche, 4457 à droite.</li>
+      <li>Chaque TVA écrite au dossier 1, du côté où tu l'as écrite.</li>
+      <li>L'écriture : 4457 au débit, 4456 au crédit, la différence en 4455.</li>
+    </ol>
+    <div class="ex"><span class="tag">Exemple</span>
+      <div class="taccs" data-t="tva25"></div>
+      <div data-j="tvadec25"></div>
+    </div>
+    <div class="note"><span class="tag">Coquille de la correction 2025</span><p>Elle affiche 50 000,00 parce qu'elle a écrit 21,05 au lieu de 21,50. Le calcul exact donne 50 000,45.</p></div>
+  </article>
+
+  <article class="lesson" id="c-rappro">
+    <h3><span class="num">10</span>Dossier 2 : le rapprochement bancaire</h3>
+    <p class="regle">Colonne de gauche : ce que la banque a passé et que tu n'as pas encore écrit. Tu passes ces lignes, sauf celles déjà faites au dossier 1. Colonne de droite : rien à écrire.</p>
+    <div class="ex"><span class="tag">Exemple</span>
+      <p>Dans l'annale, il restait trois paiements à des fournisseurs et les frais de tenue de compte.</p>
+      <div data-j="rap25"></div>
+    </div>
+    <p>Un virement reçu d'un client : 512 au débit, 411 au crédit.</p>
+  </article>
+
+  <article class="lesson" id="c-stocks">
+    <h3><span class="num">11</span>Dossier 3 : les stocks</h3>
+    <p class="regle">À l'inventaire, tu remplaces le stock de début d'année par celui de fin d'année.</p>
+    <ol>
+      <li>Annuler le stock initial (balance de l'an dernier) : 6031 au débit, 311 au crédit.</li>
+      <li>Entrer le stock final : 311 au débit, 6031 au crédit.</li>
+      <li>Annuler l'ancienne dépréciation : 3911 au débit, 7817 au crédit.</li>
+      <li>Stock final abîmé : nouvelle dépréciation, 6817 au débit, 3911 au crédit.</li>
+    </ol>
+    <div class="ex"><span class="tag">Exemple</span>
+      <p>Stock initial 42 000, stock final 36 331,23, ancienne dépréciation 1 500, acier en bon état.</p>
+      <div data-j="stock25"></div>
+    </div>
+    <h4>Valoriser le stock final</h4>
+    <p class="regle">PEPS : il reste les derniers lots achetés. Tu remontes le tableau depuis le bas.</p>
+    <div class="ex"><span class="tag">Exemple</span>
+<pre class="calc">Stock final : 32,75 tonnes
+Lot du 15/12   5,50 t             =  6 950,00
+Lot du 04/12  12,00 t             = 13 440,86
+Lot du 24/11  15,25 t × 1 045,27  = 15 940,37
+              (32,75 − 17,50 = 15,25 t)
+Stock final PEPS                  = 36 331,23</pre>
+    </div>
+    <p class="regle">CMP : un seul prix moyen, total des montants ÷ total des quantités. Arrondis seulement à la fin.</p>
+    <div class="ex"><span class="tag">Exemple</span>
+<pre class="calc">108 180,90 ÷ 91,20 × 32,75 = 38 847,86</pre>
+    </div>
+    <div class="note ok"><span class="tag">Lien entre dossiers</span><p>Les montants du tableau des achats sont les totaux HT de tes factures du dossier 1, transport compris.</p></div>
+  </article>
+
+  <article class="lesson" id="c-amort">
+    <h3><span class="num">12</span>Dossier 4 : amortissements et cession</h3>
+    <h4>Le linéaire</h4>
+    <p class="regle">La même dotation chaque année, au prorata des jours la première année (année de 360 jours, mois de 30).</p>
+    <div class="ex"><span class="tag">Exemple</span>
+      <p>Mobilier de 4 500 € sur 10 ans, mis en service le 1er novembre.</p>
+<pre class="calc">4 500 ÷ 10 × 60 ÷ 360 = 75,00</pre>
+      <div data-j="amort25"></div>
+    </div>
+    <h4>Le dégressif</h4>
+    <ol>
+      <li>Taux = (1 ÷ durée) × coefficient.</li>
+      <li>Première année : valeur d'origine × taux × mois ÷ 12, en comptant depuis le 1er du mois d'achat.</li>
+      <li>Ensuite : valeur nette × taux.</li>
+      <li>Dès que 1 ÷ exercices restants dépasse le taux dégressif : valeur nette ÷ exercices restants, jusqu'à la fin.</li>
+    </ol>
+    <div class="ex"><span class="tag">Exemple</span>
+      <p>Machine de 48 000 € achetée le 15 avril 2021, 6 ans, coefficient 1,75 : taux de 29,17 %.</p>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>Exercice</th><th class="r">Dotation</th><th class="r">Valeur nette</th><th>Méthode</th></tr></thead>
+        <tbody>
+          <tr><td>2021</td><td class="r m">10 500,00</td><td class="r m">37 500,00</td><td>dégressif sur 9 mois</td></tr>
+          <tr><td>2022</td><td class="r m">10 937,50</td><td class="r m">26 562,50</td><td>dégressif (1/5 = 20 %)</td></tr>
+          <tr><td>2023</td><td class="r m">7 747,40</td><td class="r m">18 815,10</td><td>dégressif (1/4 = 25 %)</td></tr>
+          <tr><td>2024</td><td class="r m">6 271,70</td><td class="r m">12 543,40</td><td>linéaire : 1/3 = 33,33 % dépasse 29,17 %</td></tr>
+          <tr><td>2025</td><td class="r m">6 271,70</td><td class="r m">6 271,70</td><td>linéaire</td></tr>
+          <tr><td>2026</td><td class="r m">6 271,70</td><td class="r m">0,00</td><td>linéaire</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="note"><span class="tag">Piège</span><p>La première année, même incomplète, compte pour un exercice : le plan finit fin 2026, pas en 2027.</p></div>
+    <h4>La cession</h4>
+    <p class="regle">Trois écritures. Le sujet a déjà passé la troisième : il te reste les deux premières.</p>
+    <ol>
+      <li>La dotation de l'année, jusqu'au jour de la vente.</li>
+      <li>La sortie : amortissements cumulés au débit, valeur nette en 657 au débit, valeur d'origine au crédit.</li>
+      <li>Le prix de vente : 512 au débit, 757 et 4457 au crédit.</li>
+    </ol>
+    <div class="ex"><span class="tag">Exemple</span>
+      <p>La machine est vendue 7 000 € HT le 31 octobre 2025.</p>
+<pre class="calc">Dotation 2025  6 271,70 × 10/12   =  5 226,42
+Cumul  10 500 + 10 937,50 + 7 747,40
+       + 6 271,70 + 5 226,42      = 40 683,02
+Valeur nette   48 000 − 40 683,02 =  7 316,98</pre>
+      <div data-j="cession25"></div>
+      <p>Résultat de la cession : 7 000 − 7 316,98 = −316,98.</p>
+    </div>
+    <div class="note"><span class="tag">Numéros récents</span><p>657 et 757 remplacent 675 et 775 depuis 2025.</p></div>
+  </article>
+
+  <article class="lesson" id="c-variantes">
+    <h3><span class="num">13</span>Ce que les deux autres annales ajoutent</h3>
+    <p class="regle">Décembre 2024 (société Zébulon) et juin 2026 (société Gouzinc) : deux sociétés qui achètent et revendent, avec des écritures absentes de l'annale 2025.</p>
+
+    <h4 id="c-negoce">La société achète et revend</h4>
+    <p class="regle">607 à l'achat, 707 à la vente. Sans les subdivisions du 608, le transport sur achat va en 624 000 (6241 admis).</p>
+    <div class="ex"><span class="tag">Exemple, décembre 2024</span>
+      <p>45 000 agglos à 0,55 €, remise 20 %, transport 361,29 €.</p>
+<pre class="calc">Net       45 000 × 0,55 × 0,80 = 19 800,00
+Total HT  19 800 + 361,29      = 20 161,29
+TVA       20 161,29 × 20 %     =  4 032,26
+TTC                            = 24 193,55</pre>
+      <div data-j="negoce24"></div>
+    </div>
+    <p class="regle">Le stock passe en 37, sa variation en 6037, sa dépréciation en 397. Dépréciation = coût d'achat − prix de vente estimé.</p>
+    <div class="ex"><span class="tag">Exemple, juin 2026</span>
+      <p>Stock initial 25 200, stock final 22 350. Un lot acheté 5 000 € ne se vendra que 4 000 €.</p>
+      <div data-j="stock26"></div>
+    </div>
+    <p>Si la balance du sujet donne ses propres numéros (371 200, 397 120), recopie-les.</p>
+
+    <h4 id="c-immo">Acheter une immobilisation</h4>
+    <p class="regle">L'avance va en 238, la dette en 404. Les frais de livraison, d'installation ou de mise en service s'ajoutent au prix du bien.</p>
+    <div class="ex"><span class="tag">Exemple, décembre 2024</span>
+      <p>Avance de 5 000 €, puis facture : camion 40 000 € HT, mise en service 400 € HT, carte grise 810 € sans TVA.</p>
+      <div data-j="immo24"></div>
+      <p>La carte grise est une taxe : 635, hors TVA. TVA = 40 400 × 20 %.</p>
+    </div>
+    <div class="ex"><span class="tag">Exemple, juin 2026</span>
+      <p>Avance de 800 €, puis facture : ordinateur 1 100 € HT, livraison et installation 100 € HT, deux logiciels à 600 et 1 200 € HT.</p>
+      <div data-j="immo26"></div>
+      <p>L'ordinateur va en 2183, les logiciels en 205.</p>
+    </div>
+
+    <h4 id="c-avoir">L'avoir d'un fournisseur</h4>
+    <p class="regle">La facture à l'envers : 401 au débit. Le retour annule l'achat (607), le rabais va en 609.</p>
+    <div class="ex"><span class="tag">Exemple, juin 2026</span>
+      <p>Retour de 500 € HT de gouttières, plus 50 € HT de geste commercial.</p>
+      <div data-j="avoir26"></div>
+    </div>
+
+    <h4 id="c-avclient">La vente avec une avance du client</h4>
+    <p class="regle">Tu écris toute la vente, l'avance (4191) repasse au débit et le client doit le reste.</p>
+    <div class="ex"><span class="tag">Exemple, juin 2026</span>
+      <p>Avance de 200 €, puis facture : 480 € HT, livraison 20 € HT.</p>
+      <div data-j="avclient26"></div>
+    </div>
+
+    <h4 id="c-divers">Trois écritures courtes</h4>
+    <ul>
+      <li>Transporteur payé pour livrer tes clients : 624. Payé comptant, donc 512 sans passer par le 401.</li>
+      <li>Intérêts du découvert : 661, sans TVA.</li>
+      <li>TVA non déductible : la charge s'écrit TTC, sans ligne de TVA.</li>
+    </ul>
+    <div class="ex"><span class="tag">Exemple, juin 2026</span>
+      <p>Transporteur 2 300 € HT payé par virement, intérêts du découvert 145,23 €, cocktail de fin d'année 74,25 € TTC payé par chèque.</p>
+      <div data-j="divers26"></div>
+    </div>
+
+    <h4 id="c-tvanov">La TVA de novembre à calculer</h4>
+    <p class="regle">Si le 4455 de la balance est à zéro, tu déclares toi-même novembre avec les chiffres du sujet, puis tu paies.</p>
+    <div class="ex"><span class="tag">Exemple, décembre 2024</span>
+      <p>Ventes de novembre : 288 745 € HT. TVA déductible de novembre : 35 527 €.</p>
+<pre class="calc">TVA collectée  288 745 × 20 %  = 57 749,00
+TVA à payer    57 749 − 35 527 = 22 222,00</pre>
+      <div data-j="tvanov24"></div>
+      <p>Ces lignes entrent dans tes comptes en T de décembre : 57 749 au débit du 4457, 35 527 au crédit du 4456.</p>
+    </div>
+    <p class="regle">Quand la déclaration de décembre arrive à la fin du sujet, elle reprend la TVA de tous les dossiers.</p>
+
+    <h4 id="c-escrap">L'escompte caché dans le rapprochement</h4>
+    <p class="regle">Un virement plus petit que le TTC de la facture : l'escompte a été pris. Tu passes le règlement avec escompte.</p>
+    <div class="ex"><span class="tag">Exemple, décembre 2024</span>
+      <p>Facture au client Alban : 1 388,89 HT, 1 666,67 TTC, escompte 1 %. Le rapprochement montre un virement reçu de 1 650,00.</p>
+<pre class="calc">Escompte  1 388,89 × 1 %          =    13,89
+TVA       13,89 × 20 %            =     2,78
+Reçu      1 666,67 − 13,89 − 2,78 = 1 650,00</pre>
+      <div data-j="escrap24"></div>
+    </div>
+    <p>Autres lignes vues dans les rapprochements : paiement d'un fournisseur d'immobilisations (404 au débit), prélèvement EDF (401 au débit, tu écris seulement le règlement), TVA de novembre (4455 au débit).</p>
+
+    <h4 id="c-2ech">Deux échéances d'emprunt</h4>
+    <p class="regle">Les intérêts de la deuxième échéance se calculent sur le capital qui reste après la première.</p>
+    <div class="ex"><span class="tag">Exemple, juin 2026</span>
+      <p>12 000 € à 4,25 % par an, échéances mensuelles de 355,62 €.</p>
+<pre class="calc">Intérêts 1  12 000 × 4,25 % ÷ 12    =  42,50
+Capital 1   355,62 − 42,50          = 313,12
+Intérêts 2  11 686,88 × 4,25 % ÷ 12 =  41,39
+Capital 2   355,62 − 41,39          = 314,23</pre>
+      <div data-j="ech26"></div>
+    </div>
+
+    <h4 id="c-lin">Le linéaire en cours de mois</h4>
+    <p class="regle">Mise en service le 15 : 30 − 15 = 15 jours ce mois-là (le 1er : le mois entier). Vente le 20 décembre : 11 × 30 + 20 = 350 jours dans l'année.</p>
+    <div class="ex"><span class="tag">Exemple, décembre 2024</span>
+      <p>Camion neuf de 40 400 € sur 7 ans, mis en service le 15 décembre. Ancien camion de 48 000 € sur 7 ans, mis en service le 15 avril 2018, vendu le 20 décembre 2024.</p>
+<pre class="calc">Neuf    40 400 ÷ 7 × 15 ÷ 360    =    240,48
+Ancien  48 000 ÷ 7 × 350 ÷ 360   =  6 666,67
+Jours   255 + 5 × 360 + 350      =  2 405
+Cumul   48 000 ÷ 7 × 2 405 ÷ 360 = 45 809,52
+Reste   48 000 − 45 809,52       =  2 190,48</pre>
+      <p>Jours amortis de l'ancien camion : 255 en 2018, cinq années pleines, 350 en 2024. Le reste est sa valeur nette.</p>
+      <div data-j="lin24"></div>
+    </div>
+
+    <h4 id="c-faux">Le comptable a mal écrit la vente</h4>
+    <p class="regle">S'il a crédité le compte du bien avec le prix de vente, tu remets ce montant au débit et tu écris 757 et 4457.</p>
+    <div class="ex"><span class="tag">Exemple, juin 2026</span>
+      <p>Machine vendue 1 200 € HT. Il a écrit 512 au débit et 2154 au crédit pour 1 440,00.</p>
+      <div data-j="faux26"></div>
+    </div>
+
+    <h4>Jamais tombé, mais possible</h4>
+    <ul>
+      <li>TVA déductible plus grande que la collectée : crédit de TVA (44567) au débit, pas de 4455.</li>
+      <li>Avoir que tu envoies à un client : la vente à l'envers, rabais en 709.</li>
+    </ul>
+
+    <div class="note"><span class="tag">Coquilles de ces deux corrections</span>
+      <ul>
+        <li>Décembre 2024, règlement de Malla : la TVA sur l'escompte est créditée en 445 500. Le bon compte est le 445 600.</li>
+        <li>Décembre 2024, stock : la reprise débite 399 120. Le sujet donne 397 120.</li>
+        <li>Décembre 2024, déclaration : elle est dans le dossier 1 et ne compte pas les deux TVA sur escompte du dossier 2.</li>
+        <li>Juin 2026, emprunt : le 164 est crédité de 25 000 au lieu de 12 000.</li>
+        <li>Juin 2026, machine vendue : la correction amortit jusqu'en juin 2026 (358,01). Avec les dates du sujet, la dotation 2025 est de 884,49 × 6/12 = 442,25, le cumul de 1 909,70 et la valeur nette de 2 590,30.</li>
+        <li>Juin 2026, déclaration : la TVA collectée de 720 sur le mobilier fabriqué manque dans le compte en T. Avec elle, la TVA à payer est de 10 720,00.</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<!-- ===================================================== NUMÉROS -->
+<section id="comptes">
+  <h2>Trouver le bon numéro de compte</h2>
+  <p class="lead">Le plan des comptes est autorisé à l'examen : vérifie que tu auras le tien, et apprends à y chercher.</p>
+
+  <article class="lesson">
+    <h3><span class="num">1</span>Le premier chiffre donne la famille</h3>
+    <p class="regle">Demande-toi si l'entreprise le possède, le doit, le consomme ou le gagne : tu as la classe.</p>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>Classe</th><th>Ce qu'elle contient</th><th>Dans ce sujet</th></tr></thead>
+      <tbody>
+        <tr><td class="m">1</td><td>Capitaux et emprunts</td><td>164 emprunt</td></tr>
+        <tr><td class="m">2</td><td>Immobilisations</td><td>2154 machine, 2184 mobilier, 28… amortissements</td></tr>
+        <tr><td class="m">3</td><td>Stocks</td><td>31 matières premières, 37 marchandises, 39… dépréciations</td></tr>
+        <tr><td class="m">4</td><td>Tiers</td><td>40 fournisseurs, 41 clients, 44 État</td></tr>
+        <tr><td class="m">5</td><td>Comptes financiers</td><td>512 banque</td></tr>
+        <tr><td class="m">6</td><td>Charges</td><td>60 achats, 61 et 62 services, 66 charges financières, 68 dotations</td></tr>
+        <tr><td class="m">7</td><td>Produits</td><td>70 ventes, 72 production immobilisée, 76 produits financiers, 78 reprises</td></tr>
+      </tbody>
+    </table></div>
+  </article>
+
+  <article class="lesson">
+    <h3><span class="num">2</span>Les comptes vont par paires</h3>
+    <p class="regle">Même fin de numéro, un chiffre change au début. Tu en connais un, tu retrouves l'autre.</p>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>Paire</th><th>Comment les distinguer</th></tr></thead>
+      <tbody>
+        <tr><td class="m">601 / 701<br>607 / 707</td><td>6, j'achète. 7, je vends.</td></tr>
+        <tr><td class="m">4456 / 4457</td><td>6 comme les achats : TVA déductible. 7 comme les ventes : TVA collectée.</td></tr>
+        <tr><td class="m">401 / 411</td><td>40, les fournisseurs. 41, les clients.</td></tr>
+        <tr><td class="m">4091 / 4191</td><td>L'avance que je verse. L'avance que je reçois.</td></tr>
+        <tr><td class="m">665 / 765</td><td>L'escompte que j'accorde. L'escompte que j'obtiens.</td></tr>
+        <tr><td class="m">657 / 757</td><td>La valeur du bien qui sort. Son prix de vente.</td></tr>
+        <tr><td class="m">681 / 781</td><td>La dotation. La reprise.</td></tr>
+      </tbody>
+    </table></div>
+  </article>
+
+  <article class="lesson">
+    <h3><span class="num">3</span>Certains numéros se fabriquent à partir d'un autre</h3>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>Tu pars de</th><th>Tu obtiens</th><th>La règle</th></tr></thead>
+      <tbody>
+        <tr><td><span class="m">2154</span> Matériel industriel</td><td><span class="m">28154</span> son amortissement</td><td>Un 8 après le 2.</td></tr>
+        <tr><td><span class="m">2184</span> Mobilier</td><td><span class="m">28184</span> son amortissement</td><td>Un 8 après le 2.</td></tr>
+        <tr><td><span class="m">311</span> Stock de matières premières</td><td><span class="m">3911</span> sa dépréciation</td><td>Un 9 après le 3.</td></tr>
+        <tr><td><span class="m">311</span> Stock de matières premières</td><td><span class="m">603 110</span> sa variation</td><td>603, puis le numéro du stock sans son 3. 371 200 donne 603 712.</td></tr>
+        <tr><td><span class="m">601</span> et <span class="m">624</span></td><td><span class="m">608 124</span> transport sur achats de matières premières</td><td>Lecture probable : 608, 1 comme 601, 24 comme 624. À vérifier dans ton plan.</td></tr>
+      </tbody>
+    </table></div>
+    <p>La correction écrit sur 6 chiffres avec des zéros : 512 devient 512 000, 4456 devient 445 600. Recopie le numéro tel qu'il est imprimé dans ton plan.</p>
+  </article>
+
+  <article class="lesson" id="n-connaitre">
+    <h3><span class="num">4</span>Lesquels connaître</h3>
+    <p class="regle">Tu n'as aucun numéro à apprendre par cœur : ceux qui reviennent à chaque annale, tu les sauras à force de faire les sujets, et les autres se cherchent dans le plan.</p>
+    <h4>Tu les écris tout le temps</h4>
+    <p>Ces six comptes font la moitié des numéros écrits dans les trois annales.</p>
+    <ul class="accts" data-accts="512000,401000,411000,445600,445700,445500"></ul>
+    <h4>Achats et ventes, selon la société</h4>
+    <ul class="accts" data-accts="601000,701000,607000,707000"></ul>
+    <h4>Aussi tombés aux trois examens</h4>
+    <ul class="accts" data-accts="164000,661000,409100,708000,665000,765000,681100,657000,757000"></ul>
+    <h4>Les autres, à chercher dans ton plan</h4>
+    <details class="pli"><summary>Achats, ventes et frais<span class="pli-n">9 comptes</span></summary>
+      <ul class="accts" data-accts="624000,608124,609700,606000,622000,625000,627000,635000,419100"></ul></details>
+    <details class="pli"><summary>Stocks<span class="pli-n">8 comptes</span></summary>
+      <ul class="accts" data-accts="311000,603110,391100,370000,603700,397000,681700,781700"></ul></details>
+    <details class="pli"><summary>Immobilisations<span class="pli-n">8 comptes</span></summary>
+      <ul class="accts" data-accts="215400,218200,218300,218400,205000,404000,238000,722000"></ul></details>
+    <details class="pli"><summary>Amortissements<span class="pli-n">5 comptes</span></summary>
+      <ul class="accts" data-accts="281540,281820,281830,281840,280500"></ul></details>
+    <p>Le bouton « Plan des comptes », en haut, ouvre la liste complète avec une recherche.</p>
+  </article>
+</section>
+
+<!-- ===================================================== SUJET -->
+<section id="sujet">
+  <h2>Sujet blanc n° 1</h2>
+  <div class="mode prose">
+    <ul>
+      <li>Remplis le journal sous chaque opération. Dans la case du numéro, tape des chiffres ou un mot (« transport »).</li>
+      <li>« Vérifier » te dit ce qui cloche, sans montrer la réponse.</li>
+      <li>« Indice » te met sur la piste. « Voir la correction » montre l'écriture et le calcul.</li>
+    </ul>
+    <div class="mode-f"><span>Ce que tu tapes reste enregistré dans ce navigateur.</span><button type="button" class="lnk" id="raz">Tout effacer</button></div>
+  </div>
+
+  <div class="enonce prose">
+    <p><b>Durée : 2 heures.</b> Matériel autorisé : plan des comptes, calculatrice.</p>
+    <p>Pour les calculs de TVA, on utilisera le taux de 20 %. Pour les enregistrements au journal, tu dois reporter les numéros et les libellés de tous les comptes utilisés. Lorsque rien n'est précisé, les opérations sont à crédit et les règlements se font par le compte bancaire.</p>
+    <p>La société Garrigue <b>fabrique et vend</b> des meubles en bois à des professionnels. Elle clôture ses comptes le 31 décembre de chaque année. Cette société <b>utilise</b> les subdivisions du compte 608 pour l'enregistrement des frais accessoires aux achats.</p>
+    <p>Travail à faire : dans le cadre de la préparation des comptes de l'exercice 2026 (tu interviens début 2027), enregistre au journal de la société Garrigue les écritures correspondant aux dossiers ci-dessous. Il peut exister des liens entre les dossiers.</p>
+    <p>Au 31 décembre, avant les opérations décrites ci-dessous, la balance des comptes affiche les soldes suivants :</p>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>N° compte</th><th>Libellé</th><th class="r">Solde débiteur</th><th class="r">Solde créditeur</th></tr></thead>
+      <tbody>
+        <tr><td class="m">445 500</td><td>État, TVA à payer</td><td></td><td class="r m">7 318,00</td></tr>
+        <tr><td class="m">445 600</td><td>État, TVA déductible</td><td class="r m">29 205,46</td><td></td></tr>
+        <tr><td class="m">445 700</td><td>État, TVA collectée</td><td></td><td class="r m">61 852,13</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <h3 class="dossier" id="dossier-1">Dossier 1 : pièces comptables non enregistrées <span class="pts">12 points</span></h3>
+  <p>Les pièces et opérations ci-dessous n'ont pas été enregistrées par le comptable. Les dates sont celles des pièces.</p>
+
+  <article class="exo" data-exo="d1-01">
+    <div class="exo-h"><span class="exo-d">1er juillet 2026</span></div>
+    <p>Emprunt réalisé auprès de la banque :</p>
+    <ul>
+      <li>montant emprunté : 60 000,00 € ;</li>
+      <li>taux d'intérêt annuel : 4 % ;</li>
+      <li>durée : 4 ans ;</li>
+      <li>frais de dossier : 200 €, non soumis à TVA ;</li>
+      <li>remboursement par échéances semestrielles constantes de 8 190,59 €.</li>
+    </ul>
+  </article>
+
+  <article class="exo" data-exo="d1-02">
+    <div class="exo-h"><span class="exo-d">1er octobre 2026</span></div>
+    <p>Mise en service de bureaux : en septembre, les salariés de l'entreprise ont fabriqué des bureaux pour ses locaux administratifs, avec les matières premières et les ressources de l'entreprise. Le coût de production de ce mobilier est évalué à 6 000 € HT.</p>
+  </article>
+
+  <article class="exo" data-exo="d1-03">
+    <div class="exo-h"><span class="exo-d">1er décembre 2026</span></div>
+    <p>Versement d'une avance de 3 000 € au fournisseur Scierie du Lez pour une commande de chêne à livrer le 14 décembre 2026 (sans TVA à ce stade).</p>
+  </article>
+
+  <article class="exo" data-exo="d1-04">
+    <div class="exo-h"><span class="exo-d">3 décembre 2026</span></div>
+    <p>Facture au client Lila pour la vente de meubles :</p>
+    <ul>
+      <li>prix brut : 4 500 € HT ;</li>
+      <li>remise : 8 % ;</li>
+      <li>frais de transport : 111,70 € HT ;</li>
+      <li>règlement à 30 jours fin de mois, escompte de 2 % pour règlement sous huitaine.</li>
+    </ul>
+  </article>
+
+  <article class="exo" data-exo="d1-05">
+    <div class="exo-h"><span class="exo-d">5 décembre 2026</span></div>
+    <p>Facture d'achat de chêne au fournisseur Sylva :</p>
+    <ul>
+      <li>prix unitaire brut : 950 € HT le m³ ;</li>
+      <li>quantité achetée : 12 m³ ;</li>
+      <li>remise : 15 % ;</li>
+      <li>frais de transport : 462,28 € HT ;</li>
+      <li>escompte de 1,5 % pour règlement sous huitaine.</li>
+    </ul>
+  </article>
+
+  <article class="exo" data-exo="d1-06">
+    <div class="exo-h"><span class="exo-d">9 décembre 2026</span></div>
+    <p>Reçu le règlement du client Lila pour la facture du 3 décembre. Ayant réglé sous huitaine, il a appliqué l'escompte auquel il a droit.</p>
+  </article>
+
+  <article class="exo" data-exo="d1-07">
+    <div class="exo-h"><span class="exo-d">10 décembre 2026</span></div>
+    <p>Règlement de la facture du fournisseur Sylva (facture du 5 décembre) par virement bancaire, en appliquant l'escompte.</p>
+  </article>
+
+  <article class="exo" data-exo="d1-08">
+    <div class="exo-h"><span class="exo-d">12 décembre 2026</span></div>
+    <p>Facture de vente au client Néo pour des meubles : 2 800 € HT (TVA à 20 %).</p>
+  </article>
+
+  <article class="exo" data-exo="d1-09">
+    <div class="exo-h"><span class="exo-d">14 décembre 2026</span></div>
+    <p>Facture du fournisseur Scierie du Lez pour l'achat de chêne (ce chêne sert à fabriquer les meubles vendus aux clients) :</p>
+    <ul>
+      <li>prix d'achat brut : 8 000 € HT ;</li>
+      <li>remise : 10 % ;</li>
+      <li>frais de transport : 300 € HT ;</li>
+      <li>avance du 1er décembre à déduire.</li>
+    </ul>
+  </article>
+
+  <article class="exo" data-exo="d1-10">
+    <div class="exo-h"><span class="exo-d">15 décembre 2026</span></div>
+    <p>Reçu une avance du client Marius pour une commande à livrer en 2027 : 1 200 € (non soumise à TVA à ce stade).</p>
+  </article>
+
+  <article class="exo" data-exo="d1-11">
+    <div class="exo-h"><span class="exo-d">16 décembre 2026</span></div>
+    <p>Facture de l'agence Pixel pour une campagne de publicité : 1 800 € HT (TVA à 20 %).</p>
+  </article>
+
+  <article class="exo" data-exo="d1-12">
+    <div class="exo-h"><span class="exo-d">18 décembre 2026</span></div>
+    <p>Facture d'achat de petites fournitures (vis, colle, vernis) utilisées pour fabriquer les meubles et pour lesquelles on ne tient pas de compte de stock en comptabilité : 900 € HT.</p>
+  </article>
+
+  <article class="exo" data-exo="d1-13">
+    <div class="exo-h"><span class="exo-d">19 décembre 2026</span></div>
+    <p>Paiement de la TVA relative aux opérations de novembre.</p>
+  </article>
+
+  <article class="exo" data-exo="d1-14">
+    <div class="exo-h"><span class="exo-d">31 décembre 2026</span></div>
+    <p>Paiement de la première échéance de l'emprunt réalisé le 1er juillet 2026.</p>
+  </article>
+
+  <article class="exo" data-exo="d1-15">
+    <div class="exo-h"><span class="exo-d">31 décembre 2026</span></div>
+    <p>Constatation de la TVA du mois de décembre 2026 (déclaration de TVA).</p>
+  </article>
+
+  <h3 class="dossier" id="dossier-2">Dossier 2 : état de rapprochement bancaire <span class="pts">3 points</span></h3>
+  <p>Au 31 décembre 2026, avant l'enregistrement des opérations du dossier 1, l'état de rapprochement déjà établi par le comptable se présente ainsi. Il a été établi avant les écritures du dossier 1 : tu as peut-être déjà enregistré certaines opérations, il ne faut pas les enregistrer une deuxième fois.</p>
+
+  <article class="exo" data-w="d2-coches">
+    <div class="exo-h"><span class="exo-d">Étape 1</span><span>Coche les lignes de gauche qui restent à enregistrer.</span><span class="chip">Juste</span></div>
+    <div class="rap">
+      <div class="rap-c">
+        <div class="rap-t"><span></span><span>Solde du compte 512 au 31/12/26</span><span class="m">7 264,85</span></div>
+        <p class="rap-k">Opérations non enregistrées</p>
+        <label class="rl"><input type="checkbox" id="rc-0" data-keep><span>01/07/26 : emprunt</span><span class="m">60 000,00</span></label>
+        <label class="rl"><input type="checkbox" id="rc-1" data-keep><span>01/07/26 : frais de dossier</span><span class="m">−200,00</span></label>
+        <label class="rl"><input type="checkbox" id="rc-2" data-keep><span>01/12/26 : virement Scierie du Lez</span><span class="m">−3 000,00</span></label>
+        <label class="rl"><input type="checkbox" id="rc-3" data-keep><span>09/12/26 : virement Lila</span><span class="m">5 000,00</span></label>
+        <label class="rl"><input type="checkbox" id="rc-4" data-keep><span>10/12/26 : virement Sylva</span><span class="m">−12 000,00</span></label>
+        <label class="rl"><input type="checkbox" id="rc-5" data-keep><span>15/12/26 : virement Marius</span><span class="m">1 200,00</span></label>
+        <label class="rl"><input type="checkbox" id="rc-6" data-keep><span>15/12/26 : virement Scierie du Lez</span><span class="m">−6 000,00</span></label>
+        <label class="rl"><input type="checkbox" id="rc-7" data-keep><span>17/12/26 : virement Agence Pixel</span><span class="m">−2 160,00</span></label>
+        <label class="rl"><input type="checkbox" id="rc-8" data-keep><span>18/12/26 : carte bancaire Visserie Sud</span><span class="m">−1 080,00</span></label>
+        <label class="rl"><input type="checkbox" id="rc-9" data-keep><span>19/12/26 : virement DGFIP</span><span class="m">−7 318,00</span></label>
+        <label class="rl"><input type="checkbox" id="rc-10" data-keep><span>29/12/26 : virement Néo</span><span class="m">3 360,00</span></label>
+        <label class="rl"><input type="checkbox" id="rc-11" data-keep><span>31/12/26 : frais de tenue de compte</span><span class="m">−95,00</span></label>
+        <label class="rl"><input type="checkbox" id="rc-12" data-keep><span>31/12/26 : échéance emprunt</span><span class="m">−8 190,59</span></label>
+        <div class="rap-s"><span></span><span>Solde réel</span><span class="m">36 781,26</span></div>
+      </div>
+      <div class="rap-c nocheck">
+        <div class="rap-t"><span>Solde du relevé bancaire au 31/12/26</span><span class="m">36 329,66</span></div>
+        <p class="rap-k">Opérations enregistrées</p>
+        <div class="rl"><span>28/12/26 : remise de chèques</span><span class="m">1 420,00</span></div>
+        <div class="rl"><span>29/12/26 : chèque n° 7741205</span><span class="m">−356,40</span></div>
+        <div class="rl"><span>30/12/26 : chèque n° 7741206</span><span class="m">−612,00</span></div>
+        <div class="rap-s"><span>Solde réel</span><span class="m">36 781,26</span></div>
+      </div>
+    </div>
+    <div class="w-acts"></div>
+  </article>
+
+  <article class="exo" data-exo="d2">
+    <div class="exo-h"><span class="exo-d">Étape 2</span><span>Passe les écritures nécessaires.</span></div>
+  </article>
+
+  <h3 class="dossier" id="dossier-3">Dossier 3 : inventaire du stock de chêne <span class="pts">3 points</span></h3>
+  <div class="prose">
+    <p>Au 31 décembre 2026, la société Garrigue détient en stock 28,40 m³ de chêne. Pour l'évaluation de ce stock, le comptable utilise la méthode du premier entré, premier sorti. Les achats de chêne des deux derniers mois sont décrits ci-dessous :</p>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>Date</th><th class="r">PU (€)</th><th class="r">Quantité (m³)</th><th class="r">Montant</th></tr></thead>
+      <tbody>
+        <tr><td class="m">06/11/2026</td><td class="r m">905,10</td><td class="r m">18,00</td><td class="r m">16 291,80</td></tr>
+        <tr><td class="m">19/11/2026</td><td class="r m">1 010,20</td><td class="r m">14,50</td><td class="r m">14 647,90</td></tr>
+        <tr><td class="m">26/11/2026</td><td class="r m">880,40</td><td class="r m">22,00</td><td class="r m">19 368,80</td></tr>
+        <tr><td class="m">05/12/2026</td><td class="r m">846,02</td><td class="r m">12,00</td><td class="r m">10 152,28</td></tr>
+        <tr><td class="m">14/12/2026</td><td class="r m">1 250,00</td><td class="r m">6,00</td><td class="r m">7 500,00</td></tr>
+      </tbody>
+      <tfoot><tr><td>Totaux</td><td></td><td class="r m">72,50</td><td class="r m">67 960,78</td></tr></tfoot>
+    </table></div>
+    <p>Une partie du chêne en stock a pris l'humidité : le comptable estime qu'une dépréciation de 1 300 € est nécessaire au 31 décembre 2026.</p>
+    <p>Voici les informations figurant dans la balance après inventaire établie au 31 décembre 2025 :</p>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>N° compte</th><th>Libellé</th><th class="r">Solde débiteur</th><th class="r">Solde créditeur</th></tr></thead>
+      <tbody>
+        <tr><td class="m">311 000</td><td>Stock de chêne</td><td class="r m">31 500,00</td><td></td></tr>
+        <tr><td class="m">391 100</td><td>Dépréciation du stock de chêne</td><td></td><td class="r m">2 100,00</td></tr>
+      </tbody>
+    </table></div>
+    <p>En plus des écritures nécessaires, on demande quelle aurait été la valorisation du stock final si l'entreprise avait utilisé la méthode du coût moyen pondéré de la période, la période de référence étant le bimestre.</p>
+  </div>
+
+  <article class="exo" data-w="d3-val">
+    <div class="exo-h"><span class="exo-d">Étape 1</span><span>Calcule la valeur du stock final.</span><span class="chip">Juste</span></div>
+    <div class="numf"><label for="d3-peps">Stock final en premier entré, premier sorti (€)</label><input class="in in-m" id="d3-peps" type="text" inputmode="decimal" autocomplete="off" data-keep><span class="num-fb" role="status"></span></div>
+    <div class="numf"><label for="d3-cmp">Stock final en coût moyen pondéré du bimestre (€)</label><input class="in in-m" id="d3-cmp" type="text" inputmode="decimal" autocomplete="off" data-keep><span class="num-fb" role="status"></span></div>
+    <div class="w-acts"></div>
+  </article>
+
+  <article class="exo" data-exo="d3">
+    <div class="exo-h"><span class="exo-d">Étape 2</span><span>Passe les écritures d'inventaire du stock de chêne.</span></div>
+  </article>
+
+  <h3 class="dossier" id="dossier-4">Dossier 4 : dotations aux amortissements et cession d'immobilisation <span class="pts">3 points</span></h3>
+  <div class="prose">
+    <p>Les bureaux mis en service le 1er octobre 2026 s'amortissent en linéaire sur 8 ans.</p>
+    <p>Le 31 août 2026, l'entreprise a cédé une machine industrielle pour 6 000 € HT (prix de cession soumis à TVA). Au titre de cette cession, le comptable s'est contenté d'enregistrer l'écriture suivante :</p>
+    <div data-j="cessionEnonce"></div>
+    <p>Cette machine industrielle a été acquise et mise en service le 12 juillet 2022 pour un prix de 80 000 € (valeur d'origine). Elle a été amortie jusqu'au 31 décembre 2025 en dégressif sur 5 ans (coefficient d'amortissement dégressif : 1,75).</p>
+  </div>
+
+  <article class="exo" data-w="d4-tab">
+    <div class="exo-h"><span class="exo-d">Étape 1</span><span>Remplis le tableau d'amortissement de la machine cédée.</span><span class="chip">Juste</span></div>
+    <div class="scroll"><table class="tbl amt">
+      <thead><tr><th>Exercice</th><th class="r">Dotation</th><th class="r">Valeur nette en fin d'exercice</th></tr></thead>
+      <tbody>
+        <tr><td>2022</td><td><input class="in in-m" id="am-2022-d" type="text" inputmode="decimal" autocomplete="off" aria-label="Dotation 2022" data-keep></td><td><input class="in in-m" id="am-2022-v" type="text" inputmode="decimal" autocomplete="off" aria-label="Valeur nette fin 2022" data-keep></td></tr>
+        <tr><td>2023</td><td><input class="in in-m" id="am-2023-d" type="text" inputmode="decimal" autocomplete="off" aria-label="Dotation 2023" data-keep></td><td><input class="in in-m" id="am-2023-v" type="text" inputmode="decimal" autocomplete="off" aria-label="Valeur nette fin 2023" data-keep></td></tr>
+        <tr><td>2024</td><td><input class="in in-m" id="am-2024-d" type="text" inputmode="decimal" autocomplete="off" aria-label="Dotation 2024" data-keep></td><td><input class="in in-m" id="am-2024-v" type="text" inputmode="decimal" autocomplete="off" aria-label="Valeur nette fin 2024" data-keep></td></tr>
+        <tr><td>2025</td><td><input class="in in-m" id="am-2025-d" type="text" inputmode="decimal" autocomplete="off" aria-label="Dotation 2025" data-keep></td><td><input class="in in-m" id="am-2025-v" type="text" inputmode="decimal" autocomplete="off" aria-label="Valeur nette fin 2025" data-keep></td></tr>
+        <tr><td>2026, jusqu'au 31 août</td><td><input class="in in-m" id="am-2026-d" type="text" inputmode="decimal" autocomplete="off" aria-label="Dotation 2026 jusqu'à la cession" data-keep></td><td><input class="in in-m" id="am-2026-v" type="text" inputmode="decimal" autocomplete="off" aria-label="Valeur nette au jour de la cession" data-keep></td></tr>
+      </tbody>
+    </table></div>
+    <div class="w-acts"></div>
+  </article>
+
+  <article class="exo" data-exo="d4">
+    <div class="exo-h"><span class="exo-d">Étape 2</span><span>Passe les écritures d'inventaire du dossier 4.</span></div>
+  </article>
+
+</section>
+
+<!-- ===================================================== SUJET 2 -->
+<section id="sujet2">
+  <h2>Sujet blanc n° 2</h2>
+  <p class="lead">Les écritures que les annales de décembre 2024 et de juin 2026 ajoutent, avec de nouveaux chiffres.</p>
+
+  <div class="enonce prose">
+    <p>La société Calcaire <b>achète et revend</b> des matériaux de construction à des professionnels. Elle clôture ses comptes le 31 décembre de chaque année. Cette société <b>n'utilise pas</b> les subdivisions du compte 608 pour l'enregistrement des frais accessoires aux achats.</p>
+    <p>TVA à 20 %. Lorsque rien n'est précisé, les opérations sont à crédit et les règlements se font par le compte bancaire. Au 31 décembre 2026, avant les opérations ci-dessous, la balance affiche :</p>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>N° compte</th><th>Libellé</th><th class="r">Solde débiteur</th><th class="r">Solde créditeur</th></tr></thead>
+      <tbody>
+        <tr><td class="m">445 500</td><td>État, TVA à payer</td><td></td><td class="r m">0,00</td></tr>
+        <tr><td class="m">445 600</td><td>État, TVA déductible</td><td class="r m">31 215,40</td><td></td></tr>
+        <tr><td class="m">445 700</td><td>État, TVA collectée</td><td></td><td class="r m">60 785,40</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <h3 class="dossier" id="s2-dossier-1">Dossier 1 : pièces comptables non enregistrées</h3>
+
+  <article class="exo" data-exo="s2-01">
+    <div class="exo-h"><span class="exo-d">30 novembre et 19 décembre 2026</span></div>
+    <p>Détermination de la TVA due au titre de novembre, puis paiement de cette TVA le 19 décembre :</p>
+    <ul>
+      <li>TVA déductible relative aux achats de novembre : 18 400 € ;</li>
+      <li>ventes de novembre soumises à la TVA à 20 % : 152 000 € HT.</li>
+    </ul>
+  </article>
+
+  <article class="exo" data-exo="s2-02">
+    <div class="exo-h"><span class="exo-d">2 décembre 2026</span></div>
+    <p>Versement d'une avance de 4 000 € au concessionnaire Utilitaires 34 pour l'acquisition d'une camionnette de livraison.</p>
+  </article>
+
+  <article class="exo" data-exo="s2-03">
+    <div class="exo-h"><span class="exo-d">4 décembre 2026</span></div>
+    <p>Facture du fournisseur Carrières du Pic pour l'achat de pavés :</p>
+    <ul>
+      <li>prix unitaire brut : 0,80 € HT ;</li>
+      <li>quantité : 30 000 ;</li>
+      <li>remise : 10 % ;</li>
+      <li>frais de transport : 400 € HT.</li>
+    </ul>
+  </article>
+
+  <article class="exo" data-exo="s2-04">
+    <div class="exo-h"><span class="exo-d">9 décembre 2026</span></div>
+    <p>Facture d'avoir de Carrières du Pic : des pavés fendus lui ont été rendus pour 1 000 € HT. Le fournisseur ajoute 200 € HT de geste commercial, à analyser comme une réduction commerciale.</p>
+  </article>
+
+  <article class="exo" data-exo="s2-05">
+    <div class="exo-h"><span class="exo-d">10 et 20 décembre 2026</span></div>
+    <p>Le 10 décembre, le client Bastide verse une avance de 600 € pour une commande de dalles. Le 20 décembre, facture au client Bastide :</p>
+    <ul>
+      <li>prix : 1 800 € HT ;</li>
+      <li>frais de livraison : 200 € HT ;</li>
+      <li>avance du 10 décembre à déduire.</li>
+    </ul>
+  </article>
+
+  <article class="exo" data-exo="s2-06">
+    <div class="exo-h"><span class="exo-d">15 décembre 2026</span></div>
+    <p>Facture d'Utilitaires 34 pour la camionnette :</p>
+    <ul>
+      <li>prix d'acquisition : 30 000 € HT ;</li>
+      <li>frais de mise en service et de livraison : 500 € HT ;</li>
+      <li>TVA déductible au taux de 20 % ;</li>
+      <li>certificat d'immatriculation : 600 €, une taxe non soumise à TVA ;</li>
+      <li>avance du 2 décembre à déduire.</li>
+    </ul>
+  </article>
+
+  <article class="exo" data-exo="s2-07">
+    <div class="exo-h"><span class="exo-d">18 décembre 2026</span></div>
+    <p>Facture du transporteur Vite pour les livraisons faites aux clients en novembre : 1 500 € HT. Elle est payée comptant par virement.</p>
+  </article>
+
+  <article class="exo" data-exo="s2-08">
+    <div class="exo-h"><span class="exo-d">31 décembre 2026</span></div>
+    <p>Facture du traiteur pour le repas de fin d'année : 96,00 € TTC (TVA à 20 % non déductible), payée par chèque.</p>
+  </article>
+
+  <h3 class="dossier" id="s2-dossier-2">Dossier 2 : rapprochement bancaire et emprunt</h3>
+
+  <article class="exo" data-exo="s2-09">
+    <div class="exo-h"><span class="exo-d">Rapprochement</span></div>
+    <p>Trois lignes du relevé bancaire ne sont pas encore dans le compte 512 :</p>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>Date</th><th>Opération</th><th class="r">Montant</th></tr></thead>
+      <tbody>
+        <tr><td class="nw">14/12/26</td><td>Virement reçu du client Roc</td><td class="r m">5 940,00</td></tr>
+        <tr><td class="nw">16/12/26</td><td>Virement émis Utilitaires 34</td><td class="r m">−33 200,00</td></tr>
+        <tr><td class="nw">31/12/26</td><td>Intérêts du découvert de décembre</td><td class="r m">−85,40</td></tr>
+      </tbody>
+    </table></div>
+    <p>La facture du client Roc, datée du 5 décembre, est déjà enregistrée : 5 000 € HT, 6 000 € TTC, escompte de 1 % pour règlement sous dizaine.</p>
+  </article>
+
+  <article class="exo" data-exo="s2-10">
+    <div class="exo-h"><span class="exo-d">30 novembre et 31 décembre 2026</span></div>
+    <p>Un emprunt de 24 000 € a été souscrit le 1er novembre 2026 (déjà enregistré) : taux annuel de 3 %, échéances mensuelles constantes de 697,95 €. Enregistre les deux premières échéances.</p>
+  </article>
+
+  <h3 class="dossier" id="s2-dossier-3">Dossier 3 : inventaire</h3>
+
+  <article class="exo" data-exo="s2-11">
+    <div class="exo-h"><span class="exo-d">Stock de marchandises</span></div>
+    <p>Le bilan au 31 décembre 2025 affiche un stock de marchandises de 48 000 € (compte 370 000), sans dépréciation. Au 31 décembre 2026, le coût d'achat du stock est de 52 500 €. Un lot acheté 6 000 € ne pourra être revendu que 4 500 €.</p>
+  </article>
+
+  <article class="exo" data-exo="s2-12">
+    <div class="exo-h"><span class="exo-d">Amortissements et cession</span></div>
+    <p>La camionnette du 15 décembre est mise en service ce jour-là. Elle est amortie en linéaire sur 5 ans.</p>
+    <p>Le 20 novembre 2026, l'ancienne camionnette a été vendue 3 000 € HT (prix soumis à TVA). Elle avait été acquise 24 000 € et mise en service le 15 mars 2022, puis amortie en linéaire sur 5 ans jusqu'au 31 décembre 2025. Pour cette vente, le comptable s'est contenté d'enregistrer :</p>
+    <div data-j="s2Enonce"></div>
+  </article>
+
+  <article class="exo" data-exo="s2-13">
+    <div class="exo-h"><span class="exo-d">31 décembre 2026</span></div>
+    <p>Constatation de la TVA de décembre (déclaration de TVA), en tenant compte de toutes les écritures de ce sujet.</p>
+  </article>
+
+  <div class="prose lesson">
+    <h3>Pour un vrai test</h3>
+    <p>Le dossier 1 vaut la moitié des points dans les trois annales (10,5 à 12 sur 21) : finis-le en premier.</p>
+    <p>Lance le chronomètre et fais un sujet sur papier avant de saisir tes réponses.</p>
+  </div>
+</section>
+
+</main>
+
+<aside id="plan" class="plan" hidden aria-label="Plan des comptes">
+  <div class="plan-h"><h2>Plan des comptes</h2><button type="button" class="lnk" id="plan-x">Fermer</button></div>
+  <label class="sr" for="plan-q">Chercher un compte par numéro ou par mot</label>
+  <input id="plan-q" class="plan-q" type="search" placeholder="445, transport, escompte…" autocomplete="off">
+  <p class="plan-n">Clique sur un compte pour l'écrire dans la dernière case de numéro où tu étais. Les comptes marqués « plan général » ne figurent dans aucune des trois corrections : vérifie leur numéro dans ton plan des comptes.</p>
+  <p class="plan-st" id="plan-st" role="status"></p>
+  <div id="plan-list" class="plan-list"></div>
+</aside>
+
+<script>
+(() => {
+'use strict';
+const NB = ' ';
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const strip = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+/* ---------- plan des comptes : [numéro, libellé, mots-clés, quand l'utiliser, source c = corrections des trois annales / p = plan général] ---------- */
+const PLAN = [
+  [`101000`, `Capital`, `apport associes`, ``, `p`],
+  [`164000`, `Emprunts auprès des établissements de crédit`, `emprunt pret banque dette capital rembourse`, `Le prêt reçu au crédit, le capital remboursé au débit.`, `c`],
+  [`168800`, `Intérêts courus sur emprunts`, `interets courus non echus`, `Intérêts dus au 31 décembre et pas encore payés.`, `p`],
+  [`205000`, `Concessions et droits similaires (logiciels)`, `logiciel licence suite bureautique brevet concession`, `Un logiciel acheté.`, `c`],
+  [`213000`, `Constructions`, `batiment immeuble local`, ``, `p`],
+  [`215400`, `Matériel industriel`, `machine materiel industriel`, ``, `c`],
+  [`218100`, `Installations générales, agencements`, `agencement amenagement installation`, ``, `p`],
+  [`218200`, `Matériel de transport`, `vehicule camion voiture camionnette utilitaire`, `Prix du véhicule, livraison et mise en service comprises.`, `c`],
+  [`218300`, `Matériel informatique`, `ordinateur imprimante informatique bureau`, `Ordinateur, livraison et installation comprises.`, `c`],
+  [`218400`, `Mobilier`, `mobilier meuble bureau table chaise armoire`, ``, `c`],
+  [`238000`, `Avances et acomptes sur immobilisations corporelles`, `avance acompte immobilisation vehicule ordinateur machine`, `Avance pour un bien de classe 2, à la place du 4091.`, `c`],
+  [`280500`, `Amortissement des concessions et droits similaires`, `amortissement logiciel`, ``, `c`],
+  [`281540`, `Amortissement du matériel industriel`, `amortissement machine`, `Un 8 après le 2 du compte 2154.`, `c`],
+  [`281820`, `Amortissement du matériel de transport`, `amortissement vehicule camion camionnette`, ``, `c`],
+  [`281830`, `Amortissement du matériel informatique`, `amortissement ordinateur`, ``, `c`],
+  [`281840`, `Amortissement du mobilier`, `amortissement mobilier meuble bureau`, `Un 8 après le 2 du compte 2184.`, `c`],
+  [`311000`, `Stock de matières premières`, `stock matiere premiere acier bois chene`, `Débité pour le stock final, crédité pour annuler le stock initial.`, `c`],
+  [`355000`, `Stock de produits finis`, `stock produits finis`, ``, `p`],
+  [`370000`, `Stock de marchandises`, `stock marchandises negoce`, `Société qui achète et revend.`, `c`],
+  [`391100`, `Dépréciation du stock de matières premières`, `depreciation stock matiere`, `Un 9 après le 3 du compte 311.`, `c`],
+  [`397000`, `Dépréciation du stock de marchandises`, `depreciation stock marchandises`, `Un 9 après le 3 du compte 37.`, `c`],
+  [`401000`, `Fournisseurs`, `fournisseur dette facture achat`, `Ta dette TTC au crédit. Au débit quand tu paies.`, `c`],
+  [`404000`, `Fournisseurs d'immobilisations`, `fournisseur immobilisation machine vehicule ordinateur achat`, `Ta dette quand tu achètes un bien de classe 2.`, `c`],
+  [`409100`, `Fournisseurs, avances et acomptes versés sur commandes`, `avance acompte verse fournisseur`, `Au débit quand tu verses l'avance, au crédit quand la facture arrive.`, `c`],
+  [`411000`, `Clients`, `client creance facture vente`, `Ta créance TTC au débit. Au crédit quand le client paie.`, `c`],
+  [`419100`, `Clients, avances et acomptes reçus sur commandes`, `avance acompte recu client`, `Au crédit quand tu reçois l'avance.`, `c`],
+  [`445500`, `État, TVA à payer`, `tva a payer decaisser dgfip impots`, `Au crédit à la déclaration, au débit au paiement.`, `c`],
+  [`445600`, `État, TVA déductible`, `tva deductible achat`, `TVA payée aux fournisseurs, au débit.`, `c`],
+  [`445670`, `État, crédit de TVA à reporter`, `credit de tva`, `Quand la TVA déductible dépasse la TVA collectée.`, `p`],
+  [`445700`, `État, TVA collectée`, `tva collectee vente`, `TVA facturée aux clients, au crédit.`, `c`],
+  [`462000`, `Créances sur cessions d'immobilisations`, `cession vente immobilisation creance`, `Vente d'une immobilisation pas encore encaissée.`, `p`],
+  [`512000`, `Banque`, `banque virement cheque carte prelevement reglement paiement`, `Au débit quand tu encaisses, au crédit quand tu paies.`, `c`],
+  [`530000`, `Caisse`, `caisse especes liquide`, ``, `p`],
+  [`601000`, `Achats de matières premières`, `achat matiere premiere acier bois chene`, `Société qui fabrique : ce qui entre dans le produit.`, `c`],
+  [`602000`, `Achats d'autres approvisionnements`, `achat approvisionnement stocke consommables emballages`, `Fournitures suivies en stock.`, `p`],
+  [`603110`, `Variation du stock de matières premières`, `variation stock matiere inventaire`, `Au débit pour annuler le stock initial, au crédit pour le stock final.`, `c`],
+  [`603700`, `Variation du stock de marchandises`, `variation stock marchandises inventaire`, `Au débit pour annuler le stock initial, au crédit pour le stock final.`, `c`],
+  [`606000`, `Achats non stockés de matières et fournitures`, `fournitures non stockees non stockables petit outillage electricite eau energie vis colle`, `Quand le sujet dit « pas de compte de stock ».`, `c`],
+  [`607000`, `Achats de marchandises`, `achat marchandises negoce revente`, `Société qui achète et revend.`, `c`],
+  [`608000`, `Frais accessoires d'achat`, `frais accessoires achat`, `Compte parent des subdivisions du 608.`, `p`],
+  [`608124`, `Frais de transport sur achats de matières premières`, `transport port livraison frais accessoires achat matiere`, `Si la société utilise les subdivisions du 608.`, `c`],
+  [`609000`, `Rabais, remises et ristournes obtenus sur achats`, `rabais remise ristourne avoir obtenu`, `Réduction reçue après la facture (avoir).`, `p`],
+  [`609700`, `Rabais, remises et ristournes obtenus sur achats de marchandises`, `rabais remise ristourne avoir obtenu geste commercial`, `Réduction reçue après la facture, sur un avoir.`, `c`],
+  [`613000`, `Locations`, `loyer location bail`, ``, `p`],
+  [`615000`, `Entretien et réparations`, `entretien reparation maintenance`, ``, `p`],
+  [`616000`, `Primes d'assurance`, `assurance prime`, `Souvent sans TVA.`, `p`],
+  [`622000`, `Rémunérations d'intermédiaires et honoraires`, `honoraires expert comptable avocat commission notaire`, ``, `c`],
+  [`623000`, `Publicité, publications, relations publiques`, `publicite pub annonce campagne salon`, ``, `p`],
+  [`624000`, `Frais de transport`, `transport port livraison achat vente transporteur`, `Transport sur achat sans les subdivisions du 608, ou transporteur payé pour livrer un client.`, `c`],
+  [`624100`, `Transports sur achats`, `transport port achat livraison`, `Admis à la place du 624 000.`, `c`],
+  [`624200`, `Transports sur ventes`, `transport port vente livraison transporteur`, `Transporteur que tu paies pour livrer un client.`, `p`],
+  [`625000`, `Déplacements, missions et réceptions`, `deplacement mission reception restaurant hotel repas cocktail`, `Repas ou cocktail de l'entreprise.`, `c`],
+  [`626000`, `Frais postaux et de télécommunications`, `telephone internet timbres poste`, ``, `p`],
+  [`627000`, `Services bancaires et assimilés`, `frais bancaires commission tenue de compte frais de dossier banque`, ``, `c`],
+  [`635000`, `Autres impôts, taxes et versements assimilés`, `taxe carte grise certificat immatriculation droit enregistrement timbre`, `Carte grise d'un véhicule, sans TVA.`, `c`],
+  [`641000`, `Rémunérations du personnel`, `salaire paie remuneration`, ``, `p`],
+  [`657000`, `Valeurs comptables des éléments d'actif cédés`, `cession vente immobilisation valeur nette comptable sortie`, `Valeur d'origine moins amortissements, au débit.`, `c`],
+  [`661000`, `Charges d'intérêts`, `interets emprunt decouvert agios`, `Intérêts d'une échéance ou d'un découvert.`, `c`],
+  [`665000`, `Escomptes accordés`, `escompte accorde client`, `Tu accordes un escompte à un client.`, `c`],
+  [`681100`, `Dotations aux amortissements des immobilisations`, `dotation amortissement`, ``, `c`],
+  [`681700`, `Dotations aux dépréciations des actifs circulants`, `dotation depreciation stock creance`, `Nouvelle dépréciation d'un stock.`, `c`],
+  [`701000`, `Ventes de produits finis`, `vente produits finis meubles`, `Société qui fabrique.`, `c`],
+  [`706000`, `Prestations de services`, `prestation service vente`, ``, `p`],
+  [`707000`, `Ventes de marchandises`, `vente marchandises negoce`, `Société qui achète et revend.`, `c`],
+  [`708000`, `Produits des activités annexes`, `port transport facture au client frais accessoires vente`, `Le transport que tu factures à ton client.`, `c`],
+  [`709000`, `Rabais, remises et ristournes accordés`, `rabais remise ristourne avoir accorde`, `Réduction accordée après la facture (avoir).`, `p`],
+  [`722000`, `Production immobilisée, immobilisations corporelles`, `production immobilisee fabrique pour elle meme`, ``, `c`],
+  [`757000`, `Produits des cessions d'éléments d'actif`, `cession vente immobilisation prix de vente`, `Prix de vente HT d'une immobilisation, au crédit.`, `c`],
+  [`765000`, `Escomptes obtenus`, `escompte obtenu fournisseur`, `Un fournisseur t'accorde un escompte.`, `c`],
+  [`781700`, `Reprises sur dépréciations des actifs circulants`, `reprise depreciation stock creance`, `Annulation de l'ancienne dépréciation.`, `c`]
+].map(([n, l, k, w, s]) => ({n, l, k, w, s, root: n.replace(/0+$/, ''), hay: strip(l + ' ' + k)}));
+const byNum = new Map(PLAN.map(p => [p.n, p]));
+const CLASSES = {1: 'Classe 1 · Capitaux', 2: 'Classe 2 · Immobilisations', 3: 'Classe 3 · Stocks', 4: 'Classe 4 · Tiers', 5: 'Classe 5 · Financier', 6: 'Classe 6 · Charges', 7: 'Classe 7 · Produits'};
+
+/* ---------- outils ---------- */
+function fmt(x){
+  const p = Math.abs(x).toFixed(2).split('.');
+  return (x < 0 ? '−' : '') + p[0].replace(/\B(?=(\d{3})+(?!\d))/g, NB) + ',' + p[1];
+}
+const fmtN = n => n.length === 6 ? n.slice(0, 3) + NB + n.slice(3) : n;
+function parseAmt(v){
+  let s = String(v == null ? '' : v).replace(/[\s  €]/g, '').replace('−', '-');
+  if (!s) return NaN;
+  if (s.includes(',') && s.includes('.')) s = s.replace(/\./g, '');
+  s = s.replace(',', '.');
+  return /^-?\d+(\.\d+)?$/.test(s) ? parseFloat(s) : NaN;
+}
+const norm = v => String(v || '').replace(/\D/g, '').replace(/0+$/, '');
+function findAcct(v){
+  const d = String(v || '').replace(/\D/g, '');
+  if (!d) return null;
+  if (byNum.has(d)) return byNum.get(d);
+  const r = d.replace(/0+$/, '');
+  if (r.length < 2) return null;
+  let best = null;
+  for (const p of PLAN){
+    if (p.root === r) return p;
+    if (r.startsWith(p.root) && (!best || p.root.length > best.root.length)) best = p;
+  }
+  return best;
+}
+function search(q, max){
+  const s = strip(String(q || '').trim());
+  if (!s) return [];
+  const digits = s.replace(/\s/g, '');
+  let res;
+  if (/^\d+$/.test(digits)) res = PLAN.filter(p => p.n.startsWith(digits));
+  else { const words = s.split(/\s+/); res = PLAN.filter(p => words.every(w => p.hay.includes(w))); }
+  return max ? res.slice(0, max) : res;
+}
+function typoDOM(root){
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (w.nextNode()) nodes.push(w.currentNode);
+  for (const n of nodes){
+    const t = n.nodeValue;
+    if (t.indexOf(' ') < 0) continue;
+    const u = t.replace(/(\d) (?=\d{3}(?!\d))/g, '$1' + NB).replace(/ ([:;?!»%€])/g, NB + '$1').replace(/« /g, '«' + NB);
+    if (u !== t) n.nodeValue = u;
+  }
+}
+function jHTML(entries){
+  let h = '<div class="jbox"><table class="journal"><thead><tr><th>N°</th><th>Compte</th><th class="r">Débit</th><th class="r">Crédit</th></tr></thead><tbody>';
+  for (const [date, lines] of entries){
+    h += '<tr class="jd"><td colspan="4"><span>' + date + '</span></td></tr>';
+    for (const [n, side, amt, lab] of lines){
+      const p = byNum.get(n);
+      h += '<tr><td class="n">' + fmtN(n) + '</td><td class="' + (side === 'C' ? 'cr' : '') + '">' + (lab || (p ? p.l : '')) + '</td><td class="r">' + (side === 'D' ? fmt(amt) : '') + '</td><td class="r">' + (side === 'C' ? fmt(amt) : '') + '</td></tr>';
+    }
+  }
+  return h + '</tbody></table></div>';
+}
+function tHTML(t){
+  const col = a => '<ul>' + a.map(([l, v]) => '<li><span>' + l + '</span>' + fmt(v) + '</li>').join('') + '</ul>';
+  return '<figure class="tacc"><figcaption>' + t.titre + '</figcaption><div class="tacc-b">' + col(t.d) + col(t.c) + '</div><p class="tacc-s">' + t.solde + '</p></figure>';
+}
+
+/* ---------- exemples du cours (annale 2025) ---------- */
+const EX = {
+  negoce24: [[`06-déc-24`, [[`607000`, `D`, 19800], [`624000`, `D`, 361.29], [`445600`, `D`, 4032.26], [`401000`, `C`, 24193.55]]]],
+  stock26: [[`31-déc-25`, [[`603700`, `D`, 25200], [`370000`, `C`, 25200]]], [`31-déc-25`, [[`370000`, `D`, 22350], [`603700`, `C`, 22350]]], [`31-déc-25`, [[`681700`, `D`, 1000], [`397000`, `C`, 1000]]]],
+  immo24: [[`02-déc-24`, [[`238000`, `D`, 5000], [`512000`, `C`, 5000]]], [`15-déc-24`, [[`218200`, `D`, 40400], [`445600`, `D`, 8080], [`635000`, `D`, 810], [`238000`, `C`, 5000], [`404000`, `C`, 44290]]]],
+  immo26: [[`10-nov-25`, [[`238000`, `D`, 800], [`512000`, `C`, 800]]], [`01-déc-25`, [[`205000`, `D`, 1800], [`218300`, `D`, 1200], [`445600`, `D`, 600], [`238000`, `C`, 800], [`404000`, `C`, 2800]]]],
+  avoir26: [[`10-déc-25`, [[`401000`, `D`, 660], [`607000`, `C`, 500], [`609700`, `C`, 50], [`445600`, `C`, 110]]]],
+  avclient26: [[`10-déc-25`, [[`512000`, `D`, 200], [`419100`, `C`, 200]]], [`28-déc-25`, [[`411000`, `D`, 400], [`419100`, `D`, 200], [`707000`, `C`, 480], [`708000`, `C`, 20], [`445700`, `C`, 100]]]],
+  divers26: [[`13-déc-25`, [[`624000`, `D`, 2300], [`445600`, `D`, 460], [`512000`, `C`, 2760]]], [`30-nov-25`, [[`661000`, `D`, 145.23], [`512000`, `C`, 145.23]]], [`31-déc-25`, [[`625000`, `D`, 74.25], [`512000`, `C`, 74.25]]]],
+  tvanov24: [[`30-nov-24`, [[`445700`, `D`, 57749], [`445600`, `C`, 35527], [`445500`, `C`, 22222]]], [`19-déc-24`, [[`445500`, `D`, 22222], [`512000`, `C`, 22222]]]],
+  escrap24: [[`07-déc-24`, [[`512000`, `D`, 1650], [`665000`, `D`, 13.89], [`445700`, `D`, 2.78], [`411000`, `C`, 1666.67]]]],
+  ech26: [[`échéance 1`, [[`661000`, `D`, 42.50], [`164000`, `D`, 313.12], [`512000`, `C`, 355.62]]], [`échéance 2`, [[`661000`, `D`, 41.39], [`164000`, `D`, 314.23], [`512000`, `C`, 355.62]]]],
+  lin24: [[`31-déc-24`, [[`681100`, `D`, 240.48], [`281820`, `C`, 240.48]]], [`31-déc-24`, [[`681100`, `D`, 6666.67], [`281820`, `C`, 6666.67]]], [`31-déc-24`, [[`281820`, `D`, 45809.52], [`657000`, `D`, 2190.48], [`218200`, `C`, 48000]]]],
+  faux26: [[`31-déc-25`, [[`215400`, `D`, 1440], [`757000`, `C`, 1200], [`445700`, `C`, 240]]]],
+  s2Enonce: [[`20-nov-26`, [[`512000`, `D`, 3600], [`218200`, `C`, 3600]]]],
+  bases: [[`Achat`, [[`601000`, `D`, 1000], [`445600`, `D`, 200], [`401000`, `C`, 1200]]], [`Vente`, [[`411000`, `D`, 2400], [`701000`, `C`, 2000], [`445700`, `C`, 400]]], [`Paiement du fournisseur`, [[`401000`, `D`, 1200], [`512000`, `C`, 1200]]]],
+  achat25: [[`04-déc-25`, [[`601000`, `D`, 12480], [`608124`, `D`, 960.86], [`445600`, `D`, 2688.17], [`401000`, `C`, 16129.03]]]],
+  vente25: [[`02-déc-25`, [[`411000`, `D`, 3030.30], [`701000`, `C`, 2325], [`708000`, `C`, 200.25], [`445700`, `C`, 505.05]]]],
+  escv25: [[`06-déc-25`, [[`512000`, `D`, 3000], [`665000`, `D`, 25.25], [`445700`, `D`, 5.05], [`411000`, `C`, 3030.30]]]],
+  esca25: [[`07-déc-25`, [[`401000`, `D`, 16129.03], [`765000`, `C`, 107.53], [`445600`, `C`, 21.50], [`512000`, `C`, 16000]]]],
+  avance25: [[`01-déc-25`, [[`409100`, `D`, 2000], [`512000`, `C`, 2000]]], [`15-déc-25`, [[`601000`, `D`, 6750], [`608124`, `D`, 200], [`445600`, `D`, 1390], [`409100`, `C`, 2000], [`401000`, `C`, 6340]]]],
+  prod25: [[`01-nov-25`, [[`218400`, `D`, 4500], [`445600`, `D`, 900], [`722000`, `C`, 4500], [`445700`, `C`, 900]]]],
+  emp25: [[`01-oct-25`, [[`512000`, `D`, 70000], [`164000`, `C`, 70000]]], [`01-oct-25`, [[`627000`, `D`, 150], [`512000`, `C`, 150]]], [`31-déc-25`, [[`661000`, `D`, 595], [`164000`, `D`, 5565.63], [`512000`, `C`, 6160.63]]]],
+  charge25: [[`16-déc-25`, [[`622000`, `D`, 2000], [`445600`, `D`, 400], [`401000`, `C`, 2400]]], [`18-déc-25`, [[`606000`, `D`, 1700], [`445600`, `D`, 340], [`401000`, `C`, 2040]]]],
+  tvapay25: [[`19-déc-25`, [[`445500`, `D`, 5454], [`512000`, `C`, 5454]]]],
+  tvadec25: [[`31-déc-25`, [[`445700`, `D`, 90259.46], [`445600`, `C`, 40259.01], [`445500`, `C`, 50000.45]]]],
+  rap25: [[`16-déc-25`, [[`401000`, `D`, 6340], [`512000`, `C`, 6340]]], [`17-déc-25`, [[`401000`, `D`, 2400], [`512000`, `C`, 2400]]], [`18-déc-25`, [[`401000`, `D`, 2040], [`512000`, `C`, 2040]]], [`31-déc-25`, [[`627000`, `D`, 160], [`512000`, `C`, 160]]]],
+  stock25: [[`31-déc-25`, [[`603110`, `D`, 42000], [`311000`, `C`, 42000]]], [`31-déc-25`, [[`311000`, `D`, 36331.23], [`603110`, `C`, 36331.23]]], [`31-déc-25`, [[`391100`, `D`, 1500], [`781700`, `C`, 1500]]]],
+  amort25: [[`31-déc-25`, [[`681100`, `D`, 75], [`281840`, `C`, 75]]]],
+  cession25: [[`31-déc-25`, [[`681100`, `D`, 5226.42], [`281540`, `C`, 5226.42]]], [`31-déc-25`, [[`281540`, `D`, 40683.02], [`657000`, `D`, 7316.98], [`215400`, `C`, 48000]]]],
+  cessionEnonce: [[`31-août-26`, [[`512000`, `D`, 7200], [`757000`, `C`, 6000, `Produits des cessions`], [`445700`, `C`, 1200]]]]
+};
+const EXT = {
+  tva25: [
+    {titre: `445 600 État, TVA déductible`, d: [[`Balance`, 34562.34], [`01-nov`, 900], [`04-déc`, 2688.17], [`15-déc`, 1390], [`16-déc`, 400], [`18-déc`, 340]], c: [[`07-déc`, 21.50]], solde: `Solde débiteur : 40 259,01`},
+    {titre: `445 700 État, TVA collectée`, d: [[`06-déc`, 5.05]], c: [[`Balance`, 88559.46], [`01-nov`, 900], [`02-déc`, 505.05], [`11-déc`, 300]], solde: `Solde créditeur : 90 259,46`}
+  ]
+};
+
+/* ---------- corrections du sujet blanc ---------- */
+const SOL = {
+  'd1-01': {
+    c: [[`01-juil-26`, [[`512000`, `D`, 60000], [`164000`, `C`, 60000]]], [`01-juil-26`, [[`627000`, `D`, 200], [`512000`, `C`, 200]]]],
+    v: [[[`512000`, `D`, 59800], [`627000`, `D`, 200], [`164000`, `C`, 60000]]],
+    i: `Le prêt est une dette (classe 1). Les frais de dossier sont un service de la banque (classe 62). Pas d'intérêts aujourd'hui.`,
+    why: `Le prêt est une dette : crédit du 164. Les frais de dossier sont un service bancaire (627), sans TVA puisque le sujet le dit.`,
+    cours: `c-emprunt`
+  },
+  'd1-02': {
+    c: [[`01-oct-26`, [[`218400`, `D`, 6000], [`445600`, `D`, 1200], [`722000`, `C`, 6000], [`445700`, `C`, 1200]]]],
+    i: `C'est une immobilisation (cherche « mobilier » en classe 2) et, en face, un produit de la famille 72. La correction 2025 ajoute la TVA des deux côtés.`,
+    calc: [`TVA = 6 000 × 20 % = 1 200,00`],
+    why: `Les bureaux serviront plusieurs années : 2184. Le 722 compense les charges de fabrication déjà passées. Les deux lignes de TVA comptent dans la déclaration du 31 décembre.`,
+    cours: `c-prodimmo`
+  },
+  'd1-03': {
+    c: [[`01-déc-26`, [[`409100`, `D`, 3000], [`512000`, `C`, 3000]]]],
+    i: `Tu paies avant d'être livré : c'est une créance sur le fournisseur, famille 409. Pas de charge pour l'instant.`,
+    why: `Pas de 601 ni de TVA tant que la facture n'est pas là. Le 4091 est débiteur : c'est le fournisseur qui te doit quelque chose.`,
+    cours: `c-avances`
+  },
+  'd1-04': {
+    c: [[`03-déc-26`, [[`411000`, `D`, 5102.04], [`701000`, `C`, 4140], [`708000`, `C`, 111.70], [`445700`, `C`, 850.34]]]],
+    i: `Le client te doit le TTC. Trois crédits : la vente nette de remise, le transport facturé, la TVA collectée. L'escompte attend le paiement.`,
+    calc: [`Net commercial  4 500 × 0,92      = 4 140,00`, `Total HT        4 140 + 111,70    = 4 251,70`, `TVA             4 251,70 × 20 %   =   850,34`, `TTC                               = 5 102,04`],
+    why: `La remise ne s'écrit pas : le 701 reçoit le net. Le transport facturé au client va en 708.`,
+    cours: `c-facture`
+  },
+  'd1-05': {
+    c: [[`05-déc-26`, [[`601000`, `D`, 9690], [`608124`, `D`, 462.28], [`445600`, `D`, 2030.46], [`401000`, `C`, 12182.74]]]],
+    i: `Le chêne est la matière première. Pour le transport, relis l'en-tête : la société utilise le 608.`,
+    calc: [`Prix brut       950 × 12           = 11 400,00`, `Net commercial  11 400 × 0,85      =  9 690,00`, `Total HT        9 690 + 462,28     = 10 152,28`, `TVA             10 152,28 × 20 %   =  2 030,46`, `TTC                                = 12 182,74`],
+    why: `601 parce que la société fabrique. 608 124 parce que le sujet impose les subdivisions du 608. Le total HT de 10 152,28 se retrouve au dossier 3.`,
+    cours: `c-facture`
+  },
+  'd1-06': {
+    c: [[`09-déc-26`, [[`512000`, `D`, 5000], [`665000`, `D`, 85.03], [`445700`, `D`, 17.01], [`411000`, `C`, 5102.04]]]],
+    i: `Trois débits : la banque, l'escompte accordé (famille 66), la TVA sur l'escompte (4457). Un crédit : toute la créance du client.`,
+    calc: [`Escompte HT     4 251,70 × 2 %            = 85,03`, `TVA             85,03 × 20 %              = 17,01`, `Reçu en banque  5 102,04 − 85,03 − 17,01  = 5 000,00`],
+    why: `L'escompte se calcule sur le HT, transport compris. Le relevé du dossier 2 affiche bien 5 000,00.`,
+    cours: `c-escompte`
+  },
+  'd1-07': {
+    c: [[`10-déc-26`, [[`401000`, `D`, 12182.74], [`765000`, `C`, 152.28], [`445600`, `C`, 30.46], [`512000`, `C`, 12000]]]],
+    i: `Le miroir du 9 décembre : toute la dette au débit. Au crédit : l'escompte obtenu (famille 76), la TVA déductible perdue, la banque.`,
+    calc: [`Escompte HT  10 152,28 × 1,5 %            = 152,28`, `TVA          152,28 × 20 %                =  30,46`, `Payé         12 182,74 − 152,28 − 30,46   = 12 000,00`],
+    why: `Tu paies moins, donc tu récupères moins de TVA : 4456 au crédit. Le relevé du dossier 2 affiche bien 12 000,00.`,
+    cours: `c-escompte`
+  },
+  'd1-08': {
+    c: [[`12-déc-26`, [[`411000`, `D`, 3360], [`701000`, `C`, 2800], [`445700`, `C`, 560]]]],
+    i: `Créance TTC, vente HT, TVA collectée.`,
+    calc: [`TVA  2 800 × 20 % =   560,00`, `TTC               = 3 360,00`],
+    why: `Rien n'est dit sur le paiement : vente à crédit, donc 411. Ce client paie plus tard, voir le dossier 2.`,
+    cours: `c-facture`
+  },
+  'd1-09': {
+    c: [[`14-déc-26`, [[`601000`, `D`, 7200], [`608124`, `D`, 300], [`445600`, `D`, 1500], [`409100`, `C`, 3000], [`401000`, `C`, 6000]]]],
+    i: `Écris la facture comme un achat normal. Puis l'avance du 1er décembre repasse de l'autre côté, et le fournisseur réclame le reste.`,
+    calc: [`Net commercial  8 000 × 0,90    = 7 200,00`, `Total HT        7 200 + 300     = 7 500,00`, `TVA             7 500 × 20 %    = 1 500,00`, `TTC                             = 9 000,00`, `Reste dû        9 000 − 3 000   = 6 000,00`],
+    why: `La TVA porte sur les 7 500 de la facture, pas sur le reste dû. Le 4091 retombe à zéro.`,
+    cours: `c-avances`
+  },
+  'd1-10': {
+    c: [[`15-déc-26`, [[`512000`, `D`, 1200], [`419100`, `C`, 1200]]]],
+    i: `Le client paie avant la livraison : c'est une dette envers lui, famille 419. Pas de vente pour l'instant.`,
+    why: `Rien n'est livré : pas de 701 ni de TVA. Le 4191 est créditeur.`,
+    cours: `c-avances`
+  },
+  'd1-11': {
+    c: [[`16-déc-26`, [[`623000`, `D`, 1800], [`445600`, `D`, 360], [`401000`, `C`, 2160]]]],
+    i: `Un service extérieur, classe 62. Tape « publicité » dans la case du numéro.`,
+    calc: [`TVA  1 800 × 20 % =   360,00`, `TTC               = 2 160,00`],
+    why: `Seul le compte de charge change selon la dépense : 623 pour la publicité, 622 pour des honoraires. Vérifie le 623 dans le plan de l'examen.`,
+    cours: `c-charges`
+  },
+  'd1-12': {
+    c: [[`18-déc-26`, [[`606000`, `D`, 900], [`445600`, `D`, 180], [`401000`, `C`, 1080]]]],
+    i: `« Pas de compte de stock » : ce n'est pas du 601. Cherche les achats non stockés en classe 60.`,
+    calc: [`TVA  900 × 20 % =   180,00`, `TTC             = 1 080,00`],
+    why: `L'entreprise ne suit pas le stock de ces fournitures : 606. Elles n'entrent pas dans l'inventaire du dossier 3.`,
+    cours: `c-charges`
+  },
+  'd1-13': {
+    c: [[`19-déc-26`, [[`445500`, `D`, 7318], [`512000`, `C`, 7318]]]],
+    i: `Le montant est dans la balance du début. Payer une dette la fait diminuer.`,
+    why: `Le solde du 4455 est la TVA de novembre, pas encore payée. Le relevé du dossier 2 montre le virement de 7 318,00 à la DGFIP.`,
+    cours: `c-tva`
+  },
+  'd1-14': {
+    c: [[`31-déc-26`, [[`661000`, `D`, 1200], [`164000`, `D`, 6990.59], [`512000`, `C`, 8190.59]]]],
+    i: `Une échéance contient des intérêts (famille 66) et du capital remboursé (164). Calcule les intérêts sur 6 mois : le capital est le reste.`,
+    calc: [`Intérêts           60 000 × 4 % × 6/12   = 1 200,00`, `Capital remboursé  8 190,59 − 1 200,00   = 6 990,59`],
+    why: `Taux annuel, échéance de 6 mois : × 6/12. Le 164 est au débit parce que la dette diminue.`,
+    cours: `c-emprunt`
+  },
+  'd1-15': {
+    c: [[`31-déc-26`, [[`445700`, `D`, 64445.46], [`445600`, `C`, 34445.46], [`445500`, `C`, 30000]]]],
+    tol: 0.051,
+    i: `Deux comptes en T : le solde de la balance, plus chaque TVA écrite dans ce dossier, du côté où tu l'as écrite. Puis 4457 au débit, 4456 au crédit, la différence en 4455.`,
+    t: [
+      {titre: `445 600 État, TVA déductible`, d: [[`Balance`, 29205.46], [`01-oct`, 1200], [`05-déc`, 2030.46], [`14-déc`, 1500], [`16-déc`, 360], [`18-déc`, 180]], c: [[`10-déc`, 30.46]], solde: `Solde débiteur : 34 445,46`},
+      {titre: `445 700 État, TVA collectée`, d: [[`09-déc`, 17.01]], c: [[`Balance`, 61852.13], [`01-oct`, 1200], [`03-déc`, 850.34], [`12-déc`, 560]], solde: `Solde créditeur : 64 445,46`}
+    ],
+    calc: [`TVA à payer  64 445,46 − 34 445,46 = 30 000,00`],
+    why: `Les deux TVA sur escompte sont du côté opposé : elles diminuent le solde. Dans l'annale aussi le total tombait rond : c'est bon signe, sans garantie.`,
+    cours: `c-tva`
+  },
+  'd2': {
+    c: [[`15-déc-26`, [[`401000`, `D`, 6000], [`512000`, `C`, 6000]]], [`17-déc-26`, [[`401000`, `D`, 2160], [`512000`, `C`, 2160]]], [`18-déc-26`, [[`401000`, `D`, 1080], [`512000`, `C`, 1080]]], [`29-déc-26`, [[`512000`, `D`, 3360], [`411000`, `C`, 3360]]], [`31-déc-26`, [[`627000`, `D`, 95], [`512000`, `C`, 95]]]],
+    i: `Cinq lignes, une écriture chacune. Paiement à un fournisseur : 401 au débit. Virement reçu d'un client : 411 au crédit.`,
+    why: `Les trois virements règlent des factures du dossier 1 (14, 16 et 18 décembre). Néo règle la facture du 12. Les frais de tenue de compte vont en 627, sans TVA.`,
+    cours: `c-rappro`
+  },
+  'd3': {
+    c: [[`31-déc-26`, [[`603110`, `D`, 31500, `Variation du stock de chêne`], [`311000`, `C`, 31500, `Stock de chêne`]]], [`31-déc-26`, [[`311000`, `D`, 26808.44, `Stock de chêne`], [`603110`, `C`, 26808.44, `Variation du stock de chêne`]]], [`31-déc-26`, [[`391100`, `D`, 2100, `Dépréciation du stock de chêne`], [`781700`, `C`, 2100]]], [`31-déc-26`, [[`681700`, `D`, 1300], [`391100`, `C`, 1300, `Dépréciation du stock de chêne`]]]],
+    tol: 0.051,
+    i: `Quatre écritures : annuler le stock initial, entrer le stock final, annuler l'ancienne dépréciation, créer la nouvelle.`,
+    why: `Le stock initial vient de la balance 2025, pas du tableau. L'ancienne dépréciation se reprend en entier, la nouvelle se dote. Le 681 700 est celui de la correction de juin 2026.`,
+    cours: `c-stocks`
+  },
+  'd4': {
+    c: [[`31-déc-26`, [[`681100`, `D`, 187.50], [`281840`, `C`, 187.50]]], [`31-déc-26`, [[`681100`, `D`, 9295], [`281540`, `C`, 9295]]], [`31-déc-26`, [[`281540`, `D`, 75352.50], [`657000`, `D`, 4647.50], [`215400`, `C`, 80000]]]],
+    tol: 0.051,
+    i: `Trois écritures : la dotation des bureaux (3 mois), la dotation 2026 de la machine jusqu'à la vente, la sortie de la machine. Le prix de vente est déjà passé.`,
+    calc: [`Bureaux        6 000 ÷ 8 × 90 ÷ 360                           =    187,50`, `Machine 2026   13 942,50 × 8/12                               =  9 295,00`, `Cumul          14 000 + 23 100 + 15 015 + 13 942,50 + 9 295   = 75 352,50`, `Valeur nette   80 000 − 75 352,50                             =  4 647,50`],
+    why: `Le cumul contient la dotation 2026. Résultat de la cession : 6 000 − 4 647,50 = 1 352,50 de gain.`,
+    cours: `c-amort`
+  },
+  's2-01': {
+    c: [[`30-nov-26`, [[`445700`, `D`, 30400], [`445600`, `C`, 18400], [`445500`, `C`, 12000]]], [`19-déc-26`, [[`445500`, `D`, 12000], [`512000`, `C`, 12000]]]],
+    i: `TVA collectée = ventes HT × 20 %. Puis 4457 au débit, 4456 au crédit, la différence en 4455. Le paiement vide le 4455.`,
+    calc: [`TVA collectée  152 000 × 20 %  = 30 400,00`, `TVA à payer    30 400 − 18 400 = 12 000,00`],
+    why: `Le 4455 de la balance est à zéro : la déclaration de novembre reste à faire. Garde ces montants pour les comptes en T de décembre.`,
+    cours: `c-tvanov`
+  },
+  's2-02': {
+    c: [[`02-déc-26`, [[`238000`, `D`, 4000], [`512000`, `C`, 4000]]]],
+    i: `L'avance porte sur un véhicule, donc sur une immobilisation : cherche « avance » en classe 2.`,
+    why: `238 à la place du 4091, parce que la commande est une immobilisation. Pas de TVA à ce stade.`,
+    cours: `c-immo`
+  },
+  's2-03': {
+    c: [[`04-déc-26`, [[`607000`, `D`, 21600], [`624000`, `D`, 400], [`445600`, `D`, 4400], [`401000`, `C`, 26400]]]],
+    i: `La société revend ce qu'elle achète : pas de 601. Sans les subdivisions du 608, le transport a son compte en classe 62.`,
+    calc: [`Net       30 000 × 0,80 × 0,90 = 21 600,00`, `Total HT  21 600 + 400         = 22 000,00`, `TVA       22 000 × 20 %        =  4 400,00`, `TTC                            = 26 400,00`],
+    why: `607 pour des marchandises, 624 000 pour le transport (6241 admis).`,
+    cours: `c-negoce`
+  },
+  's2-04': {
+    c: [[`09-déc-26`, [[`401000`, `D`, 1440], [`607000`, `C`, 1000], [`609700`, `C`, 200], [`445600`, `C`, 240]]]],
+    i: `Un avoir est une facture à l'envers : ta dette envers le fournisseur baisse. Le retour annule une partie de l'achat, le geste commercial est un rabais.`,
+    calc: [`HT   1 000 + 200  = 1 200,00`, `TVA  1 200 × 20 % =   240,00`, `TTC               = 1 440,00`],
+    why: `607 au crédit pour le retour, 609 700 pour le rabais. La TVA déductible baisse aussi : 4456 au crédit.`,
+    cours: `c-avoir`
+  },
+  's2-05': {
+    c: [[`10-déc-26`, [[`512000`, `D`, 600], [`419100`, `C`, 600]]], [`20-déc-26`, [[`411000`, `D`, 1800], [`419100`, `D`, 600], [`707000`, `C`, 1800], [`708000`, `C`, 200], [`445700`, `C`, 400]]]],
+    i: `Deux écritures. L'avance reçue est une dette envers le client (4191). À la facture, tu écris toute la vente et l'avance repasse au débit.`,
+    calc: [`Total HT  1 800 + 200  = 2 000,00`, `TVA       2 000 × 20 % =   400,00`, `TTC                    = 2 400,00`, `Reste dû  2 400 − 600  = 1 800,00`],
+    why: `La TVA porte sur toute la facture. Le 4191 retombe à zéro et le client doit 1 800.`,
+    cours: `c-avclient`
+  },
+  's2-06': {
+    c: [[`15-déc-26`, [[`218200`, `D`, 30500], [`445600`, `D`, 6100], [`635000`, `D`, 600], [`238000`, `C`, 4000], [`404000`, `C`, 33200]]]],
+    v: [[[`218200`, `D`, 30500], [`445600`, `D`, 6100], [`635000`, `D`, 600], [`238000`, `C`, 4000], [`404000`, `C`, 32600], [`401000`, `C`, 600]]],
+    i: `Le prix et la mise en service vont ensemble en classe 2. La carte grise est une taxe (classe 63). L'avance repasse au crédit, le reste est dû à un fournisseur d'immobilisations.`,
+    calc: [`Camionnette  30 000 + 500   = 30 500,00`, `TVA          30 500 × 20 %  =  6 100,00`, `Reste dû     30 500 + 6 100 + 600 − 4 000`, `                            = 33 200,00`],
+    why: `Pas de TVA sur la carte grise. La correction de 2024 accepte aussi ses 600 en 401.`,
+    cours: `c-immo`
+  },
+  's2-07': {
+    c: [[`18-déc-26`, [[`624000`, `D`, 1500], [`445600`, `D`, 300], [`512000`, `C`, 1800]]]],
+    i: `Un service de transport (classe 62) avec sa TVA. « Payée comptant » : aucune dette envers le fournisseur.`,
+    why: `624 pour un transporteur. Payé tout de suite, donc 512 sans passer par le 401.`,
+    cours: `c-divers`
+  },
+  's2-08': {
+    c: [[`31-déc-26`, [[`625000`, `D`, 96], [`512000`, `C`, 96]]]],
+    i: `TVA non déductible : tu ne récupères rien, donc aucune ligne de TVA. Cherche « réception » en classe 62.`,
+    why: `La charge s'écrit TTC. Le chèque sort de la banque : 512 au crédit.`,
+    cours: `c-divers`
+  },
+  's2-09': {
+    c: [[`14-déc-26`, [[`512000`, `D`, 5940], [`665000`, `D`, 50], [`445700`, `D`, 10], [`411000`, `C`, 6000]]], [`16-déc-26`, [[`404000`, `D`, 33200], [`512000`, `C`, 33200]]], [`31-déc-26`, [[`661000`, `D`, 85.40], [`512000`, `C`, 85.40]]]],
+    i: `Trois écritures. Roc a payé moins que le TTC : il a pris l'escompte de 1 %, calculé sur le HT. Le concessionnaire est un fournisseur d'immobilisations.`,
+    calc: [`Escompte HT  5 000 × 1 %     =    50,00`, `TVA          50 × 20 %       =    10,00`, `Reçu         6 000 − 50 − 10 = 5 940,00`],
+    why: `Un virement plus petit que la facture signale l'escompte. Les intérêts du découvert vont en 661, sans TVA.`,
+    cours: `c-escrap`
+  },
+  's2-10': {
+    c: [[`30-nov-26`, [[`661000`, `D`, 60], [`164000`, `D`, 637.95], [`512000`, `C`, 697.95]]], [`31-déc-26`, [[`661000`, `D`, 58.41], [`164000`, `D`, 639.54], [`512000`, `C`, 697.95]]]],
+    i: `Intérêts = capital restant × 3 % ÷ 12. À la deuxième échéance, le capital restant a baissé du capital remboursé à la première.`,
+    calc: [`Intérêts 1  24 000 × 3 % ÷ 12    =  60,00`, `Capital 1   697,95 − 60,00       = 637,95`, `Intérêts 2  23 362,05 × 3 % ÷ 12 =  58,41`, `Capital 2   697,95 − 58,41       = 639,54`],
+    why: `L'échéance est constante : les intérêts baissent, le capital remboursé monte.`,
+    cours: `c-2ech`
+  },
+  's2-11': {
+    c: [[`31-déc-26`, [[`603700`, `D`, 48000], [`370000`, `C`, 48000]]], [`31-déc-26`, [[`370000`, `D`, 52500], [`603700`, `C`, 52500]]], [`31-déc-26`, [[`681700`, `D`, 1500], [`397000`, `C`, 1500]]]],
+    i: `Trois écritures avec les comptes d'une société qui achète et revend : 37, 6037, 397. Dépréciation = coût d'achat − prix de vente estimé.`,
+    calc: [`Dépréciation  6 000 − 4 500 = 1 500,00`],
+    why: `Aucune ancienne dépréciation, donc pas de reprise. La nouvelle se dote en 681 700.`,
+    cours: `c-negoce`
+  },
+  's2-12': {
+    c: [[`31-déc-26`, [[`681100`, `D`, 254.17], [`281820`, `C`, 254.17]]], [`31-déc-26`, [[`681100`, `D`, 4266.67], [`281820`, `C`, 4266.67]]], [`31-déc-26`, [[`281820`, `D`, 22466.67], [`657000`, `D`, 1533.33], [`218200`, `C`, 24000]]], [`31-déc-26`, [[`218200`, `D`, 3600], [`757000`, `C`, 3000], [`445700`, `C`, 600]]]],
+    v: [[[`681100`, `D`, 4520.84], [`281820`, `C`, 4520.84], [`281820`, `D`, 22466.67], [`657000`, `D`, 1533.33], [`218200`, `C`, 24000], [`218200`, `D`, 3600], [`757000`, `C`, 3000], [`445700`, `C`, 600]]],
+    tol: 0.051,
+    i: `Quatre écritures : la dotation de la camionnette neuve (15 jours), celle de l'ancienne jusqu'au 20 novembre (320 jours), sa sortie, puis la correction de l'écriture du comptable.`,
+    calc: [`Neuve     30 500 ÷ 5 × 15 ÷ 360    =    254,17`, `Ancienne  24 000 ÷ 5 × 320 ÷ 360   =  4 266,67`, `Jours     285 + 3 × 360 + 320      =  1 685`, `Cumul     24 000 ÷ 5 × 1 685 ÷ 360 = 22 466,67`, `Reste     24 000 − 22 466,67       =  1 533,33`],
+    why: `Jours amortis de l'ancienne : 285 en 2022, trois années pleines, 320 en 2026. Le comptable a crédité le 2182 avec le prix de vente : tu remets 3 600 au débit et tu écris 757 et 4457.`,
+    cours: `c-lin`
+  },
+  's2-13': {
+    c: [[`31-déc-26`, [[`445700`, `D`, 31375.40], [`445600`, `C`, 23375.40], [`445500`, `C`, 8000]]]],
+    tol: 0.051,
+    i: `Deux comptes en T avec la balance et toute la TVA de ce sujet : novembre, l'avoir, l'escompte de Roc, la vente de l'ancienne camionnette.`,
+    t: [
+      {titre: `445 600 État, TVA déductible`, d: [[`Balance`, 31215.40], [`04-déc`, 4400], [`15-déc`, 6100], [`18-déc`, 300]], c: [[`30-nov`, 18400], [`09-déc`, 240]], solde: `Solde débiteur : 23 375,40`},
+      {titre: `445 700 État, TVA collectée`, d: [[`30-nov`, 30400], [`14-déc`, 10]], c: [[`Balance`, 60785.40], [`20-déc`, 400], [`Cession`, 600]], solde: `Solde créditeur : 31 375,40`}
+    ],
+    calc: [`TVA à payer  31 375,40 − 23 375,40 = 8 000,00`],
+    why: `La déclaration de novembre a déjà vidé une partie des deux comptes. Le repas TTC et la carte grise n'apportent aucune TVA.`,
+    cours: `c-tvanov`
+  }
+};
+const WSOL = {
+  'd2-coches': {
+    i: `Pointe chaque ligne de gauche dans ton dossier 1. Si son montant passe déjà par le 512 dans une de tes écritures, elle est faite.`,
+    why: `Déjà passés au dossier 1 : l'emprunt et ses frais, les deux avances, les deux règlements avec escompte, la TVA de novembre, l'échéance. Restent cinq lignes.`,
+    cours: `c-rappro`
+  },
+  'd3-val': {
+    i: `PEPS : pars du 14 décembre et remonte jusqu'à 28,40 m³, le dernier lot est pris en partie. CMP : total des montants ÷ total des quantités.`,
+    calc: [`Lot du 14/12    6,00 m³                              =  7 500,00`, `Lot du 05/12   12,00 m³                              = 10 152,28`, `Lot du 26/11   28,40 − 18,00 = 10,40 m³ × 880,40     =  9 156,16`, `Stock final PEPS                                     = 26 808,44`, ``, `CMP   67 960,78 ÷ 72,50 × 28,40                      = 26 621,88`],
+    why: `Le lot du 26 novembre compte pour 10,40 m³ sur 22. En CMP, arrondir le prix moyen à 937,40 décale le résultat de 28 centimes.`,
+    cours: `c-stocks`
+  },
+  'd4-tab': {
+    i: `Taux : 1/5 × 1,75. Première année : 6 mois. Chaque année, compare ce taux à 1 ÷ exercices restants (2022 compte pour un des 5). Dernière ligne : jusqu'au 31 août.`,
+    calc: [`Taux dégressif  1/5 × 1,75 = 35 %`, ``, `2022  80 000 × 35 % × 6/12  = 14 000,00   reste 66 000,00`, `2023  66 000 × 35 %         = 23 100,00   reste 42 900,00   (linéaire sur 4 ans : 25 %)`, `2024  42 900 × 35 %         = 15 015,00   reste 27 885,00   (linéaire sur 3 ans : 33,33 %)`, `2025  27 885 ÷ 2            = 13 942,50   reste 13 942,50   (linéaire sur 2 ans : 50 %)`, `2026  13 942,50 × 8/12      =  9 295,00   reste  4 647,50   (janvier à août)`],
+    why: `Bascule en 2025 : il reste 2 exercices et 50 % dépasse 35 %. En 2024, 33,33 % restait sous 35 %.`,
+    cours: `c-amort`
+  }
+};
+const ACC = {'608124': '608', '311000': '31', '391100': '391', '603110': '6031', '609700': '609'};
+Object.values(SOL).forEach(s => {
+  s.sets = [s.c.flatMap(e => e[1])].concat(s.v || []).map(ls => ls.map(l => ({p: ACC[l[0]] || l[0].replace(/0+$/, ''), side: l[1], amt: l[2], tol: s.tol || 0.021})));
+});
+const NUMS = {'d3-peps': 26808.44, 'd3-cmp': 26621.88};
+const AMORT = {2022: [14000, 66000], 2023: [23100, 42900], 2024: [15015, 27885], 2025: [13942.5, 13942.5], 2026: [9295, 4647.5]};
+const COCHES = [6, 7, 8, 10, 11];
+const IDS = Object.keys(SOL).concat(Object.keys(WSOL));
+
+/* ---------- mémoire du navigateur ---------- */
+const KEY = 'compta-sujet-blanc-v1';
+let store = {rows: {}, keep: {}, etat: {}, t: 7200};
+try {
+  const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+  if (s && typeof s === 'object') store = Object.assign(store, s);
+} catch (e) {}
+let saveT = 0;
+function saveSoon(){
+  clearTimeout(saveT);
+  saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }, 400);
+}
+
+/* ---------- vérification d'une écriture ---------- */
+const MSG = {
+  montant: `Bon compte et bon côté. Le montant est à revoir.`,
+  cote: `Bon compte et bon montant, mais de l'autre côté.`,
+  'compte-ok': `Ce compte est attendu ici, mais pas de ce côté ni pour ce montant.`,
+  compte: `Bon montant et bon côté. Ce n'est pas le bon compte.`,
+  trop: `Ce compte a déjà toutes ses lignes. Celle-ci est en trop.`,
+  inconnu: `Ce compte n'est pas attendu dans cette écriture.`,
+  incomplet: `Ligne incomplète : il faut un compte et un seul montant, au débit ou au crédit.`
+};
+function verifier(rows, sets){
+  let best = null;
+  for (const exp of sets){
+    const used = exp.map(() => false);
+    const st = rows.map(() => null);
+    const near = (r, e) => Math.abs(r.amt - e.amt) <= e.tol;
+    rows.forEach((r, i) => {
+      const j = exp.findIndex((e, k) => !used[k] && r.acct.startsWith(e.p) && r.side === e.side && near(r, e));
+      if (j >= 0){ used[j] = true; st[i] = 'ok'; }
+    });
+    rows.forEach((r, i) => {
+      if (st[i]) return;
+      const rest = exp.filter((e, k) => !used[k]);
+      const same = rest.filter(e => r.acct.startsWith(e.p));
+      if (same.some(e => e.side === r.side)) st[i] = 'montant';
+      else if (same.some(e => near(r, e))) st[i] = 'cote';
+      else if (same.length) st[i] = 'compte-ok';
+      else if (rest.some(e => e.side === r.side && near(r, e))) st[i] = 'compte';
+      else if (exp.some(e => r.acct.startsWith(e.p))) st[i] = 'trop';
+      else st[i] = 'inconnu';
+    });
+    const n = st.filter(s => s === 'ok').length;
+    const res = {st, n, total: exp.length, ok: n === exp.length && rows.length === n};
+    if (!best || res.n > best.n) best = res;
+  }
+  return best;
+}
+
+/* ---------- journal à remplir ---------- */
+function rowHTML(id, i){
+  return '<div class="jr"><div class="jr-a"><input class="in in-a" id="' + id + '-a' + i + '" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Numéro de compte, ligne ' + (i + 1) + '"' + (i === 0 ? ' placeholder="n° ou mot"' : '') + '><span class="jr-l"></span></div>'
+    + '<input class="in in-m" id="' + id + '-d' + i + '" type="text" inputmode="decimal" autocomplete="off" aria-label="Débit, ligne ' + (i + 1) + '">'
+    + '<input class="in in-m" id="' + id + '-c' + i + '" type="text" inputmode="decimal" autocomplete="off" aria-label="Crédit, ligne ' + (i + 1) + '">'
+    + '<p class="jr-msg" hidden></p></div>';
+}
+function addRow(card){
+  const box = $('.rows', card);
+  box.insertAdjacentHTML('beforeend', rowHTML(card.dataset.exo, box.children.length));
+  return box.lastElementChild;
+}
+function actsHTML(grid){
+  return '<div class="acts"><button type="button" class="btn btn-p" data-act="check">Vérifier</button>'
+    + '<button type="button" class="btn" data-act="hint" aria-expanded="false">Indice</button>'
+    + '<button type="button" class="btn btn-g" data-act="sol" aria-expanded="false">Voir la correction</button>'
+    + (grid ? '<button type="button" class="lnk" data-act="clear">Effacer mes lignes</button>' : '')
+    + '</div><p class="fb" role="status"></p><div class="hint" hidden></div><div class="sol" hidden></div>';
+}
+function labelOf(v){
+  const p = findAcct(v);
+  if (p) return p.l;
+  if (/[a-zà-ÿ]/i.test(v)) return 'Choisis un compte dans la liste';
+  return v.replace(/\D/g, '').length >= 3 ? 'Compte absent du plan de cette page' : '';
+}
+function mount(card){
+  const id = card.dataset.exo;
+  if (!$('.chip', card)) $('.exo-h', card).insertAdjacentHTML('beforeend', '<span class="chip">Juste</span>');
+  const w = document.createElement('div');
+  w.className = 'work';
+  w.innerHTML = '<div class="grid" role="group" aria-label="Journal à remplir"><div class="gh"><span>N° de compte</span><span class="r">Débit</span><span class="r">Crédit</span></div><div class="rows"></div>'
+    + '<div class="gf"><button type="button" class="lnk" data-act="add" style="justify-self:start">Ajouter une ligne</button><output class="tot-d" aria-label="Total débit">0,00</output><output class="tot-c" aria-label="Total crédit">0,00</output></div><p class="bal" role="status"></p></div>'
+    + actsHTML(true);
+  card.appendChild(w);
+  const saved = store.rows[id] || [];
+  const n = Math.max(4, saved.length + 1);
+  for (let i = 0; i < n; i++){
+    const r = addRow(card), s = saved[i];
+    if (s){
+      const ins = $$('input', r);
+      ins[0].value = s.a || ''; ins[1].value = s.d || ''; ins[2].value = s.c || '';
+      $('.jr-l', r).textContent = labelOf(ins[0].value.trim());
+    }
+  }
+  totals(card);
+  card.classList.toggle('is-ok', !!store.etat[id]);
+}
+function totals(card){
+  let d = 0, c = 0;
+  $$('.jr', card).forEach(r => {
+    const m = $$('.in-m', r), a = parseAmt(m[0].value), b = parseAmt(m[1].value);
+    if (a > 0) d += a;
+    if (b > 0) c += b;
+  });
+  $('.tot-d', card).textContent = fmt(d);
+  $('.tot-c', card).textContent = fmt(c);
+  const bal = $('.bal', card);
+  if (!d && !c){ bal.textContent = ''; bal.className = 'bal'; }
+  else if (Math.abs(d - c) < 0.005){ bal.textContent = 'Écriture équilibrée'; bal.className = 'bal ok'; }
+  else { bal.textContent = 'Écart de ' + fmt(Math.abs(d - c)) + ' entre le débit et le crédit'; bal.className = 'bal ko'; }
+}
+function snap(card){
+  const rows = $$('.jr', card).map(r => { const i = $$('input', r); return {a: i[0].value, d: i[1].value, c: i[2].value}; });
+  while (rows.length && !rows[rows.length - 1].a && !rows[rows.length - 1].d && !rows[rows.length - 1].c) rows.pop();
+  store.rows[card.dataset.exo] = rows;
+  saveSoon();
+}
+function setEtat(card, ok){
+  const id = card.dataset.exo || card.dataset.w;
+  if (ok) store.etat[id] = 1; else delete store.etat[id];
+  card.classList.toggle('is-ok', !!ok);
+  score();
+  saveSoon();
+}
+function score(){
+  $('#score').textContent = IDS.filter(i => store.etat[i]).length + ' / ' + IDS.length + ' justes';
+}
+function mark(row, cls, text){
+  row.classList.remove('s-ok', 's-warn', 's-bad');
+  row.classList.add('s-' + cls);
+  const m = $('.jr-msg', row);
+  m.textContent = text;
+  m.hidden = !text;
+}
+function onRow(t){
+  const row = t.closest('.jr'), card = t.closest('.exo');
+  row.classList.remove('s-ok', 's-warn', 's-bad');
+  $('.jr-msg', row).hidden = true;
+  const rows = $$('.jr', card);
+  if (row === rows[rows.length - 1] && t.value.trim()) addRow(card);
+  if (store.etat[card.dataset.exo]){ setEtat(card, false); const fb = $('.fb', card); fb.textContent = ''; fb.className = 'fb'; }
+  totals(card);
+  snap(card);
+}
+function onAcct(t){
+  $('.jr-l', t.closest('.jr')).textContent = labelOf(t.value.trim());
+  onRow(t);
+}
+function check(card){
+  const sol = SOL[card.dataset.exo], valid = [];
+  let any = false, incomplete = 0;
+  $$('.jr', card).forEach(r => {
+    const i = $$('input', r);
+    r.classList.remove('s-ok', 's-warn', 's-bad');
+    $('.jr-msg', r).hidden = true;
+    if (!i[0].value.trim() && !i[1].value.trim() && !i[2].value.trim()) return;
+    any = true;
+    const acct = norm(i[0].value), dv = parseAmt(i[1].value), cv = parseAmt(i[2].value);
+    const hasD = dv > 0, hasC = cv > 0;
+    if (!acct || hasD === hasC){ incomplete++; mark(r, 'bad', MSG.incomplet); return; }
+    valid.push({r, acct, side: hasD ? 'D' : 'C', amt: hasD ? dv : cv});
+  });
+  const fb = $('.fb', card);
+  if (!any){ fb.className = 'fb ko'; fb.textContent = 'Remplis au moins une ligne avant de vérifier.'; return; }
+  const res = verifier(valid, sol.sets);
+  valid.forEach((v, k) => {
+    const s = res.st[k];
+    mark(v.r, s === 'ok' ? 'ok' : (s === 'inconnu' || s === 'trop' ? 'bad' : 'warn'), s === 'ok' ? '' : MSG[s]);
+  });
+  const ok = res.ok && !incomplete;
+  if (ok){ fb.className = 'fb ok'; fb.textContent = 'Écriture juste.'; }
+  else {
+    fb.className = 'fb ko';
+    fb.textContent = res.n + (res.n > 1 ? ' lignes justes' : ' ligne juste') + ' sur ' + res.total + ' attendues.';
+  }
+  setEtat(card, ok);
+  typoDOM(card.querySelector('.work'));
+}
+
+/* ---------- les trois exercices sans journal ---------- */
+function cell(input, cls, text){
+  const box = input.closest('.numf') || input.closest('td');
+  box.classList.remove('s-ok', 's-warn', 's-bad');
+  if (cls) box.classList.add('s-' + cls);
+  const out = box.querySelector('.num-fb');
+  if (out) out.textContent = text || '';
+}
+function checkW(card){
+  const id = card.dataset.w, fb = $('.fb', card);
+  let ok = true, txt = '';
+  if (id === 'd2-coches'){
+    const exp = new Set(COCHES);
+    let faux = 0, manque = 0;
+    $$('.rl input', card).forEach((cb, i) => {
+      const l = cb.closest('.rl');
+      l.classList.remove('s-ok', 's-bad');
+      if (cb.checked && exp.has(i)) l.classList.add('s-ok');
+      else if (cb.checked){ l.classList.add('s-bad'); faux++; }
+      else if (exp.has(i)) manque++;
+    });
+    ok = !faux && !manque;
+    txt = ok ? 'Ce sont bien les cinq lignes à enregistrer.'
+      : (faux ? faux + (faux > 1 ? ' lignes cochées sont déjà passées' : ' ligne cochée est déjà passée') + ' au dossier 1. ' : '') + (manque ? 'Il en manque ' + manque + '.' : '');
+  } else if (id === 'd3-val'){
+    $$('.numf input', card).forEach(inp => {
+      const v = parseAmt(inp.value), d = Math.abs(v - NUMS[inp.id]);
+      if (isNaN(v)){ ok = false; cell(inp, 'warn', 'À remplir.'); }
+      else if (d <= 0.051) cell(inp, 'ok', 'Juste.');
+      else if (d <= 1){ ok = false; cell(inp, 'warn', 'Presque : écart d\'arrondi. Garde tous les chiffres dans la calculatrice et arrondis à la fin.'); }
+      else { ok = false; cell(inp, 'bad', 'Pas encore.'); }
+    });
+    txt = ok ? 'Les deux valeurs sont justes.' : '';
+  } else {
+    let bad = 0;
+    Object.keys(AMORT).forEach(y => ['d', 'v'].forEach((k, j) => {
+      const inp = $('#am-' + y + '-' + k), v = parseAmt(inp.value);
+      if (Math.abs(v - AMORT[y][j]) <= 0.051) cell(inp, 'ok');
+      else { bad++; cell(inp, 'bad'); }
+    }));
+    ok = !bad;
+    txt = ok ? 'Tableau juste.' : bad + (bad > 1 ? ' cases à revoir' : ' case à revoir') + ' sur 10. Une erreur sur une ligne décale toutes les suivantes : corrige la première case rouge.';
+  }
+  fb.className = 'fb ' + (ok ? 'ok' : 'ko');
+  fb.textContent = txt;
+  setEtat(card, ok);
+  typoDOM(card);
+}
+
+/* ---------- indice et correction ---------- */
+function hintHTML(s){
+  return '<h5>Indice</h5><p>' + s.i + '</p><p><a href="#' + s.cours + '">Revoir cette partie du cours</a></p>';
+}
+function solHTML(s){
+  return '<h5>Correction</h5>' + (s.c ? jHTML(s.c) : '')
+    + (s.t ? '<div class="taccs">' + s.t.map(tHTML).join('') + '</div>' : '')
+    + (s.calc ? '<pre class="calc">' + s.calc.join('\n') + '</pre>' : '')
+    + '<p>' + s.why + '</p>';
+}
+function toggle(card, b, act){
+  const id = card.dataset.exo || card.dataset.w, s = SOL[id] || WSOL[id], box = $('.' + act, card);
+  if (!box.dataset.done){
+    box.innerHTML = act === 'hint' ? hintHTML(s) : solHTML(s);
+    typoDOM(box);
+    box.dataset.done = '1';
+  }
+  box.hidden = !box.hidden;
+  b.setAttribute('aria-expanded', String(!box.hidden));
+  if (act === 'sol') b.textContent = box.hidden ? 'Voir la correction' : 'Masquer la correction';
+}
+
+/* ---------- suggestions de comptes ---------- */
+const sug = document.createElement('div');
+sug.className = 'sug';
+sug.hidden = true;
+sug.setAttribute('role', 'listbox');
+sug.setAttribute('aria-label', 'Comptes proposés');
+document.body.appendChild(sug);
+let sugFor = null, sugIdx = -1, sugItems = [], lastAcct = null;
+function sugHide(){ sug.hidden = true; sugFor = null; sugItems = []; sugIdx = -1; }
+function sugShow(input){
+  const q = input.value.trim();
+  if (q.length < 2 || /^\d{6,}$/.test(q.replace(/\s/g, ''))) return sugHide();
+  sugItems = search(q, 7);
+  if (!sugItems.length) return sugHide();
+  sugFor = input;
+  sugIdx = -1;
+  sug.innerHTML = sugItems.map((p, i) => '<button type="button" role="option" data-i="' + i + '"><span class="n">' + fmtN(p.n) + '</span><span>' + p.l + '</span></button>').join('');
+  const r = input.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+  sug.style.top = (r.bottom + window.scrollY + 4) + 'px';
+  sug.style.left = Math.max(8, Math.min(r.left, vw - 344)) + window.scrollX + 'px';
+  sug.hidden = false;
+}
+function sugPick(i){
+  const p = sugItems[i], input = sugFor;
+  if (!p || !input) return;
+  input.value = p.n;
+  sugHide();
+  onAcct(input);
+  const d = $('.in-m', input.closest('.jr'));
+  if (d) d.focus();
+}
+sug.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  const b = e.target.closest('button');
+  if (b) sugPick(+b.dataset.i);
+});
+
+/* ---------- tiroir du plan des comptes ---------- */
+const plan = $('#plan'), planBtn = $('#plan-btn'), planQ = $('#plan-q'), planList = $('#plan-list'), planSt = $('#plan-st');
+function renderPlan(q){
+  const res = q && q.trim() ? search(q) : PLAN;
+  if (!res.length){ planList.innerHTML = '<p class="plan-n">Aucun compte trouvé. Essaie un autre mot ou le début du numéro.</p>'; return; }
+  let h = '', cur = '';
+  for (const p of res){
+    if (p.n[0] !== cur){ cur = p.n[0]; h += '<h3>' + CLASSES[cur] + '</h3>'; }
+    h += '<button type="button" class="pl" data-n="' + p.n + '"><span class="n">' + fmtN(p.n) + '</span><span class="l">' + p.l + (p.s === 'p' ? '<span class="g">plan général</span>' : '') + '</span>' + (p.w ? '<span class="w">' + p.w + '</span>' : '') + '</button>';
+  }
+  planList.innerHTML = h;
+  typoDOM(planList);
+}
+function openPlan(){ plan.hidden = false; document.body.classList.add('plan-open'); planBtn.setAttribute('aria-expanded', 'true'); planSt.textContent = ''; planQ.focus(); }
+function closePlan(){ plan.hidden = true; document.body.classList.remove('plan-open'); planBtn.setAttribute('aria-expanded', 'false'); }
+planBtn.addEventListener('click', () => plan.hidden ? openPlan() : closePlan());
+$('#plan-x').addEventListener('click', () => { closePlan(); planBtn.focus(); });
+planList.addEventListener('click', e => {
+  const b = e.target.closest('.pl');
+  if (!b) return;
+  if (lastAcct && document.contains(lastAcct)){
+    lastAcct.value = b.dataset.n;
+    onAcct(lastAcct);
+    planSt.textContent = fmtN(b.dataset.n) + ' écrit dans la case.';
+    if (window.matchMedia('(max-width: 60rem)').matches){ closePlan(); lastAcct.focus(); }
+  } else planSt.textContent = 'Clique d\'abord dans une case de numéro du sujet.';
+});
+
+/* ---------- chronomètre ---------- */
+const tOut = $('#t-out'), tGo = $('#t-go');
+let tLeft = typeof store.t === 'number' ? store.t : 7200, tInt = 0, tLast = 0;
+function tShow(){
+  const s = Math.ceil(tLeft);
+  tOut.textContent = Math.floor(s / 3600) + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  tOut.classList.toggle('end', tLeft <= 0);
+}
+function tLabel(){ tGo.textContent = tInt ? 'Pause' : (tLeft <= 0 ? 'Temps écoulé' : (tLeft < 7200 ? 'Reprendre' : 'Démarrer')); }
+function tStop(){ clearInterval(tInt); tInt = 0; store.t = tLeft; saveSoon(); tLabel(); }
+tGo.addEventListener('click', () => {
+  if (tInt) return tStop();
+  if (tLeft <= 0) return;
+  tLast = Date.now();
+  tInt = setInterval(() => {
+    const n = Date.now();
+    tLeft = Math.max(0, tLeft - (n - tLast) / 1000);
+    tLast = n;
+    tShow();
+    if (Math.ceil(tLeft) % 20 === 0){ store.t = tLeft; saveSoon(); }
+    if (tLeft <= 0) tStop();
+  }, 500);
+  tLabel();
+});
+$('#t-reset').addEventListener('click', () => { clearInterval(tInt); tInt = 0; tLeft = 7200; store.t = tLeft; saveSoon(); tShow(); tLabel(); });
+
+/* ---------- événements ---------- */
+document.addEventListener('focusin', e => {
+  if (e.target.classList && e.target.classList.contains('in-a')) lastAcct = e.target;
+});
+document.addEventListener('focusout', e => {
+  const t = e.target;
+  if (t === sugFor) setTimeout(() => { if (document.activeElement !== t) sugHide(); }, 150);
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (!t.classList) return;
+  if (t.classList.contains('in-a')){ onAcct(t); sugShow(t); }
+  else if (t.classList.contains('in-m') && t.closest('.jr')) onRow(t);
+  else if (t === planQ) renderPlan(t.value);
+  if (t.dataset.keep !== undefined){
+    store.keep[t.id] = t.type === 'checkbox' ? t.checked : t.value;
+    const card = t.closest('.exo');
+    if (card && store.etat[card.dataset.w]) setEtat(card, false);
+    saveSoon();
+  }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (!t.classList || !t.classList.contains('in-m')) return;
+  const v = parseAmt(t.value);
+  if (isNaN(v)) return;
+  t.value = fmt(v);
+  if (t.closest('.jr')) snap(t.closest('.exo'));
+  else if (t.dataset.keep !== undefined){ store.keep[t.id] = t.value; saveSoon(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){
+    if (!sug.hidden) sugHide();
+    else if (!plan.hidden){ closePlan(); planBtn.focus(); }
+    return;
+  }
+  if (sug.hidden || e.target !== sugFor) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+    e.preventDefault();
+    const n = sugItems.length;
+    sugIdx = e.key === 'ArrowDown' ? (sugIdx + 1) % n : (sugIdx - 1 + n) % n;
+    $$('button', sug).forEach((b, i) => b.classList.toggle('on', i === sugIdx));
+  } else if (e.key === 'Enter'){
+    if (sugIdx >= 0 || sugItems.length === 1){ e.preventDefault(); sugPick(Math.max(sugIdx, 0)); }
+  } else if (e.key === 'Tab') sugHide();
+});
+window.addEventListener('resize', sugHide);
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const card = b.closest('.exo'), act = b.dataset.act;
+  if (act === 'add') $('input', addRow(card)).focus();
+  else if (act === 'check') card.dataset.exo ? check(card) : checkW(card);
+  else if (act === 'hint' || act === 'sol') toggle(card, b, act);
+  else if (act === 'clear'){
+    delete store.rows[card.dataset.exo];
+    $('.work', card).remove();
+    mount(card);
+    setEtat(card, false);
+  }
+});
+const raz = $('#raz');
+let razT = 0;
+raz.addEventListener('click', () => {
+  if (!razT){
+    raz.textContent = 'Confirmer : tout effacer';
+    razT = setTimeout(() => { razT = 0; raz.textContent = 'Tout effacer'; }, 4000);
+    return;
+  }
+  clearTimeout(razT);
+  razT = 0;
+  raz.textContent = 'Tout effacer';
+  store.rows = {}; store.keep = {}; store.etat = {};
+  init(true);
+  saveSoon();
+});
+
+/* ---------- mise en place ---------- */
+function init(again){
+  $$('.exo[data-exo]').forEach(card => {
+    const w = $('.work', card);
+    if (w) w.remove();
+    mount(card);
+  });
+  $$('.exo[data-w]').forEach(card => {
+    $('.w-acts', card).innerHTML = actsHTML(false);
+    card.classList.toggle('is-ok', !!store.etat[card.dataset.w]);
+    $$('.s-ok,.s-warn,.s-bad', card).forEach(x => x.classList.remove('s-ok', 's-warn', 's-bad'));
+    $$('.num-fb', card).forEach(x => { x.textContent = ''; });
+  });
+  $$('[data-keep]').forEach(i => {
+    const v = store.keep[i.id];
+    if (i.type === 'checkbox') i.checked = !!v; else i.value = v || '';
+  });
+  score();
+  if (!again){
+    $$('[data-j]').forEach(d => { d.innerHTML = jHTML(EX[d.dataset.j]); });
+    $$('[data-t]').forEach(d => { d.innerHTML = EXT[d.dataset.t].map(tHTML).join(''); });
+    $$('[data-accts]').forEach(u => {
+      u.innerHTML = u.dataset.accts.split(',').map(n => '<li><span class="n">' + fmtN(n) + '</span>' + byNum.get(n).l + '</li>').join('');
+    });
+    renderPlan('');
+    typoDOM($('main'));
+    typoDOM(plan);
+    tShow();
+    tLabel();
+  }
+}
+init(false);
+window.__blanc = {SOL, NUMS, AMORT, COCHES};
+})();
+</script>
+</body>
+</html>
